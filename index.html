@@ -4078,6 +4078,19 @@
   #app main:has(#adminView:not(.hidden)) .welcome, #app main:has(#statsSec:not(.hidden)) .welcome { display: none !important; }
   .usr-toolbar .fdate { display: flex; flex-direction: column; gap: 4px; }
   .usr-mail { display: block; font-size: 12px; color: var(--ink-2); font-weight: 400; }
+
+  /* ---------- Galones y CRUD de abastecimientos (super usuarios) ---------- */
+  .stat-row.s4 { grid-template-columns: repeat(4, 1fr); }
+  .stat-row > *:nth-child(4) { animation-delay: 0.18s; }
+  @media (max-width: 760px) { .stat-row.s4 { grid-template-columns: repeat(2, 1fr); } }
+  .gal-hint { font-size: 12px; color: var(--ink-2); margin-top: 4px; min-height: 16px; }
+  .crud-sec { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .crud-sec .section-h h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .crud-sec .stat-row { margin-bottom: 14px; }
+  #crudTable td.acts { text-align: right; }
+  #crudModal .modal-box { max-width: 620px; }
+  .crud-note { font-size: 12px; color: var(--ink-2); margin: -4px 0 12px; }
+  .crud-veh-ro { padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px; background: #f5f7fa; font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -4511,6 +4524,34 @@
       <div class="section-h"><h3>¿Qué vehículo va a abastecer?</h3><p>Elija el tipo de vehículo para ver la lista.</p></div>
       <div class="veh-types" id="vehTypes" role="tablist" aria-label="Tipo de vehículo"></div>
       <div class="veh-grid" id="vehGrid"></div>
+
+      <!-- CRUD de abastecimientos (solo super usuarios) -->
+      <section class="crud-sec hidden super-only" id="crudSec">
+        <div class="section-h"><h3>Gestión de abastecimientos <span class="au-badge">Solo super usuarios</span></h3>
+          <p>Cree, corrija o elimine registros de abastecimiento. Cada cambio queda registrado en la auditoría.</p></div>
+        <div class="filters">
+          <div><div class="seg" id="crudPeriodSeg">
+            <button data-cp="dia">Hoy</button><button data-cp="semana">Semana</button><button data-cp="mes" class="active">Mes</button><button data-cp="todo">Todo</button>
+          </div></div>
+          <div class="fdate"><label for="crudBuscar">Buscar</label><input id="crudBuscar" type="search" maxlength="40" placeholder="Placa, gasolinera, usuario…"></div>
+          <div class="grow"></div>
+          <button class="btn sm ghost" id="crudRefresh" type="button" style="width:auto">Actualizar</button>
+          <button class="btn sm" id="crudNuevo" type="button" style="width:auto">+ Nuevo abastecimiento</button>
+        </div>
+        <div class="stat-row s4">
+          <div class="stat"><div class="k">Registros</div><div class="v num" id="crCount">0</div></div>
+          <div class="stat"><div class="k">Total en Lempiras</div><div class="v amber num" id="crLps">L 0.00</div></div>
+          <div class="stat"><div class="k">Total en litros</div><div class="v num" id="crLts">0.00</div></div>
+          <div class="stat"><div class="k">Total en galones</div><div class="v num" id="crGal">0.00</div></div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll"><table id="crudTable" style="min-width:980px"><thead><tr>
+            <th>Fecha</th><th>Hora</th><th>Placa</th><th>Vehículo</th><th>Gasolinera</th><th>Kilometraje</th>
+            <th>Lempiras</th><th>Litros</th><th>Galones</th><th>Registró</th><th>Factura</th><th>Acciones</th>
+          </tr></thead><tbody id="crudBody"></tbody></table></div>
+          <div class="empty hidden" id="crudEmpty"><div class="big">Sin abastecimientos en este período</div><div>Cambie el período o la búsqueda.</div></div>
+        </div>
+      </section>
     </div>
 
     <!-- USUARIO: formulario -->
@@ -4542,7 +4583,8 @@
             <div class="with-suffix"><input id="fLps" type="number" max="50000" inputmode="decimal" min="0" step="0.01"><span class="sfx">L</span></div></div>
         </div>
         <div class="field"><label for="fLts">Cantidad en litros</label>
-          <div class="with-suffix"><input id="fLts" type="number" max="1000" inputmode="decimal" min="0" step="0.01"><span class="sfx">lts</span></div></div>
+          <div class="with-suffix"><input id="fLts" type="number" max="1000" inputmode="decimal" min="0" step="0.01"><span class="sfx">lts</span></div>
+          <div class="gal-hint" id="fGalHint"></div></div>
         <div class="field"><label>Foto de la factura</label>
           <div class="photo-zone" id="photoZone">
             
@@ -4579,16 +4621,17 @@
           <button class="btn dl-btn sm" id="downloadBtn">Descargar Excel</button>
           <button class="btn dl-btn sm" id="downloadPdfBtn">Descargar PDF</button>
         </div>
-        <div class="stat-row">
+        <div class="stat-row s4">
           <div class="stat"><div class="k">Abastecimientos</div><div class="v num" id="stCount">0</div></div>
           <div class="stat"><div class="k">Total en Lempiras</div><div class="v amber num" id="stLps">L 0.00</div></div>
           <div class="stat"><div class="k">Total en litros</div><div class="v num" id="stLts">0.00</div></div>
+          <div class="stat"><div class="k">Total en galones</div><div class="v num" id="stGal">0.00</div></div>
         </div>
         <div class="table-wrap">
           <div class="table-scroll"><table id="admTable"><thead><tr>
             <th>Fecha</th><th>Hora</th><th>N° equipo</th><th>Marca</th><th>Modelo</th><th>Tipo</th>
             <th>Color</th><th>Año</th><th>Placa</th><th>Motor</th><th>Chasis</th>
-            <th>Gasolinera</th><th>Kilometraje</th><th>Lempiras</th><th>Litros</th><th>Registró</th><th>Factura</th>
+            <th>Gasolinera</th><th>Kilometraje</th><th>Lempiras</th><th>Litros</th><th>Galones</th><th>Registró</th><th>Factura</th>
           </tr></thead><tbody id="admBody"></tbody></table></div>
           <div class="empty hidden" id="admEmpty"><div class="big">Sin abastecimientos en este período</div><div>Cambia la fecha de referencia o el período.</div></div>
         </div>
@@ -4605,16 +4648,17 @@
           <div class="grow"></div>
           <button class="btn dl-btn sm" id="ordExcelBtn">Descargar Excel</button>
         </div>
-        <div class="stat-row">
+        <div class="stat-row s4">
           <div class="stat"><div class="k">Abastecimientos</div><div class="v num" id="oStCount">0</div></div>
           <div class="stat"><div class="k">Total en Lempiras</div><div class="v amber num" id="oStLps">L 0.00</div></div>
           <div class="stat"><div class="k">Total en litros</div><div class="v num" id="oStLts">0.00</div></div>
+          <div class="stat"><div class="k">Total en galones</div><div class="v num" id="oStGal">0.00</div></div>
         </div>
         <div class="table-wrap">
           <div class="table-scroll"><table><thead><tr>
             <th>Fecha</th><th>Hora</th><th>Placa</th><th>Marca</th><th>Modelo</th><th>Tipo</th><th>Color</th><th>Año</th>
             <th>N° equipo</th><th>Motor</th><th>Chasis</th><th>Asignado a</th><th>Conductor</th>
-            <th>Gasolinera</th><th>Kilometraje</th><th>Lempiras</th><th>Litros</th><th>Boleta</th><th>Factura</th>
+            <th>Gasolinera</th><th>Kilometraje</th><th>Lempiras</th><th>Litros</th><th>Galones</th><th>Boleta</th><th>Factura</th>
           </tr></thead><tbody id="ordBody"></tbody></table></div>
           <div class="empty hidden" id="ordEmpty"><div class="big">Sin abastecimientos con orden en este período</div><div>Cambie el período o la búsqueda.</div></div>
         </div>
@@ -4822,6 +4866,36 @@
   </div>
 </div>
 
+<!-- MODAL: crear / editar abastecimiento (solo super usuarios) -->
+<div class="modal" id="crudModal">
+  <div class="modal-box">
+    <div class="mh"><h4 id="crudTitle">Nuevo abastecimiento</h4><button class="x" type="button" aria-label="Cerrar" id="crudClose">Cerrar</button></div>
+    <div class="mb">
+      <div class="field"><label for="crVeh">Vehículo <span class="req" style="color:var(--red)">*</span></label><select id="crVeh"></select></div>
+      <div class="grid2">
+        <div class="field"><label for="crFecha">Fecha y hora <span class="req" style="color:var(--red)">*</span></label><input id="crFecha" type="datetime-local"></div>
+        <div class="field"><label for="crGas">Gasolinera <span class="req" style="color:var(--red)">*</span></label><select id="crGas"></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="crKm">Kilometraje <span class="req" style="color:var(--red)">*</span></label>
+          <div class="with-suffix"><input id="crKm" type="number" min="0" max="2000000" inputmode="numeric"><span class="sfx">km</span></div></div>
+        <div class="field"><label for="crLps">Lempiras <span class="req" style="color:var(--red)">*</span></label>
+          <div class="with-suffix"><input id="crLps" type="number" min="0" max="50000" step="0.01" inputmode="decimal"><span class="sfx">L</span></div></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="crLts">Litros <span class="req" style="color:var(--red)">*</span></label>
+          <div class="with-suffix"><input id="crLts" type="number" min="0" max="1000" step="0.01" inputmode="decimal"><span class="sfx">lts</span></div></div>
+        <div class="field"><label for="crGal">Galones</label>
+          <div class="with-suffix"><input id="crGal" type="number" min="0" max="265" step="0.001" inputmode="decimal"><span class="sfx">gal</span></div>
+          <div class="gal-hint">Se calcula con los litros (1 gal = 3.785 L). Si escribe galones, se calculan los litros.</div></div>
+      </div>
+      <div class="field"><label for="crUsuario">Registró</label><input id="crUsuario" maxlength="60"></div>
+      <div class="err" id="crudErr"></div>
+      <div class="share-btns"><button class="btn" id="crudSave" type="button"><span>Guardar</span></button><button class="btn ghost" id="crudCancel" type="button">Cancelar</button></div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: cambiar contraseña de un usuario -->
 <div class="modal" id="pwdModal">
   <div class="modal-box">
@@ -4942,6 +5016,10 @@ const $=s=>document.querySelector(s);
 const fmtLps=n=>'L '+Number(n||0).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtNum=(n,d=2)=>Number(n||0).toLocaleString('es-HN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fmtKm=n=>Number(n||0).toLocaleString('es-HN');
+/* Galones (galón estadounidense, el que se usa en las gasolineras de Honduras) */
+const LTS_POR_GAL=3.785411784;
+const galDe=l=>Number(l||0)/LTS_POR_GAL;
+const fmtGal=(l,d=2)=>fmtNum(galDe(l),d);
 const pad=n=>String(n).padStart(2,'0');
 function toDateStr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function fechaLabel(iso){const d=new Date(iso);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
@@ -5116,7 +5194,7 @@ function mostrarLogin(){
   selectedVeh=null; vehiculos=[];
   $('#adminBar').classList.add('hidden'); $('#userBar').classList.add('hidden'); $('#statsSec').classList.add('hidden');
   document.querySelectorAll('.super-only').forEach(b=>b.classList.add('hidden')); $('#navGrpAdm').classList.add('hidden');
-  $('#auList').innerHTML=''; auDatos=[]; $('#usrTbody').innerHTML=''; $('#permPop').classList.add('hidden');
+  $('#auList').innerHTML=''; auDatos=[]; $('#usrTbody').innerHTML=''; $('#crudBody').innerHTML=''; crudDatos=[]; $('#permPop').classList.add('hidden');
   $('#app').classList.add('hidden'); if(!ordMode) $('#login').classList.remove('hidden');
   $('#p').value=''; window.scrollTo(0,0);
   cargarAlertaLogin();
@@ -5177,7 +5255,8 @@ async function afterLogin(user){
 }
 
 /* ---------- Flujo de abastecer ---------- */
-function renderSelect(){ renderVehGrid(); $('#statsSec').classList.add('hidden'); $('#opForm').classList.add('hidden'); $('#opSelect').classList.remove('hidden'); window.scrollTo(0,0); }
+function renderSelect(){ renderVehGrid(); $('#statsSec').classList.add('hidden'); $('#opForm').classList.add('hidden'); $('#opSelect').classList.remove('hidden');
+  if(currentUser && currentUser.super) refreshCrud(); window.scrollTo(0,0); }
 function showOperador(){ $('#adminBar').classList.add('hidden'); $('#adminView').classList.add('hidden'); $('#userBar').classList.remove('hidden'); switchUser('abast'); }
 $('#userBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;switchUser(b.dataset.u);});
 function switchUser(v){
@@ -5274,7 +5353,9 @@ async function checkKm(){ const hint=$('#kmHint'); const km=parseFloat($('#fKm')
   if(last!=null && km<last){ hint.style.color='var(--red)'; hint.textContent='El kilometraje es menor que el último registrado ('+fmtKm(last)+' km).'; }
   else { hint.style.color='var(--ink-2)'; hint.textContent=(last!=null?('Último: '+fmtKm(last)+' km. '):'')+'Kilometraje válido para abastecer.'; } }
 function resetForm(){ $('#fGas').value='';$('#fKm').value='';$('#fLps').value='';$('#fLts').value='';
-  $('#kmHint').textContent='';$('#formErr').textContent='';clearPhoto(); pendingAbast=null; noPhotoWarned=false; setSaveBtn(); }
+  $('#kmHint').textContent='';$('#formErr').textContent='';$('#fGalHint').textContent='';clearPhoto(); pendingAbast=null; noPhotoWarned=false; setSaveBtn(); }
+$('#fLts').addEventListener('input',()=>{ const l=parseFloat($('#fLts').value);
+  $('#fGalHint').textContent=(isFinite(l)&&l>0)?('Equivale a '+fmtGal(l,3)+' galones'):''; });
 $('#fKm').addEventListener('input',()=>renderOdo());
 /* Si cambian los datos después de un intento fallido, se vuelve a enviar y compartir completo */
 ['#fGas','#fKm','#fLps','#fLts'].forEach(id=>$(id).addEventListener('input',()=>{ if(pendingAbast){ pendingAbast=null; setSaveBtn(); } }));
@@ -5353,7 +5434,8 @@ function mensajeWhats(rec){
   if(c.numeroEquipo) L.push('N° de equipo: '+c.numeroEquipo);
   L.push('Km: '+fmtKm(rec.kilometraje));
   L.push('Cantidad de lempiras: '+fmtNum(rec.lempiras));
-  L.push('Cantidad de litros: '+fmtNum(rec.litros)); L.push('');
+  L.push('Cantidad de litros: '+fmtNum(rec.litros));
+  L.push('Cantidad de galones: '+fmtGal(rec.litros,3)); L.push('');
   L.push('Gasolinera '+rec.gasolinera);
   return L.join('\n');
 }
@@ -5425,13 +5507,125 @@ async function refreshAdmin(){
       '<td>'+escH(c.numeroEquipo||'—')+'</td><td>'+escH(c.marca)+'</td><td>'+escH(c.modelo)+'</td><td>'+escH(c.tipo)+'</td>'+
       '<td>'+escH(c.color)+'</td><td>'+escH(c.anio||'—')+'</td><td>'+escH(c.placa)+'</td><td>'+escH(c.motor||'—')+'</td><td>'+escH(c.chasis||'—')+'</td>'+
       '<td>'+escH(r.gasolinera)+'</td><td class="num">'+fmtKm(r.kilometraje)+'</td>'+
-      '<td class="money">'+fmtLps(r.lempiras)+'</td><td class="num">'+fmtNum(r.litros)+'</td><td>'+escH(r.usuario)+'</td><td></td>';
+      '<td class="money">'+fmtLps(r.lempiras)+'</td><td class="num">'+fmtNum(r.litros)+'</td><td class="num">'+fmtGal(r.litros,3)+'</td><td>'+escH(r.usuario)+'</td><td></td>';
     const cell=tr.lastElementChild;
     if(urlFotoSegura(r.fotoURL)){const b=document.createElement('button');b.className='see';b.textContent='Ver';b.addEventListener('click',()=>openPhoto(r.fotoURL));cell.appendChild(b);}
     else cell.textContent='—';
     body.appendChild(tr); });
-  $('#stCount').textContent=recs.length; $('#stLps').textContent=fmtLps(tLps); $('#stLts').textContent=fmtNum(tLts);
+  $('#stCount').textContent=recs.length; $('#stLps').textContent=fmtLps(tLps); $('#stLts').textContent=fmtNum(tLts); $('#stGal').textContent=fmtGal(tLts);
   $('#admEmpty').classList.toggle('hidden',recs.length>0);
+}
+
+/* =====================================================================
+   CRUD DE ABASTECIMIENTOS — solo super usuarios (pantalla Abastecer).
+   Crear, ver, editar y eliminar registros de la tabla abastecimientos.
+   La base de datos también lo restringe: ver crud_abastecimientos.sql.
+   ===================================================================== */
+let crudPeriodo='mes', crudDatos=[], crudEditId=null, crudBuscarT=null;
+const esSuper=()=>!!(currentUser && currentUser.super);
+function isoALocal(iso){ const d=iso?new Date(iso):new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function crudDesde(){ const s=new Date(); s.setHours(0,0,0,0);
+  if(crudPeriodo==='semana') s.setDate(s.getDate()-((s.getDay()+6)%7)); else if(crudPeriodo==='mes') s.setDate(1); else if(crudPeriodo==='todo') return null;
+  return s; }
+async function refreshCrud(){
+  if(!esSuper()){ $('#crudSec').classList.add('hidden'); return; }
+  $('#crudSec').classList.remove('hidden');
+  const all=await loadAll(); const desde=crudDesde();
+  const q=$('#crudBuscar').value.trim().toLowerCase();
+  crudDatos=all.filter(r=>!desde || new Date(r.fecha)>=desde).filter(r=>{ if(!q) return true; const c=vehChars(r);
+    return [c.placa,c.marca,c.modelo,c.numeroEquipo,r.gasolinera,r.usuario].join(' ').toLowerCase().includes(q); });
+  let tL=0,tP=0;
+  $('#crudBody').innerHTML=crudDatos.map(r=>{ const c=vehChars(r); tL+=Number(r.litros||0); tP+=Number(r.lempiras||0);
+    return '<tr><td>'+fechaLabel(r.fecha)+'</td><td>'+horaLabel(r.fecha)+'</td><td><b>'+escH(c.placa||'—')+'</b></td>'+
+      '<td>'+escH((c.marca+' '+c.modelo).trim()||'—')+'</td><td>'+escH(r.gasolinera||'—')+'</td><td class="num">'+fmtKm(r.kilometraje)+'</td>'+
+      '<td class="money">'+fmtLps(r.lempiras)+'</td><td class="num">'+fmtNum(r.litros)+'</td><td class="num">'+fmtGal(r.litros,3)+'</td>'+
+      '<td>'+escH(r.usuario||'—')+'</td>'+
+      '<td>'+(urlFotoSegura(r.fotoURL)?'<button class="see" type="button" data-crfoto="'+escH(r.id)+'">Ver</button>':'—')+'</td>'+
+      '<td class="acts"><button class="mini" type="button" data-cred="'+escH(r.id)+'">Editar</button>'+
+      '<button class="mini danger" type="button" data-crdel="'+escH(r.id)+'">Eliminar</button></td></tr>'; }).join('');
+  $('#crudEmpty').classList.toggle('hidden',crudDatos.length>0);
+  $('#crCount').textContent=crudDatos.length; $('#crLps').textContent=fmtLps(tP); $('#crLts').textContent=fmtNum(tL); $('#crGal').textContent=fmtGal(tL);
+}
+$('#crudPeriodSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; crudPeriodo=b.dataset.cp;
+  [...$('#crudPeriodSeg').children].forEach(x=>x.classList.toggle('active',x===b)); refreshCrud(); });
+$('#crudBuscar').addEventListener('input',()=>{ clearTimeout(crudBuscarT); crudBuscarT=setTimeout(refreshCrud,250); });
+$('#crudRefresh').addEventListener('click',refreshCrud);
+$('#crudNuevo').addEventListener('click',()=>abrirCrud(null));
+$('#crudBody').addEventListener('click',e=>{
+  const f=e.target.closest('[data-crfoto]'); if(f){ const r=crudDatos.find(x=>String(x.id)===f.dataset.crfoto); if(r) openPhoto(r.fotoURL); return; }
+  const ed=e.target.closest('[data-cred]'); if(ed){ const r=crudDatos.find(x=>String(x.id)===ed.dataset.cred); if(r) abrirCrud(r); return; }
+  const del=e.target.closest('[data-crdel]'); if(del){ const r=crudDatos.find(x=>String(x.id)===del.dataset.crdel); if(r) eliminarCrud(r); }
+});
+function abrirCrud(rec){
+  if(!esSuper()) return;
+  crudEditId=rec?rec.id:null;
+  $('#crudTitle').textContent=rec?'Editar abastecimiento':'Nuevo abastecimiento';
+  $('#crudErr').textContent='';
+  const vs=[...vehiculos].sort((a,b)=>(a.marca+' '+a.modelo+' '+a.placa).localeCompare(b.marca+' '+b.modelo+' '+b.placa,'es'));
+  let opts='<option value="">Seleccione el vehículo…</option>'+vs.map(v=>'<option value="'+escH(v.id)+'">'+escH(v.placa+' · '+v.marca+' '+v.modelo+(v.numeroEquipo?' · Equipo '+v.numeroEquipo:''))+'</option>').join('');
+  if(rec && rec.vehiculoId && !vehiculos.some(v=>v.id===rec.vehiculoId))
+    opts+='<option value="'+escH(rec.vehiculoId)+'">'+escH((rec.vehiculoPlaca||'')+' · '+(rec.vehiculoDesc||'')+' (ya no está en la lista)')+'</option>';
+  $('#crVeh').innerHTML=opts; $('#crVeh').value=rec?(rec.vehiculoId||''):'';
+  const gas=gasolinerasValidas(); let gOpts='<option value="">Seleccione la gasolinera…</option>'+gas.map(g=>'<option>'+escH(g)+'</option>').join('');
+  if(rec && rec.gasolinera && !gas.includes(rec.gasolinera)) gOpts+='<option>'+escH(rec.gasolinera)+'</option>';
+  $('#crGas').innerHTML=gOpts; $('#crGas').value=rec?(rec.gasolinera||''):'';
+  $('#crFecha').value=isoALocal(rec?rec.fecha:null);
+  $('#crKm').value=rec?rec.kilometraje:''; $('#crLps').value=rec?rec.lempiras:''; $('#crLts').value=rec?rec.litros:'';
+  $('#crGal').value=rec?galDe(rec.litros).toFixed(3):'';
+  $('#crUsuario').value=rec?(rec.usuario||''):(currentUser.nombre||'');
+  $('#crudModal').classList.add('show');
+}
+$('#crLts').addEventListener('input',()=>{ const l=parseFloat($('#crLts').value); $('#crGal').value=(isFinite(l)&&l>0)?galDe(l).toFixed(3):''; });
+$('#crGal').addEventListener('input',()=>{ const g=parseFloat($('#crGal').value); $('#crLts').value=(isFinite(g)&&g>0)?(g*LTS_POR_GAL).toFixed(2):''; });
+const cerrarCrud=()=>{ $('#crudModal').classList.remove('show'); crudEditId=null; };
+$('#crudClose').addEventListener('click',cerrarCrud); $('#crudCancel').addEventListener('click',cerrarCrud);
+function permisoCrud(e){ const m=((e&&e.message)||'')+' '+((e&&e.code)||'');
+  return /permission|policy|42501|row-level/i.test(m)
+    ? 'La base de datos no permitió el cambio. Ejecute crud_abastecimientos.sql en Supabase (SQL Editor) y vuelva a intentar.'
+    : ((e&&e.message)||'Sin conexión.'); }
+$('#crudSave').addEventListener('click',async()=>{
+  if(!esSuper()) return;
+  const err=$('#crudErr'); err.textContent='';
+  const vehId=$('#crVeh').value, gas=$('#crGas').value.trim(), fStr=$('#crFecha').value;
+  const km=numRango($('#crKm').value,0,KM_MAX), lps=numRango($('#crLps').value,0.01,LPS_MAX), lts=numRango($('#crLts').value,0.01,LTS_MAX);
+  const usuario=limpiarTxt($('#crUsuario').value,60);
+  if(!vehId){ err.textContent='Seleccione el vehículo.'; return; }
+  const fecha=fStr?new Date(fStr):null;
+  if(!fecha || isNaN(fecha)){ err.textContent='Escriba una fecha y hora válidas.'; return; }
+  if(fecha.getTime()>Date.now()+5*60000){ err.textContent='La fecha no puede ser futura.'; return; }
+  if(!gas){ err.textContent='Seleccione la gasolinera.'; return; }
+  if(isNaN(km)){ err.textContent='Escriba un kilometraje válido.'; return; }
+  if(isNaN(lps)){ err.textContent='Escriba una cantidad en Lempiras válida (máx. '+fmtLps(LPS_MAX)+').'; return; }
+  if(isNaN(lts)){ err.textContent='Escriba una cantidad de litros válida (máx. '+fmtNum(LTS_MAX,0)+').'; return; }
+  const previo=crudEditId?crudDatos.find(x=>x.id===crudEditId):null;
+  const row={ fecha:fecha.toISOString(), gasolinera:gas, kilometraje:km, lempiras:lps, litros:lts, usuario:usuario||currentUser.nombre };
+  const v=vehiculos.find(x=>x.id===vehId);
+  if(v && (!previo || previo.vehiculoId!==vehId)) Object.assign(row,{ vehiculo_id:v.id, vehiculo_desc:vehDesc(v), vehiculo_placa:v.placa,
+    marca:v.marca, tipo:v.tipo, color:v.color, modelo:v.modelo, anio:v.anio, motor:v.motor, chasis:v.chasis, numero_equipo:v.numeroEquipo });
+  const btn=$('#crudSave'); btn.disabled=true; btn.querySelector('span').textContent='Guardando…';
+  try{
+    let res;
+    if(previo){ res=await sb.from('abastecimientos').update(row).eq('id',previo.id).select('id'); }
+    else { Object.assign(row,{ id:nuevoId(), uid:currentUser.uid, foto_url:null }); res=await sb.from('abastecimientos').insert(row).select('id'); }
+    if(res.error) throw res.error;
+    if(!res.data || !res.data.length) throw {message:'permission', code:'42501'};
+    cerrarCrud(); toast(previo?'Abastecimiento actualizado':'Abastecimiento creado');
+    await refreshCrud(); renderVehGrid(); refreshMantAlerts();
+  }catch(e){ err.textContent='No se pudo guardar. '+permisoCrud(e); }
+  finally{ btn.disabled=false; btn.querySelector('span').textContent='Guardar'; }
+});
+async function eliminarCrud(r){
+  if(!esSuper()) return;
+  const c=vehChars(r);
+  if(!confirm('¿Eliminar el abastecimiento del '+fechaLabel(r.fecha)+' '+horaLabel(r.fecha)+'?\n\nVehículo: '+(c.placa||'')+' '+c.marca+' '+c.modelo+
+    '\nLempiras: '+fmtLps(r.lempiras)+' · Litros: '+fmtNum(r.litros)+'\n\nEsta acción no se puede deshacer.')) return;
+  try{
+    const res=await sb.from('abastecimientos').delete().eq('id',r.id).select('id');
+    if(res.error) throw res.error;
+    if(!res.data || !res.data.length) throw {message:'permission', code:'42501'};
+    toast('Abastecimiento eliminado'); await refreshCrud(); renderVehGrid(); refreshMantAlerts();
+  }catch(e){ toast('No se pudo eliminar. '+permisoCrud(e),true); }
 }
 /* =====================================================================
    ABASTECIMIENTO CON ORDEN — vehículos externos, sin usuario/contraseña.
@@ -5874,11 +6068,11 @@ async function refreshOrdenes(){
   $('#ordBody').innerHTML=ordFiltrados.map((r,i)=>{ tL+=Number(r.litros||0); tP+=Number(r.lempiras||0);
     return '<tr><td>'+fechaLabel(r.fecha)+'</td><td>'+horaLabel(r.fecha)+'</td><td><b>'+esc(r.placa)+'</b></td><td>'+esc(r.marca)+'</td><td>'+esc(r.modelo)+'</td><td>'+esc(r.tipo)+'</td><td>'+esc(r.color)+'</td><td>'+esc(r.anio)+'</td>'+
       '<td>'+esc(r.numero_equipo)+'</td><td>'+esc(r.motor)+'</td><td>'+esc(r.chasis)+'</td><td>'+esc(r.asignado_a)+'</td><td>'+esc(r.conductor)+'</td>'+
-      '<td>'+esc(r.gasolinera)+'</td><td class="num">'+fmtKm(r.kilometraje)+'</td><td class="money">'+fmtLps(r.lempiras)+'</td><td class="num">'+fmtNum(r.litros)+'</td>'+
+      '<td>'+esc(r.gasolinera)+'</td><td class="num">'+fmtKm(r.kilometraje)+'</td><td class="money">'+fmtLps(r.lempiras)+'</td><td class="num">'+fmtNum(r.litros)+'</td><td class="num">'+fmtGal(r.litros,3)+'</td>'+
       '<td>'+(urlFotoSegura(r.boleta_url)?'<button class="btn ghost sm" data-foto="'+esc(r.boleta_url)+'">Ver</button>':'—')+'</td>'+
       '<td>'+(urlFotoSegura(r.factura_url)?'<button class="btn ghost sm" data-foto="'+esc(r.factura_url)+'">Ver</button>':'—')+'</td></tr>'; }).join('');
   $('#ordEmpty').classList.toggle('hidden',ordFiltrados.length>0);
-  $('#oStCount').textContent=ordFiltrados.length; $('#oStLps').textContent=fmtLps(tP); $('#oStLts').textContent=fmtNum(tL);
+  $('#oStCount').textContent=ordFiltrados.length; $('#oStLps').textContent=fmtLps(tP); $('#oStLts').textContent=fmtNum(tL); $('#oStGal').textContent=fmtGal(tL);
 }
 $('#ordBody').addEventListener('click',e=>{ const b=e.target.closest('[data-foto]'); if(b) openPhoto(b.dataset.foto); });
 $('#ordExcelBtn').addEventListener('click',async()=>{
@@ -5886,13 +6080,13 @@ $('#ordExcelBtn').addEventListener('click',async()=>{
   try{
     const wb=new ExcelJS.Workbook(); const ws=wb.addWorksheet('Con orden');
     const cols=[['Fecha',12],['Hora',8],['Placa',11],['Marca',12],['Modelo',12],['Tipo',12],['Color',10],['Año',7],['N° equipo',12],['Motor',16],['Chasis',22],
-      ['Asignado a',14],['Conductor',26],['Gasolinera',20],['Kilometraje',12],['Lempiras',12],['Litros',10],['Foto boleta',40],['Foto factura',40]];
+      ['Asignado a',14],['Conductor',26],['Gasolinera',20],['Kilometraje',12],['Lempiras',12],['Litros',10],['Galones',10],['Foto boleta',40],['Foto factura',40]];
     ws.columns=cols.map(([h,w])=>({header:h,width:w}));
     const hr=ws.getRow(1); hr.font={bold:true,color:{argb:'FFFFFFFF'}}; hr.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0B2E63'}}; hr.alignment={vertical:'middle'};
     ordFiltrados.forEach(r=>{ const row=ws.addRow([fechaLabel(r.fecha),horaLabel(r.fecha),r.placa,r.marca,r.modelo,r.tipo,r.color,r.anio,r.numero_equipo,r.motor,r.chasis,
-      r.asignado_a,r.conductor,r.gasolinera,Number(r.kilometraje||0),Number(r.lempiras||0),Number(r.litros||0),r.boleta_url||'',r.factura_url||'']);
-      row.getCell(16).numFmt='"L" #,##0.00'; row.getCell(17).numFmt='#,##0.00'; row.getCell(15).numFmt='#,##0';
-      [18,19].forEach(c=>{ const u=row.getCell(c).value; if(u) row.getCell(c).value={text:'Ver foto',hyperlink:u}; }); });
+      r.asignado_a,r.conductor,r.gasolinera,Number(r.kilometraje||0),Number(r.lempiras||0),Number(r.litros||0),+galDe(r.litros).toFixed(3),r.boleta_url||'',r.factura_url||'']);
+      row.getCell(16).numFmt='"L" #,##0.00'; row.getCell(17).numFmt='#,##0.00'; row.getCell(18).numFmt='#,##0.000'; row.getCell(15).numFmt='#,##0';
+      [19,20].forEach(c=>{ const u=row.getCell(c).value; if(u) row.getCell(c).value={text:'Ver foto',hyperlink:u}; }); });
     ws.views=[{state:'frozen',ySplit:1}];
     const buf=await wb.xlsx.writeBuffer();
     descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'abastecimientos_con_orden_'+toDateStr(new Date())+'.xlsx');
@@ -7280,8 +7474,8 @@ async function openDailyPrompt(dateObj){
     dailyPdfDoc=await buildOfficialPDF(recs,sub,'dia',ds);
     dailyFname=toDateStr(dateObj)+'_KILOMETRAJE_URIP_III_LA_PAZ.xlsx';
     dailyPdfFname=toDateStr(dateObj)+'_KILOMETRAJE_URIP_III_LA_PAZ.pdf';
-    dailyMsg=saludoNocturno(dateObj)+'\nVehículos abastecidos: '+count+' · Total '+fmtLps(totLps)+' · '+fmtNum(totLts)+' litros.';
-    $('#dailyInfo').innerHTML='Reporte del <b>'+ds+'</b>: <b>'+count+'</b> abastecimientos · Total <b>'+fmtLps(totLps)+'</b> · <b>'+fmtNum(totLts)+'</b> litros.<br>Se generaron el <b>Excel</b> y el <b>PDF</b> (incluye los vehículos no abastecidos con su último kilometraje).';
+    dailyMsg=saludoNocturno(dateObj)+'\nVehículos abastecidos: '+count+' · Total '+fmtLps(totLps)+' · '+fmtNum(totLts)+' litros · '+fmtGal(totLts)+' galones.';
+    $('#dailyInfo').innerHTML='Reporte del <b>'+ds+'</b>: <b>'+count+'</b> abastecimientos · Total <b>'+fmtLps(totLps)+'</b> · <b>'+fmtNum(totLts)+'</b> litros · <b>'+fmtGal(totLts)+'</b> galones.<br>Se generaron el <b>Excel</b> y el <b>PDF</b> (incluye los vehículos no abastecidos con su último kilometraje).';
     $('#dailyModal').classList.add('show');
   }catch(e){ toast('No se pudo generar el reporte',true); }
 }
@@ -7302,7 +7496,7 @@ async function openReportPrompt(){
     dailyFname=fname.replace('reporte','KILOMETRAJE_URIP_III')+'.xlsx';
     dailyPdfFname=fname.replace('reporte','KILOMETRAJE_URIP_III')+'.pdf';
     const dObj0 = period==='dia' ? (refStr?new Date(refStr+'T12:00:00'):new Date()) : new Date();
-    dailyMsg=saludoNocturno(dObj0)+'\nPeríodo: '+fecha+'\nVehículos abastecidos: '+count+' · Total '+fmtLps(totLps)+' · '+fmtNum(totLts)+' litros.';
+    dailyMsg=saludoNocturno(dObj0)+'\nPeríodo: '+fecha+'\nVehículos abastecidos: '+count+' · Total '+fmtLps(totLps)+' · '+fmtNum(totLts)+' litros · '+fmtGal(totLts)+' galones.';
 
     /* Generar los archivos Excel y PDF */
     const buf=await dailyBuilt.xlsx.writeBuffer();
@@ -7324,7 +7518,7 @@ async function openReportPrompt(){
     /* En COMPUTADORA (sin compartir archivos): descargar el Excel y ofrecer el PDF */
     descargarBlob(blob,dailyFname);
     const perLbl = period==='dia'?'diario':period==='semana'?'semanal':period==='rango'?'del rango':'mensual';
-    $('#dailyInfo').innerHTML='Reporte <b>'+perLbl+'</b> · <b>'+count+'</b> abastecimientos · Total <b>'+fmtLps(totLps)+'</b> · <b>'+fmtNum(totLts)+'</b> litros.<br>El Excel se descargó. Descarga también el PDF si lo necesitas.';
+    $('#dailyInfo').innerHTML='Reporte <b>'+perLbl+'</b> · <b>'+count+'</b> abastecimientos · Total <b>'+fmtLps(totLps)+'</b> · <b>'+fmtNum(totLts)+'</b> litros · <b>'+fmtGal(totLts)+'</b> galones.<br>El Excel se descargó. Descarga también el PDF si lo necesitas.';
     $('#dailyModal').classList.add('show');
   }catch(e){ toast('No se pudo generar el Excel',true); }
 }
@@ -7362,8 +7556,8 @@ function xlFecha(v){
 async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
   const AZUL='FF9DC3E6', AZUL_CLARO='FFBDD7EE', BLANCO='FFFFFFFF', NEGRO='FF000000';
   const ANT='Book Antiqua', CAL='Calibri';
-  const C={NO:2,MARCA:3,TIPO:4,COLOR:5,MOTOR:6,CHASIS:7,REG:8,RENT:9,ORG:10,FECHA:11,LTS:12,LPS:13,KM:14,S1:15,S3:16,S4:17,EQ:18,X1:19,X2:20,X3:21};
-  const FIRST=2, LAST=21;
+  const C={NO:2,MARCA:3,TIPO:4,COLOR:5,MOTOR:6,CHASIS:7,REG:8,RENT:9,ORG:10,FECHA:11,LTS:12,GAL:13,LPS:14,KM:15,S1:16,S3:17,S4:18,EQ:19,X1:20,X2:21,X3:22};
+  const FIRST=2, LAST=22;
   const wb=new ExcelJS.Workbook();
   const ws=wb.addWorksheet('URIP III',{
     views:[{showGridLines:false}],
@@ -7409,7 +7603,7 @@ async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
     .forEach(([c,t])=>{ ws.mergeCells(H1,c,H2,c); ws.getCell(H1,c).value=t; });
   ws.mergeCells(H1,C.FECHA,H1,C.KM); ws.getCell(H1,C.FECHA).value='VEHICULOS ABASTECIDOS';
   ws.mergeCells(H1,C.S1,H1,C.S4); ws.getCell(H1,C.S1).value='ESTATUS DEL VEHICULO';
-  [[C.FECHA,'FECHA'],[C.LTS,'CANTIDAD LITROS'],[C.LPS,'VALOR EN LPS.'],[C.KM,'KMTS'],[C.S1,'S-1'],[C.S3,'S-3'],[C.S4,'S-4']]
+  [[C.FECHA,'FECHA'],[C.LTS,'CANTIDAD LITROS'],[C.GAL,'CANTIDAD GALONES'],[C.LPS,'VALOR EN LPS.'],[C.KM,'KMTS'],[C.S1,'S-1'],[C.S3,'S-3'],[C.S4,'S-4']]
     .forEach(([c,t])=>{ ws.getCell(H2,c).value=t; });
   [[C.X1,'LTS'],[C.X2,'KM'],[C.X3,'LPS']].forEach(([c,t])=>{ ws.getCell(H1,c).value=t; });
   for(let r=H1;r<=H2;r++) for(let c=FIRST;c<=LAST;c++){
@@ -7428,20 +7622,21 @@ async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
   const equipoVal=e=>{ const s=String(e==null?'':e).trim(); return /^\d{1,15}$/.test(s)?Number(s):(s||null); };
   const FD=H2+1; let LD;
   function fila(r, v, fecha, litros, valor, km, ultima){
+    const galones=(litros===''||litros==null)?'':Math.round(galDe(litros)*1000)/1000;
     ws.getRow(r).height=ultima?16.5:15.75;
     const vals={ [C.NO]:v.no, [C.MARCA]:v.marca, [C.TIPO]:v.tipo, [C.COLOR]:v.color, [C.MOTOR]:v.motor, [C.CHASIS]:v.chasis,
-      [C.REG]:v.placa, [C.RENT]:v.rentado, [C.ORG]:v.organico, [C.FECHA]:fecha, [C.LTS]:litros, [C.LPS]:valor, [C.KM]:km,
+      [C.REG]:v.placa, [C.RENT]:v.rentado, [C.ORG]:v.organico, [C.FECHA]:fecha, [C.LTS]:litros, [C.GAL]:galones, [C.LPS]:valor, [C.KM]:km,
       [C.S1]:v.s1, [C.S3]:v.s3, [C.S4]:v.s4, [C.EQ]:equipoVal(v.equipo) };
     for(let c=FIRST;c<=LAST;c++){
       const cell=ws.getCell(r,c), val=vals[c];
       if(!(mode==='dia' && c===C.FECHA)) cell.value=(val===''||val===undefined)?null:val;
       cell.font=estilo[c]||F_TXT;
-      cell.alignment=c===C.LTS?{horizontal:'right',vertical:'middle'}:(c>=C.X1?{vertical:'middle'}:{horizontal:'center',vertical:'middle',wrapText:c===C.FECHA});
-      if(c<C.X1 && c!==C.MARCA && c!==C.TIPO && c!==C.COLOR && c!==C.MOTOR && c!==C.CHASIS && c!==C.REG && c!==C.LTS && c!==C.EQ) cell.fill=fill(BLANCO);
+      cell.alignment=(c===C.LTS||c===C.GAL)?{horizontal:'right',vertical:'middle'}:(c>=C.X1?{vertical:'middle'}:{horizontal:'center',vertical:'middle',wrapText:c===C.FECHA});
+      if(c<C.X1 && c!==C.MARCA && c!==C.TIPO && c!==C.COLOR && c!==C.MOTOR && c!==C.CHASIS && c!==C.REG && c!==C.LTS && c!==C.GAL && c!==C.EQ) cell.fill=fill(BLANCO);
       cell.border=lado(c===FIRST||c===C.X1?'medium':'thin', c===C.EQ||c===LAST?'medium':'thin','thin', ultima?'medium':'thin');
     }
     ws.getCell(r,C.FECHA).numFmt='mm-dd-yy';
-    ws.getCell(r,C.LTS).numFmt='#,##0.000'; ws.getCell(r,C.LPS).numFmt='0.00'; ws.getCell(r,C.KM).numFmt='#,##0';
+    ws.getCell(r,C.LTS).numFmt='#,##0.000'; ws.getCell(r,C.GAL).numFmt='#,##0.000'; ws.getCell(r,C.LPS).numFmt='0.00'; ws.getCell(r,C.KM).numFmt='#,##0';
   }
   if(mode==='dia'){
     const lastKmMap=await lastKmRosterMap();
@@ -7477,13 +7672,13 @@ async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
 }
 
 /* ===================== PDF OFICIAL (jsPDF + autoTable) ===================== */
-/* Mismo cuadro que el Excel (plantilla 19-10-26): columnas No. … NUMERO DE EQUIPO, LTS, KM, LPS. */
+/* Mismo cuadro que el Excel (plantilla 19-10-26): columnas No. … NUMERO DE EQUIPO, LTS, KM, LPS (con CANTIDAD GALONES junto a los litros). */
 async function buildOfficialPDF(recs, subtitle, mode, dateStr){
   const { jsPDF }=window.jspdf;
   const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
   const pw=doc.internal.pageSize.getWidth(), M=8, AZUL=[157,195,230], AZUL_CLARO=[189,215,238];
   /* Anchos proporcionales a las columnas de la plantilla (B a U) */
-  const xw=[5.38,10.76,10.76,10.76,10.76,17.08,13.86,13.45,14.8,15.33,10.89,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76];
+  const xw=[5.38,10.76,10.76,10.76,10.76,17.08,13.86,13.45,14.8,15.33,10.89,10.89,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76];
   const tot=xw.reduce((a,b)=>a+b,0), ancho=pw-2*M;
   const colW=xw.map(w=>w/tot*ancho);
   let y=6;
@@ -7498,40 +7693,41 @@ async function buildOfficialPDF(recs, subtitle, mode, dateStr){
   const H=(t,o)=>Object.assign({content:t},o||{});
   const extra={fillColor:AZUL_CLARO,fontStyle:'italic',fontSize:7.5};
   const head=[
-    [H('URIP, III LA PAZ.',{colSpan:20,styles:{fillColor:[255,255,255],fontStyle:'bolditalic',fontSize:7.5,lineWidth:0.4}})],
+    [H('URIP, III LA PAZ.',{colSpan:21,styles:{fillColor:[255,255,255],fontStyle:'bolditalic',fontSize:7.5,lineWidth:0.4}})],
     [H('No.',{rowSpan:2}),H('MARCA',{rowSpan:2}),H('TIPO',{rowSpan:2}),H('COLOR',{rowSpan:2}),H('MOTOR',{rowSpan:2}),H('CHASIS',{rowSpan:2}),
      H('REGISTRO',{rowSpan:2}),H('RENTADO',{rowSpan:2}),H('ORGANICO',{rowSpan:2}),
-     H('VEHICULOS ABASTECIDOS',{colSpan:4}),H('ESTATUS DEL VEHICULO',{colSpan:3}),H('NUMERO DE EQUIPO',{rowSpan:2}),
+     H('VEHICULOS ABASTECIDOS',{colSpan:5}),H('ESTATUS DEL VEHICULO',{colSpan:3}),H('NUMERO DE EQUIPO',{rowSpan:2}),
      H('LTS',{styles:extra}),H('KM',{styles:extra}),H('LPS',{styles:extra})],
-    ['FECHA','CANTIDAD LITROS','VALOR EN LPS.','KMTS','S-1','S-3','S-4',
+    ['FECHA','CANTIDAD LITROS','CANTIDAD GALONES','VALOR EN LPS.','KMTS','S-1','S-3','S-4',
      H('',{styles:{fillColor:[255,255,255]}}),H('',{styles:{fillColor:[255,255,255]}}),H('',{styles:{fillColor:[255,255,255]}})]
   ];
-  const n3=v=>v===''||v==null?'':fmtNum(v,3), n2=v=>v===''||v==null?'':Number(v).toFixed(2), km=v=>v===''||v==null?'':fmtKm(v);
+  const n3=v=>v===''||v==null?'':fmtNum(v,3), g3=v=>v===''||v==null?'':fmtGal(v,3), n2=v=>v===''||v==null?'':Number(v).toFixed(2), km=v=>v===''||v==null?'':fmtKm(v);
   const body=[];
   if(mode==='dia'){
     const lastKmMap=await lastKmRosterMap();
     ROSTER_URIP.forEach((v,i)=>{ const d=dayDataFor(v,recs,lastKmMap);
       const fila=[String(v.no),v.marca,v.tipo,v.color,v.motor,v.chasis,v.placa,v.rentado,v.organico];
       if(i===0) fila.push(H(dateStr,{rowSpan:ROSTER_URIP.length,styles:{fontStyle:'bolditalic',fontSize:8}}));
-      fila.push(n3(d.litros),n2(d.valor),km(d.kmts),v.s1,v.s3,v.s4,String(v.equipo||''),'','','');
+      fila.push(n3(d.litros),g3(d.litros),n2(d.valor),km(d.kmts),v.s1,v.s3,v.s4,String(v.equipo||''),'','','');
       body.push(fila); });
   } else {
     const sorted=[...recs].sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
     sorted.forEach((rec,i)=>{ const v=rosterOf(rec);
       body.push([String(i+1),v.marca,v.tipo,v.color,v.motor,v.chasis,v.placa,v.rentado,v.organico,
-        fechaLabel(rec.fecha),n3(rec.litros),n2(rec.lempiras),km(rec.kilometraje),v.s1,v.s3,v.s4,String(v.equipo||''),'','','']); });
-    if(!sorted.length) body.push([H('No hubo abastecimientos en este período.',{colSpan:20,styles:{textColor:[136,136,136],fontStyle:'italic'}})]);
+        fechaLabel(rec.fecha),n3(rec.litros),g3(rec.litros),n2(rec.lempiras),km(rec.kilometraje),v.s1,v.s3,v.s4,String(v.equipo||''),'','','']); });
+    if(!sorted.length) body.push([H('No hubo abastecimientos en este período.',{colSpan:21,styles:{textColor:[136,136,136],fontStyle:'italic'}})]);
   }
   const columnStyles={}; colW.forEach((w,i)=>{ columnStyles[i]={cellWidth:w}; });
-  [1,2,3,4,5,6,16].forEach(i=>{ Object.assign(columnStyles[i],{fontSize:4.6,fontStyle:'normal',cellPadding:0.3}); });  /* texto pequeño como en la plantilla (Calibri 8) */
-  Object.assign(columnStyles[10],{halign:'right',fontSize:5,fontStyle:'normal'});
+  [1,2,3,4,5,6,17].forEach(i=>{ Object.assign(columnStyles[i],{fontSize:4.6,fontStyle:'normal',cellPadding:0.3}); });  /* texto pequeño como en la plantilla (Calibri 8) */
+  [10,11].forEach(i=>Object.assign(columnStyles[i],{halign:'right',fontSize:5,fontStyle:'normal'}));
   doc.autoTable({
     head, body, startY:y+3, theme:'grid', margin:{left:M,right:M}, tableWidth:ancho,
     styles:{font:'helvetica',fontStyle:'italic',fontSize:7.5,cellPadding:0.8,halign:'center',valign:'middle',
       lineColor:[0,0,0],lineWidth:0.15,textColor:[0,0,0],overflow:'linebreak',minCellHeight:5},
     headStyles:{fillColor:AZUL,textColor:[0,0,0],fontStyle:'bolditalic',fontSize:7,halign:'center',valign:'middle'},
     columnStyles,
-    didParseCell(data){ if(data.section==='body' && data.column.index===0) data.cell.styles.fontSize=7.5; }
+    didParseCell(data){ if(data.section==='body' && data.column.index===0) data.cell.styles.fontSize=7.5;
+      if(data.section==='head' && data.row.index===2 && (data.column.index===10||data.column.index===11)) data.cell.styles.fontSize=5.6; }
   });
   /* Borde exterior grueso como en la plantilla */
   const t=doc.lastAutoTable; doc.setLineWidth(0.5); doc.setDrawColor(0);
