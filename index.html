@@ -9,7 +9,7 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-51+eSO0FsfDt8Kqovnl3SksvEfOU+TyINj/eOROdrGw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bTcCunbZPGEQX6kWDN+GYZvgk6ZKQ8Tf5UU5aFR7kpk=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Control de Abastecimiento de vehiculos URIP III</title>
@@ -4091,6 +4091,21 @@
   #crudModal .modal-box { max-width: 620px; }
   .crud-note { font-size: 12px; color: var(--ink-2); margin: -4px 0 12px; }
   .crud-veh-ro { padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px; background: #f5f7fa; font-size: 13.5px; }
+
+  /* ---------- Reportes mensuales en Excel (gasto de combustible y operatividad) ---------- */
+  #rxModal .modal-box.rx-box { max-width: 920px; }
+  .rx-grp { margin: 16px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .rx-card { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .rx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+  .rx-head b { font-size: 14px; color: #142d4e; }
+  .rx-head span { font-size: 12.5px; color: var(--ink-2); }
+  .rx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
+  .rx-grid .field { margin: 0; }
+  .rx-grid .field.w2 { grid-column: span 2; }
+  .rx-grid .field.w4 { grid-column: 1 / -1; }
+  .rx-grid label { font-size: 12px; }
+  .rx-grid textarea { min-height: 64px; }
+  @media (max-width: 700px) { .rx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rx-grid .field.w2 { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -4620,6 +4635,8 @@
           <button class="btn wa sm" id="dailyPdfBtn" type="button" style="width:auto">Compartir reporte del día (Excel)</button>
           <button class="btn dl-btn sm" id="downloadBtn">Descargar Excel</button>
           <button class="btn dl-btn sm" id="downloadPdfBtn">Descargar PDF</button>
+          <button class="btn dl-btn sm rx-btn" id="rxGastoBtn" type="button">Gasto de combustible</button>
+          <button class="btn dl-btn sm rx-btn" id="rxOperBtn" type="button">Operatividad de vehículos</button>
         </div>
         <div class="stat-row s4">
           <div class="stat"><div class="k">Abastecimientos</div><div class="v num" id="stCount">0</div></div>
@@ -4892,6 +4909,19 @@
       <div class="field"><label for="crUsuario">Registró</label><input id="crUsuario" maxlength="60"></div>
       <div class="err" id="crudErr"></div>
       <div class="share-btns"><button class="btn" id="crudSave" type="button"><span>Guardar</span></button><button class="btn ghost" id="crudCancel" type="button">Cancelar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: reportes mensuales en Excel (gasto de combustible / operatividad) -->
+<div class="modal" id="rxModal">
+  <div class="modal-box rx-box">
+    <div class="mh"><h4 id="rxTitle">Gasto de combustible</h4><button class="x" type="button" aria-label="Cerrar" id="rxClose">Cerrar</button></div>
+    <div class="mb">
+      <div class="mant-box" id="rxInfo" style="margin-bottom:14px"></div>
+      <div id="rxList"></div>
+      <div class="err" id="rxErr"></div>
+      <div class="share-btns"><button class="btn" id="rxDownload" type="button"><span>Descargar Excel</span></button><button class="btn ghost" id="rxCancel" type="button">Cancelar</button></div>
     </div>
   </div>
 </div>
@@ -7766,6 +7796,260 @@ async function downloadExcel(){
   descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fname.replace('reporte','KILOMETRAJE_URIP_III')+'.xlsx');
   toast('Reporte descargado');
 }
+/* =====================================================================
+   REPORTES MENSUALES EN EXCEL (formato de las plantillas de URIP III)
+   1) GASTO DE COMBUSTIBLE de la flota rentada y orgánica.
+   2) INVENTARIO DE OPERATIVIDAD DE VEHÍCULOS rentados y orgánicos.
+   Usan el período elegido en Reportes. Los datos salen de los abastecimientos,
+   los mantenimientos y los vehículos; antes de descargar se pueden revisar y
+   corregir los campos que la app no conoce (conductores, arrendadora, etc.).
+   ===================================================================== */
+const RX_LS='urip_repx_v1';
+const RX_MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const RX_MES_MIN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const RX_DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+let rxTipo='gasto', rxData=null;
+function rxMem(){ try{ return JSON.parse(localStorage.getItem(RX_LS)||'{}'); }catch(_){ return {}; } }
+function rxMemSet(o){ try{ localStorage.setItem(RX_LS,JSON.stringify(o)); }catch(_){} }
+/* "DEL 01 AL 30 DE NOVIEMBRE DEL AÑO 2026" */
+function rxPeriodoTxt(a,b){
+  const d1=pad(a.getDate()), d2=pad(b.getDate()), m1=RX_MESES[a.getMonth()], m2=RX_MESES[b.getMonth()];
+  if(a.getFullYear()!==b.getFullYear()) return 'DEL '+d1+' DE '+m1+' DEL AÑO '+a.getFullYear()+' AL '+d2+' DE '+m2+' DEL AÑO '+b.getFullYear();
+  if(a.getMonth()!==b.getMonth()) return 'DEL '+d1+' DE '+m1+' AL '+d2+' DE '+m2+' DEL AÑO '+b.getFullYear();
+  return 'DEL '+d1+' AL '+d2+' DE '+m2+' DEL AÑO '+b.getFullYear();
+}
+function rxRoster(v){ return ROSTER_URIP.find(x=>normPlaca(x.placa)===normPlaca(v.placa) || (v.numeroEquipo && String(x.equipo)===String(v.numeroEquipo)))||null; }
+function rxEsOrganico(v){ const r=rxRoster(v); return r ? r.organico==='X' : grupoDe(v)==='moto'; }
+/* Observación a partir de un mantenimiento registrado en la app */
+function rxObsMant(v,m){
+  const d=new Date(m.fecha);
+  const car=[['Marca',v.marca],['Tipo',v.tipo],['Modelo',v.modelo],['Color',v.color],['Año',v.anio],['Placas',v.placa],
+    ['Motor',v.motor],['Chasis',v.chasis],['Número de equipo',v.numeroEquipo]]
+    .filter(x=>x[1]!=null && String(x[1]).trim()!=='').map(x=>x[0]+' '+x[1]).join(', ');
+  let t='El día '+RX_DIAS[d.getDay()]+' '+pad(d.getDate())+' de '+RX_MES_MIN[d.getMonth()]+' del año '+d.getFullYear()+
+    ', se entregó en las instalaciones del '+(m.taller?'taller '+m.taller:'taller')+
+    ' para realizarle mantenimiento preventivo al vehículo con las siguientes características: '+car+
+    ', con un kilometraje de '+fmtKm(m.kilometraje)+' km';
+  const desc=lineasDesc(m.descripcion||'');
+  if(desc.length) t+=', realizándole lo siguiente: '+desc.join(', ');
+  if(m.conductor) t+='. Conductor: '+m.conductor;
+  return t+'.';
+}
+async function rxRecolectar(){
+  const {start,end}=rangeFor(period,$('#refDate').value);
+  const all=await loadAll();
+  let mants=[];
+  try{ const r=await sb.from('mantenimientos').select('*').gte('fecha',start.toISOString()).lte('fecha',end.toISOString()).order('fecha',{ascending:true});
+    if(!r.error && Array.isArray(r.data)) mants=r.data; }catch(_){}
+  const d0=new Date(start.getFullYear(),start.getMonth(),start.getDate()), d1=new Date(end.getFullYear(),end.getMonth(),end.getDate());
+  const dias=Math.round((d1-d0)/86400000)+1;
+  const mem=rxMem(), memM=lsGet(), pick=(k,id,def)=>(mem[k] && mem[k][id]!=null && mem[k][id]!=='')?mem[k][id]:def;
+  const orden=v=>{ const r=rxRoster(v); return r?r.no:100; };
+  const lista=[...vehiculos].sort((a,b)=>orden(a)-orden(b)||String(a.placa).localeCompare(String(b.placa),'es'));
+  const filas=lista.map(v=>{
+    const org=rxEsOrganico(v);
+    const recs=all.filter(r=>r.vehiculoId===v.id || (!r.vehiculoId && normPlaca(vehChars(r).placa)===normPlaca(v.placa)));
+    const enP=recs.filter(r=>{ const d=new Date(r.fecha); return d>=start && d<=end; });
+    const litros=enP.reduce((s,r)=>s+Number(r.litros||0),0), lps=enP.reduce((s,r)=>s+Number(r.lempiras||0),0);
+    const ms=mants.filter(m=>String(m.vehiculo_id)===String(v.id));
+    const kms=recs.filter(r=>new Date(r.fecha)<=end).map(r=>Number(r.kilometraje||0)).concat(ms.map(m=>Number(m.kilometraje||0)));
+    const base=kmBaseRoster(v); if(base!=null) kms.push(base);
+    const km=kms.length?Math.max.apply(null,kms):'';
+    const diasTaller=new Set(ms.map(m=>toDateStr(new Date(m.fecha)))).size;
+    return { id:v.id, v, org, n:enP.length, litros, lps, km,
+      comb: pick('comb',v.id, grupoDe(v)==='moto'?'GASOLINA':'DIESEL'),
+      obs: ms.length ? ms.map(m=>rxObsMant(v,m)).join('\n') : 'SIN NOVEDAD',
+      asig: pick('asig',v.id,'URIP-III, LA PAZ, LA PAZ'),
+      diasOp: String(Math.max(0,dias-diasTaller))+(org?'':' BASE'),
+      diasTaller: String(diasTaller),
+      comodin: pick('com',v.id,'N/A'),
+      arr: pick('arr',v.id, org?'SECRETARIA DE SEGURIDAD':'HERTZ'),
+      cond: pick('cond',v.id,(memM.cond && memM.cond[v.id])||'') };
+  });
+  return { start, end, dias, filas, periodo:rxPeriodoTxt(start,end) };
+}
+
+/* ---------- Ventana para revisar y completar antes de descargar ---------- */
+async function abrirRX(tipo){
+  if(!currentUser || currentUser.rol!=='admin') return;
+  rxTipo=tipo; $('#rxErr').textContent='';
+  $('#rxTitle').textContent=tipo==='gasto'?'Gasto de combustible (Excel)':'Operatividad de vehículos (Excel)';
+  $('#rxList').innerHTML='<div class="mant-box">Calculando con los abastecimientos y mantenimientos…</div>';
+  $('#rxModal').classList.add('show');
+  try{ rxData=await rxRecolectar(); }catch(e){ $('#rxList').innerHTML=''; $('#rxErr').textContent='No se pudieron leer los datos: '+((e&&e.message)||'sin conexión'); return; }
+  const tL=rxData.filas.reduce((s,f)=>s+f.litros,0), tP=rxData.filas.reduce((s,f)=>s+f.lps,0);
+  $('#rxInfo').innerHTML='Período: <b>'+escH(rxData.periodo)+'</b> ('+rxData.dias+(rxData.dias===1?' día':' días')+'). '+
+    (tipo==='gasto' ? 'Consumo total: <b>'+fmtNum(tL)+'</b> litros · <b>'+fmtGal(tL)+'</b> galones · <b>'+fmtLps(tP)+'</b>. ' : '')+
+    'Para otro mes, cambie el período arriba (Mensual + fecha de referencia). Revise los campos y pulse <b>Descargar Excel</b>.';
+  const inp=(i,k,lbl,val,cls,type)=>'<div class="field '+(cls||'')+'"><label>'+lbl+'</label>'+
+    (type==='area' ? '<textarea data-i="'+i+'" data-k="'+k+'" maxlength="2000" rows="3">'+escH(val)+'</textarea>'
+     : type==='comb' ? '<select data-i="'+i+'" data-k="'+k+'"><option value="GASOLINA"'+(val==='GASOLINA'?' selected':'')+'>Gasolina</option><option value="DIESEL"'+(val==='DIESEL'?' selected':'')+'>Diésel</option></select>'
+     : '<input data-i="'+i+'" data-k="'+k+'" maxlength="'+(k==='cond'?200:60)+'" value="'+escH(val)+'"'+(type==='num'?' inputmode="numeric"':'')+'>')+'</div>';
+  const card=(f,i)=>{ const v=f.v;
+    const res = tipo==='gasto'
+      ? (f.n ? f.n+(f.n===1?' abastecimiento':' abastecimientos')+' · '+fmtNum(f.litros)+' L · '+fmtGal(f.litros,3)+' gal · '+fmtLps(f.lps) : 'Sin abastecimientos en el período (N/A)')
+      : 'Km actual: '+(f.km!==''?fmtKm(f.km):'—');
+    const campos = tipo==='gasto'
+      ? inp(i,'comb','Tipo de combustible',f.comb,'','comb')+inp(i,'obs','Observaciones',f.obs,'w4','area')
+      : inp(i,'asig','Asignación',f.asig,'w2')+inp(i,'diasOp','Días operativos',f.diasOp)+inp(i,'diasTaller','Días en taller',f.diasTaller,'','num')+
+        inp(i,'comodin','Comodín',f.comodin)+inp(i,'arr','Arrendadora',f.arr)+inp(i,'km','Kilometraje actual',f.km,'','num')+
+        inp(i,'cond','Conductores',f.cond,'w4')+inp(i,'obs','Observación',f.obs,'w4','area');
+    return '<div class="rx-card"><div class="rx-head"><b>'+escH(v.placa+' · '+v.marca+' '+v.modelo)+'</b><span>'+escH(res)+'</span></div><div class="rx-grid">'+campos+'</div></div>'; };
+  const ren=rxData.filas.map((f,i)=>f.org?'':card(f,i)).join(''), org=rxData.filas.map((f,i)=>f.org?card(f,i):'').join('');
+  $('#rxList').innerHTML=(ren?'<div class="rx-grp">Vehículos rentados</div>'+ren:'')+(org?'<div class="rx-grp">Vehículos orgánicos</div>'+org:'')||
+    '<div class="mant-box">No hay vehículos registrados.</div>';
+}
+function rxLeerCampos(){
+  $('#rxList').querySelectorAll('[data-i]').forEach(el=>{ const f=rxData.filas[+el.dataset.i]; if(!f) return;
+    const k=el.dataset.k; let val=el.tagName==='TEXTAREA' ? String(el.value||'').replace(/\r/g,'').trim().slice(0,2000) : limpiarTxt(el.value,k==='cond'?200:60);
+    if(k==='km'){ const n=numRango(String(val).replace(/[^\d.]/g,''),0,KM_MAX); val=isNaN(n)?'':n; }
+    f[k]=val; });
+  const mem=rxMem(); ['comb','asig','com','arr','cond'].forEach(k=>{ mem[k]=mem[k]||{}; });
+  rxData.filas.forEach(f=>{ mem.comb[f.id]=f.comb; mem.asig[f.id]=f.asig; mem.com[f.id]=f.comodin; mem.arr[f.id]=f.arr; if(f.cond) mem.cond[f.id]=f.cond; });
+  rxMemSet(mem);
+}
+const cerrarRX=()=>$('#rxModal').classList.remove('show');
+$('#rxClose').addEventListener('click',cerrarRX); $('#rxCancel').addEventListener('click',cerrarRX);
+$('#rxGastoBtn').addEventListener('click',()=>abrirRX('gasto'));
+$('#rxOperBtn').addEventListener('click',()=>abrirRX('oper'));
+$('#rxDownload').addEventListener('click',async()=>{
+  if(!rxData) return; const btn=$('#rxDownload'); $('#rxErr').textContent='';
+  btn.disabled=true; btn.querySelector('span').textContent='Generando…';
+  try{
+    rxLeerCampos();
+    const wb = rxTipo==='gasto' ? rxExcelGasto(rxData) : rxExcelOper(rxData);
+    const buf=await wb.xlsx.writeBuffer();
+    const e=rxData.end, sfx=e.getFullYear()+'-'+pad(e.getMonth()+1);
+    descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
+      (rxTipo==='gasto'?'GASTO_COMBUSTIBLE_URIP_III_':'OPERATIVIDAD_VEHICULOS_URIP_III_')+sfx+'.xlsx');
+    auditar('exportar_excel',{seccion:rxTipo==='gasto'?'Gasto de combustible':'Operatividad de vehículos',periodo:period});
+    toast('Excel descargado'); cerrarRX();
+  }catch(e){ $('#rxErr').textContent='No se pudo generar el Excel: '+((e&&e.message)||'error'); }
+  finally{ btn.disabled=false; btn.querySelector('span').textContent='Descargar Excel'; }
+});
+
+/* ---------- Utilidades de ExcelJS ---------- */
+const RX_TH={style:'thin'}, RX_BOX={top:RX_TH,left:RX_TH,bottom:RX_TH,right:RX_TH};
+const RX_GRIS={type:'pattern',pattern:'solid',fgColor:{argb:'FFBFBFBF'}};
+const RX_AZUL={type:'pattern',pattern:'solid',fgColor:{argb:'FF2E4E6B'}};
+const RX_CEN={horizontal:'center',vertical:'middle',wrapText:true};
+/* Escribe (y combina) un rango con el mismo estilo en todas sus celdas */
+function rxPut(ws,r1,c1,r2,c2,val,font,al,fill,border){
+  if(r1!==r2 || c1!==c2) ws.mergeCells(r1,c1,r2,c2);
+  for(let r=r1;r<=r2;r++) for(let c=c1;c<=c2;c++){ const x=ws.getCell(r,c);
+    if(font) x.font=font; x.alignment=al||RX_CEN; if(fill) x.fill=fill; if(border) x.border=border; }
+  ws.getCell(r1,c1).value=(val===''||val==null)?null:val;
+  return ws.getCell(r1,c1);
+}
+/* Alto de fila según el texto más largo (ancho de columna en caracteres) */
+function rxAlto(textos,min){ let h=min||30;
+  textos.forEach(([t,w,pt])=>{ if(!t) return; const porLinea=Math.max(8,Math.floor(w*1.15*11/(pt||12)));
+    const lineas=String(t).split('\n').reduce((s,p)=>s+Math.max(1,Math.ceil(p.length/porLinea)),0);
+    h=Math.max(h,lineas*(pt||12)*1.35+8); });
+  return Math.min(409,Math.round(h*100)/100);
+}
+const rxNumAnio=a=>/^\d{4}$/.test(String(a||'').trim())?Number(a):(a||'');
+/* Grado, sello con firma, nombre y cargo de la jefatura */
+function rxFirma(wb,ws,r,cGrado1,cGrado2,cNom1,cNom2,colImg){
+  rxPut(ws,r,cGrado1,r,cGrado2,ROSTER_GRADO,{name:'Calibri',size:24,bold:true},{horizontal:'center',vertical:'middle'});
+  ws.getRow(r).height=31.5;
+  for(let k=1;k<=3;k++) ws.getRow(r+k).height=72;
+  try{ const id=wb.addImage({base64:IMG_SELLO,extension:'png'});
+    ws.addImage(id,{tl:{col:colImg,row:r+0.2},ext:{width:620,height:285}}); }catch(_){}
+  rxPut(ws,r+5,cNom1,r+5,cNom2,ROSTER_JEFE,{name:'Calibri',size:26,bold:true},{horizontal:'center',vertical:'middle'});
+  rxPut(ws,r+6,cNom1,r+6,cNom2,ROSTER_CARGO,{name:'Calibri',size:26,bold:true},{horizontal:'center',vertical:'middle'});
+  ws.getRow(r+5).height=33.75; ws.getRow(r+6).height=33.75;
+}
+function rxHoja(wb,nombre,anchos,zoom){
+  const ws=wb.addWorksheet(nombre,{views:[{showGridLines:false,zoomScale:zoom}],
+    pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,
+      margins:{left:0.3,right:0.3,top:0.4,bottom:0.4,header:0.2,footer:0.2}}});
+  anchos.forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
+  return ws;
+}
+
+/* ---------- 1) GASTO DE COMBUSTIBLE ---------- */
+function rxExcelGasto(d){
+  const wb=new ExcelJS.Workbook();
+  /* A..P como la plantilla URIP_III.xlsx */
+  const ws=rxHoja(wb,'COMBUSTIBLE',[6,15.71,19,32,21.86,9,29.29,21.57,24.71,15.57,10,17.29,20.71,13.86,22.57,118.29],60);
+  const CAM=(sz,b)=>({name:'Cambria',size:sz,bold:!!b}), BA=(sz,b,col)=>({name:'Book Antiqua',size:sz,bold:!!b,color:col?{argb:col}:undefined});
+  const CENTRO={horizontal:'center',vertical:'middle'};
+  [['REPUBLICA DE HONDURAS',false,32.25],['SECRETARIA DE ESTADO EN EL DESPACHO DE SEGURIDAD',false,18],['DIRECCION GENERAL  DE LA POLICIA NACIONAL',false,18],
+   ['DIRECCION DE INTELIGENCIA POLICIAL',true,18],['URIP-III',true,18]]
+    .forEach(([t,b,h],i)=>{ rxPut(ws,i+1,1,i+1,15,t,CAM(14,b),CENTRO); ws.getRow(i+1).height=h; });
+  let r=7;
+  rxPut(ws,r,1,r,15,'GASTO DE COMBUSTIBLE DE LA FLOTA VEHICULAR RENTADOS CORRESPONDIENTE '+d.periodo,BA(16,true),CENTRO); ws.getRow(r).height=20.25;
+  const tabla=(r0,titulo,colPlaca,org)=>{
+    const fH=org?BA(12,false,'FFFFFFFF'):BA(14,true), fill=org?RX_AZUL:RX_GRIS;
+    rxPut(ws,r0,1,r0,9,titulo,fH,RX_CEN,fill,RX_BOX);
+    rxPut(ws,r0,10,r0,11,'TIPO DE COMBUSTIBLE',fH,RX_CEN,fill,RX_BOX);
+    rxPut(ws,r0,12,r0,14,'CONSUMO DURANTE EL MES',fH,RX_CEN,fill,RX_BOX);
+    rxPut(ws,r0,15,r0,15,'TOTAL',fH,RX_CEN,fill,RX_BOX);
+    rxPut(ws,r0,16,r0+1,16,'OBSERVACIONES',fH,RX_CEN,fill,RX_BOX);
+    ['No.','MARCA','TIPO','COLOR','MODELO','AÑO','SERIE','MOTOR',colPlaca,'GASOLINA','DIESEL','GALONES','LITROS','VALOR POR LITRO','LEMPIRAS']
+      .forEach((t,i)=>rxPut(ws,r0+1,i+1,r0+1,i+1,t,fH,RX_CEN,fill,RX_BOX));
+    ws.getRow(r0).height=org?15.75:22.5; ws.getRow(r0+1).height=org?31.5:56.25;
+    const filas=d.filas.filter(f=>f.org===org); let rr=r0+2;
+    if(!filas.length){ rxPut(ws,rr,1,rr,16,'SIN VEHÍCULOS REGISTRADOS',BA(11),RX_CEN,null,RX_BOX); ws.getRow(rr).height=20; return rr; }
+    filas.forEach((f,i)=>{ const v=f.v, fD=BA(org?11:12), hay=f.litros>0;
+      const vals=[i+1,v.marca,v.tipo,v.color,v.modelo,rxNumAnio(v.anio),v.chasis,v.motor,v.placa,
+        f.comb==='GASOLINA'?'X':(org?'N/A':''), f.comb==='DIESEL'?'X':(org?'N/A':''),
+        hay?Math.round(galDe(f.litros)*1000)/1000:'N/A', hay?Math.round(f.litros*100)/100:'N/A',
+        hay&&f.lps>0?Math.round(f.lps/f.litros*100)/100:'N/A', hay?Math.round(f.lps*100)/100:'N/A', f.obs||'SIN NOVEDAD'];
+      vals.forEach((val,c)=>{ const cell=rxPut(ws,rr,c+1,rr,c+1,val,fD,(c===15 && val!=='SIN NOVEDAD')?{horizontal:'justify',vertical:'middle',wrapText:true}:RX_CEN,null,RX_BOX);
+        if(typeof val==='number') cell.numFmt=[null,null,null,null,null,'0',null,null,null,null,null,'#,##0.000','#,##0.00','0.00','#,##0.00'][c]||'General'; });
+      ws.getRow(rr).height=rxAlto([[f.obs,118,12],[v.modelo,21,12],[v.color,32,12]],org?16.5:30); rr++; });
+    return rr-1;
+  };
+  let fin=tabla(9,'CARACTERISTICAS DEL VEHICULO RENTADOS','PLACA',false);
+  /* Flota orgánica */
+  r=fin+2;
+  [['SECRETARIA DE ESTADO EN EL DESPACHO DE SEGURIDAD',false],['',false],['DIRECCION DE INTELIGENCIA POLICIAL',true],['URIP-III',true]]
+    .forEach(([t,b],i)=>rxPut(ws,r+i,1,r+i,15,t,CAM(11,b),CENTRO));
+  r+=5;
+  rxPut(ws,r,1,r,15,'GASTO DE COMBUSTIBLE DE LA FLOTA VEHICULAR ORGANICA CORRESPONDIENTE '+d.periodo,CAM(12,true),CENTRO); ws.getRow(r).height=15.75;
+  fin=tabla(r+2,'CARACTERISTICAS DEL VEHICULO TIPO MOTOCICLETAS ORGANICOS','REGISTRO',true);
+  rxFirma(wb,ws,fin+5,5,15,8,12,6.6);
+  return wb;
+}
+
+/* ---------- 2) INVENTARIO DE OPERATIVIDAD DE VEHÍCULOS ---------- */
+function rxExcelOper(d){
+  const wb=new ExcelJS.Workbook();
+  /* A..Q como la plantilla OPERATIVIDAD_DE_VEHICULOS.xlsx */
+  const ws=rxHoja(wb,'OPERATIVIDAD',[5.71,18.57,20.57,14.29,18.71,19.29,33.86,23.86,23.14,17.71,21.29,19.14,24.86,25.86,36.43,22.14,123.86],50);
+  const CAM=(sz,b)=>({name:'Cambria',size:sz,bold:!!b});
+  const CENTRO={horizontal:'center',vertical:'middle'};
+  const ENC=['No.','MARCA','REGISTRO','PLACA','TIPO','MOTOR','CHASIS','MODELO','COLOR','ASIGNACION','DIAS OPERATIVOS DURANTE EL MES','DIAS EN TALLER','COMODIN','ARRENDADORA','CONDUCTORES','KILOMETRAJE ACTUAL','OBSERVACION'];
+  ['REPUBLICA DE HONDURAS','SECRETARIA  DE SEGURIDAD','DIRECCION GENERAL  POLICIA NACIONAL','DIRECCION DE INTELIGENCIA POLICIAL','URIP-III, LA PAZ']
+    .forEach((t,i)=>{ rxPut(ws,i+2,1,i+2,17,t,CAM(16,true),CENTRO); ws.getRow(i+2).height=20.25; });
+  const tabla=(r0,org)=>{
+    const fH={name:'Times New Roman',size:12,bold:true};
+    ENC.forEach((t,i)=>rxPut(ws,r0,i+1,r0,i+1,t,fH,RX_CEN,RX_GRIS,RX_BOX));
+    ws.getRow(r0).height=org?63:68.25;
+    const filas=d.filas.filter(f=>f.org===org); let rr=r0+1;
+    if(!filas.length){ rxPut(ws,rr,1,rr,17,'SIN VEHÍCULOS REGISTRADOS',{name:'Times New Roman',size:12},RX_CEN,null,RX_BOX); ws.getRow(rr).height=20; return rr; }
+    filas.forEach((f,i)=>{ const v=f.v, fD=org?{name:'Book Antiqua',size:11}:{name:'Times New Roman',size:12};
+      const nT=Number(f.diasTaller), diasT=(String(f.diasTaller).trim()!=='' && isFinite(nT))?nT:f.diasTaller;
+      const vals=[i+1,v.marca,'N/A',v.placa,v.tipo,v.motor,v.chasis,v.modelo,v.color,f.asig,f.diasOp,diasT,f.comodin,f.arr,f.cond,f.km,f.obs||'SIN NOVEDAD'];
+      vals.forEach((val,c)=>{ const al=c===14?{horizontal:'left',vertical:'middle',wrapText:true}:(c===16 && val!=='SIN NOVEDAD')?{horizontal:'justify',vertical:'middle',wrapText:true}:RX_CEN;
+        const cell=rxPut(ws,rr,c+1,rr,c+1,val,fD,al,null,RX_BOX); if(c===15 && typeof val==='number') cell.numFmt='#,##0'; });
+      ws.getRow(rr).height=rxAlto([[f.obs,124,12],[f.cond,36,12],[f.asig,17,12],[f.arr,26,12]],org?30:40); rr++; });
+    return rr-1;
+  };
+  rxPut(ws,7,1,7,17,'INVENTARIO DE OPERATIVIDAD DE VEHICULOS RENTADOS '+d.periodo,CAM(18,true),CENTRO,null,{bottom:RX_TH});
+  ws.getRow(7).height=39;
+  let fin=tabla(8,false), r=fin+3;
+  [['SECRETARIA DE ESTADO EN EL DESPACHO DE SEGURIDAD',false],['',false],['DIRECCION DE INTELIGENCIA POLICIAL',true],['URIP-III',true]]
+    .forEach(([t,b],i)=>{ rxPut(ws,r+i,3,r+i,17,t,CAM(16,b),CENTRO); ws.getRow(r+i).height=20.25; });
+  r+=5;
+  rxPut(ws,r,3,r,17,'INVENTARIO DE OPERATIVIDAD DE VEHICULOS ORGANICOS '+d.periodo,CAM(16,true),CENTRO); ws.getRow(r).height=47.25;
+  fin=tabla(r+1,true);
+  rxFirma(wb,ws,fin+3,3,16,9,12,7.3);
+  return wb;
+}
+
 function descargarBlob(blob,filename){ const url=URL.createObjectURL(blob); const a=document.createElement('a');
   a.href=url; a.download=filename; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); }
 
