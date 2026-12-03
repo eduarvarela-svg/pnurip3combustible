@@ -9,7 +9,7 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bTcCunbZPGEQX6kWDN+GYZvgk6ZKQ8Tf5UU5aFR7kpk=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o+uIL/eIMPiP1WFPBSbL9Jx05DQWsKvjnk9iCVjnNMY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Control de Abastecimiento de vehiculos URIP III</title>
@@ -4094,6 +4094,11 @@
 
   /* ---------- Reportes mensuales en Excel (gasto de combustible y operatividad) ---------- */
   #rxModal .modal-box.rx-box { max-width: 920px; }
+  .gal-quick { display: flex; flex-wrap: wrap; }
+  .gal-quick button { flex: 1 1 auto; }
+  .gal-prev { margin: 4px 0 8px; }
+  .gal-prev .stat { padding: 10px 12px; }
+  .gal-prev .stat .v { font-size: 18px; }
   .rx-grp { margin: 16px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
   .rx-card { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
   .rx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
@@ -4106,6 +4111,76 @@
   .rx-grid label { font-size: 12px; }
   .rx-grid textarea { min-height: 64px; }
   @media (max-width: 700px) { .rx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rx-grid .field.w2 { grid-column: 1 / -1; } }
+  /* =====================================================================
+     v3 · Alertas compactas, estado "En taller", descargas ordenadas, teléfono
+     ===================================================================== */
+  /* Resumen de alertas de una sola línea + detalle desplegable */
+  #app .wl-alert.compact { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 8px 12px; }
+  #app .wl-alert.compact .wl-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+  #app .wl-alert.compact b { display: inline; font-size: 13px; }
+  #app .wl-alert .wl-venc { font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 2px; background: #b42318; color: #fff !important; }
+  #app .wl-toggle { flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 700; color: #142d4e !important; background: #fff; border: 1px solid #c9b86f;
+    border-radius: 3px; padding: 5px 12px; cursor: pointer; }
+  #app .wl-toggle::after { content: " ▾"; }
+  #app .wl-toggle[aria-expanded="true"]::after { content: " ▴"; }
+  #app .wl-toggle:hover { background: #fffbea; }
+  main:has(#opSelect.hidden) .wl-toggle { display: none; }
+  #mantAlerts.collapsed { display: none !important; }
+  #app .ma-item { gap: 8px 14px; }
+  #app .ma-item.taller { border-left-color: #142d4e !important; }
+  .ma-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 220px; }
+  .badge-taller { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 2px; font-size: 11.5px; font-weight: 700;
+    background: #142d4e; color: #fff; letter-spacing: .02em; }
+  .badge-taller::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f2c14e; }
+  #app .veh-card.en-taller { border-top-color: #b69a42 !important; background: #fbfaf5; }
+  #app .veh-card [data-abast][disabled] { opacity: .55; cursor: not-allowed; }
+  .link-btn { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 12.5px; font-weight: 600; color: #1d4f9c; text-decoration: underline;
+    text-underline-offset: 3px; cursor: pointer; }
+  .link-btn:hover { color: #0b2e63; }
+  .mant-ctrls .mc-l { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+  .mant-ctrls .mc-l select { width: auto; min-width: 120px; padding: 5px 8px; font-size: 13px; }
+  /* Botones de descarga agrupados */
+  .dl-groups { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; justify-content: flex-end; }
+  .dl-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dl-lbl { flex: 1 0 100%; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  /* Estadísticas con 5 indicadores */
+  .kpis.k5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .kpis.k5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* ---------- Teléfono: menos saturación, botones en orden ---------- */
+  @media (max-width: 700px) {
+    #app .filters { gap: 10px; }
+    #app .filters .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    #app .filters .seg button { width: 100%; }
+    #app .filters .fdate { flex: 1 1 140px; }
+    #app .filters .grow { display: none; }
+    .dl-groups { width: 100%; flex-direction: column; align-items: stretch; gap: 12px; }
+    .dl-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dl-group .btn { width: 100%; min-height: 42px; padding: 8px 10px; font-size: 13px; white-space: normal; line-height: 1.2; }
+    .dl-group .dl-lbl { grid-column: 1 / -1; }
+    .dl-group .btn:nth-of-type(odd):last-of-type { grid-column: 1 / -1; }
+    .kpis.k5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis.k5 .kpi:last-child { grid-column: 1 / -1; }
+    #app .stat-row.s4 { gap: 8px; }
+    #app .stat-row.s4 .stat { padding: 10px 12px; }
+    #app .stat-row.s4 .stat .v { font-size: 19px; }
+    #app .wl-alert.compact { padding: 8px 10px; }
+    #app .wl-toggle { width: 100%; padding: 8px 12px; }
+    #app .ma-item { flex-direction: column; align-items: stretch; }
+    #app .ma-item > * { flex: 0 0 auto !important; }
+    #app .ma-item .ma-chips { align-items: flex-start; }
+    #app .ma-item .mant-acts, #app .veh-card .mant-acts { display: grid; grid-template-columns: 1fr; }
+    #app .ma-item .mini, #app .veh-card .mant-acts .mini { width: 100%; min-height: 40px; white-space: normal; }
+    #app .veh-card .row-actions { flex-direction: column; align-items: stretch; gap: 6px; }
+    #app .veh-card .row-actions .btn { width: 100%; min-height: 44px; }
+    #app .veh-card .row-actions .link-btn { align-self: center; }
+    .mant-ctrls { display: grid !important; grid-template-columns: 1fr; gap: 8px; }
+    .mant-ctrls .mc-l { justify-content: space-between; }
+    .mant-ctrls .mini { width: 100%; min-height: 38px; }
+    #app .crud-sec .filters .btn { flex: 1 1 45%; }
+    #app .odo-acts { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; }
+    #app .odo-acts .btn { width: 100%; }
+    .rx-grid { grid-template-columns: 1fr 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -4460,15 +4535,17 @@
         </div>
       </div>
 
-      <div class="kpis">
+      <div class="kpis k5">
         <div class="kpi" style="--kc:var(--navy)"><div class="k">Abastecimientos</div>
           <div class="v" id="gsCount">0</div><div class="s" id="gsCountS">&nbsp;</div></div>
         <div class="kpi" style="--kc:var(--amber)"><div class="k">Total gastado</div>
           <div class="v" id="gsLps">L 0.00</div><div class="s" id="gsLpsS">&nbsp;</div></div>
         <div class="kpi" style="--kc:var(--azul)"><div class="k">Litros</div>
           <div class="v" id="gsLts">0.00</div><div class="s" id="gsLtsS">&nbsp;</div></div>
+        <div class="kpi" style="--kc:#5b6f8a"><div class="k">Galones</div>
+          <div class="v" id="gsGal">0.00</div><div class="s" id="gsGalS">&nbsp;</div></div>
         <div class="kpi" style="--kc:var(--green)"><div class="k">Precio promedio</div>
-          <div class="v" id="gsPrecio">—</div><div class="s">por litro</div></div>
+          <div class="v" id="gsPrecio">—</div><div class="s" id="gsPrecioS">por litro</div></div>
       </div>
 
       <div class="charts-empty hidden" id="chartsEmpty"><b>Sin abastecimientos en este período</b>Elija otro período para ver las estadísticas.</div>
@@ -4477,7 +4554,7 @@
         <div class="chart-card wide">
           <div class="cc-head">
             <div><h4>Consumo de combustible</h4><p id="chConsumoSub">Por día</p></div>
-            <div class="cc-toggle" id="consumoTg"><button data-m="l" class="active">Litros</button><button data-m="p">Lempiras</button></div>
+            <div class="cc-toggle" id="consumoTg"><button data-m="l" class="active">Litros</button><button data-m="g">Galones</button><button data-m="p">Lempiras</button></div>
           </div>
           <div class="chart-box"><canvas id="chConsumo" role="img" aria-label="Consumo de combustible en el tiempo"></canvas></div>
           <div class="cc-foot" id="consumoFoot"></div>
@@ -4528,7 +4605,7 @@
         <div class="chart-card wide">
           <div class="cc-head"><div><h4>Detalle por vehículo</h4><p>Resumen del período · el rendimiento se calcula con el kilometraje registrado</p></div></div>
           <div class="table-scroll"><table class="st-table">
-            <thead><tr><th>Vehículo</th><th class="n">Abast.</th><th class="n">Litros</th><th class="n">Lempiras</th><th class="n">Recorrido</th><th class="n">Rendimiento</th></tr></thead>
+            <thead><tr><th>Vehículo</th><th class="n">Abast.</th><th class="n">Litros</th><th class="n">Galones</th><th class="n">Lempiras</th><th class="n">Recorrido</th><th class="n">Rendimiento</th></tr></thead>
             <tbody id="stTbody"></tbody></table></div>
         </div>
       </div>
@@ -4632,11 +4709,15 @@
           <div class="fdate hidden" id="fromWrap"><label for="fromDate">Desde</label><input id="fromDate" type="date"></div>
           <div class="fdate hidden" id="toWrap"><label for="toDate">Hasta</label><input id="toDate" type="date"></div>
           <div class="grow"></div>
-          <button class="btn wa sm" id="dailyPdfBtn" type="button" style="width:auto">Compartir reporte del día (Excel)</button>
-          <button class="btn dl-btn sm" id="downloadBtn">Descargar Excel</button>
-          <button class="btn dl-btn sm" id="downloadPdfBtn">Descargar PDF</button>
-          <button class="btn dl-btn sm rx-btn" id="rxGastoBtn" type="button">Gasto de combustible</button>
-          <button class="btn dl-btn sm rx-btn" id="rxOperBtn" type="button">Operatividad de vehículos</button>
+          <div class="dl-groups">
+            <div class="dl-group"><span class="dl-lbl">Reporte oficial</span>
+              <button class="btn dl-btn sm" id="downloadBtn">Descargar Excel</button>
+              <button class="btn dl-btn sm" id="downloadPdfBtn">Descargar PDF</button>
+              <button class="btn dl-btn sm" id="galExcelBtn" type="button">Excel con galones</button></div>
+            <div class="dl-group"><span class="dl-lbl">Reportes mensuales</span>
+              <button class="btn dl-btn sm rx-btn" id="rxGastoBtn" type="button">Gasto de combustible</button>
+              <button class="btn dl-btn sm rx-btn" id="rxOperBtn" type="button">Operatividad de vehículos</button></div>
+          </div>
         </div>
         <div class="stat-row s4">
           <div class="stat"><div class="k">Abastecimientos</div><div class="v num" id="stCount">0</div></div>
@@ -4717,8 +4798,9 @@
         <div id="cfgSetup" class="setup-box hidden"></div>
         <div class="cfg-layout" id="cfgBody">
           <nav class="cfg-nav" id="cfgNav" aria-label="Secciones de configuración">
-            <a href="#cfgMant" class="on">Mantenimiento preventivo</a><a href="#cfgRep">Reporte de mantenimiento</a>
-            <a href="#cfgJefe">Firmas de reportes</a><a href="#cfgGas">Gasolineras</a><a href="#cfgSeg">Seguridad</a><a href="#cfgSis">Información del sistema</a>
+            <a href="#cfgMant" class="on">Mantenimiento preventivo</a><a href="#cfgFren">Frenos y taller</a><a href="#cfgRep">Reporte de mantenimiento</a>
+            <a href="#cfgAbast">Abastecimiento</a><a href="#cfgJefe">Firmas de reportes</a><a href="#cfgRepX">Reportes Excel</a>
+            <a href="#cfgGas">Gasolineras</a><a href="#cfgSeg">Seguridad</a><a href="#cfgSis">Información del sistema</a>
           </nav>
           <div>
             <section class="cfg-sec" id="cfgMant"><header><h4>Mantenimiento preventivo</h4><p>Intervalos y aviso anticipado. Aplica a vehículos que no tienen un límite propio.</p></header>
@@ -4726,7 +4808,20 @@
                 <div class="field"><label for="cfMantInt">Intervalo pick up y otros (km)</label><input id="cfMantInt" type="number" min="1000" max="50000" step="500"></div>
                 <div class="field"><label for="cfMantMoto">Intervalo motocicletas (km)</label><input id="cfMantMoto" type="number" min="500" max="50000" step="500"></div>
                 <div class="field"><label for="cfMantAviso">Avisar cuando falten (km)</label><input id="cfMantAviso" type="number" min="100" max="10000" step="100"></div>
-              </div></div></section>
+              </div>
+              <div class="field"><label for="cfMantOpc">Intervalos disponibles por vehículo (km)</label><input id="cfMantOpc" maxlength="80" placeholder="3000, 5000, 7000, 10000">
+                <div class="cfg-help">Separados por coma. Aparecen en Vehículos → "Preventivo cada" (por ejemplo, diésel cada 5,000 y otros cada 7,000).</div></div>
+              </div></section>
+            <section class="cfg-sec" id="cfgFren"><header><h4>Frenos y taller</h4><p>Mantenimiento de frenos y comportamiento de los vehículos que están en el taller.</p></header>
+              <div class="cfg-body"><div class="cfg-grid">
+                <div class="field"><label for="cfFrenInt">Intervalo de frenos sugerido (km)</label><input id="cfFrenInt" type="number" min="500" max="50000" step="500"></div>
+                <div class="field"><label for="cfFrenAviso">Avisar frenos cuando falten (km)</label><input id="cfFrenAviso" type="number" min="100" max="10000" step="100"></div>
+                <div class="field"><label for="cfTallerAb">Si un vehículo está en taller y lo eligen para abastecer</label>
+                  <select id="cfTallerAb"><option value="advertir">Mostrar advertencia y pedir confirmación</option><option value="bloquear">Bloquear el abastecimiento</option><option value="permitir">Permitir sin aviso (solo etiqueta "En taller")</option></select></div>
+                <div class="field"><label for="cfAlertas">Detalle de alertas de mantenimiento</label>
+                  <select id="cfAlertas"><option value="cerrado">Oculto (solo resumen de una línea)</option><option value="abierto">Desplegado al abrir la pantalla</option></select></div>
+              </div>
+              <div class="cfg-help">Los frenos se activan por vehículo en Vehículos → "Frenos cada".</div></div></section>
             <section class="cfg-sec" id="cfgRep"><header><h4>Reporte de mantenimiento</h4><p>Datos fijos del mensaje de entrada y salida de mantenimiento.</p></header>
               <div class="cfg-body"><div class="cfg-grid">
                 <div class="field"><label for="cfProp">Propietario de los vehículos</label><input id="cfProp" maxlength="60"></div>
@@ -4735,11 +4830,25 @@
               <div class="field"><label for="cfCita">Página de citas del taller</label><input id="cfCita" maxlength="200" type="url"><div class="cfg-help">Debe comenzar con https://</div></div>
               <div class="field"><label for="cfFirma">Firma del reporte (una línea por renglón)</label><textarea id="cfFirma" rows="3" maxlength="300"></textarea></div>
               </div></section>
+            <section class="cfg-sec" id="cfgAbast"><header><h4>Abastecimiento</h4><p>Reglas del formulario de abastecimiento.</p></header>
+              <div class="cfg-body"><div class="cfg-grid">
+                <div class="field"><label for="cfFoto">Foto de la factura</label>
+                  <select id="cfFoto"><option value="advertir">Advertir si falta (se puede enviar sin foto)</option><option value="obligatoria">Obligatoria</option><option value="opcional">Opcional (sin aviso)</option></select></div>
+                <div class="field"><label for="cfKmSalto">Pedir confirmación si el km sube más de</label><input id="cfKmSalto" type="number" min="100" max="20000" step="100"></div>
+                <div class="field"><label for="cfLpsMax">Máximo por abastecimiento (Lempiras)</label><input id="cfLpsMax" type="number" min="100" max="500000" step="100"></div>
+                <div class="field"><label for="cfLtsMax">Máximo por abastecimiento (litros)</label><input id="cfLtsMax" type="number" min="10" max="5000" step="10"></div>
+              </div></div></section>
             <section class="cfg-sec" id="cfgJefe"><header><h4>Firmas de reportes</h4><p>Jefatura que firma los reportes de abastecimiento en Excel y PDF.</p></header>
               <div class="cfg-body"><div class="cfg-grid g3">
                 <div class="field"><label for="cfJefe">Nombre completo</label><input id="cfJefe" maxlength="80"></div>
                 <div class="field"><label for="cfGrado">Grado</label><input id="cfGrado" maxlength="60"></div>
                 <div class="field"><label for="cfCargo">Cargo</label><input id="cfCargo" maxlength="60"></div>
+              </div></div></section>
+            <section class="cfg-sec" id="cfgRepX"><header><h4>Reportes Excel</h4><p>Valores iniciales de "Gasto de combustible" y "Operatividad de vehículos" (se pueden cambiar en cada reporte).</p></header>
+              <div class="cfg-body"><div class="cfg-grid g3">
+                <div class="field"><label for="cfRepAsig">Asignación</label><input id="cfRepAsig" maxlength="80"></div>
+                <div class="field"><label for="cfRepArrR">Arrendadora de rentados</label><input id="cfRepArrR" maxlength="60"></div>
+                <div class="field"><label for="cfRepArrO">Propietario de orgánicos</label><input id="cfRepArrO" maxlength="60"></div>
               </div></div></section>
             <section class="cfg-sec" id="cfgGas"><header><h4>Gasolineras</h4><p>Lista que aparece al registrar un abastecimiento (también en "Con orden").</p></header>
               <div class="cfg-body"><div class="field"><label for="cfGasList">Una gasolinera por línea</label><textarea id="cfGasList" rows="7" maxlength="3000"></textarea>
@@ -4841,6 +4950,8 @@
         <div class="field"><label for="mrTaller">Taller / lugar <span class="req" style="color:var(--red)">*</span></label>
           <input id="mrTaller" maxlength="60" list="mrTalleres"><datalist id="mrTalleres"></datalist></div>
       </div>
+      <div class="field hidden" id="mrTipoWrap"><label for="mrTipo">Tipo de mantenimiento realizado</label>
+        <select id="mrTipo"><option value="preventivo">Preventivo</option><option value="frenos">Frenos</option><option value="ambos">Preventivo y frenos</option></select></div>
       <div class="field"><label for="mrCond">Conductor (opcional)</label>
         <input id="mrCond" maxlength="60"></div>
       <div class="field"><label for="mrDesc"><span id="mrDescLbl">Descripción de cambios en el mantenimiento</span> <span class="req" id="mrDescReq" style="color:var(--red)">*</span></label>
@@ -4909,6 +5020,30 @@
       <div class="field"><label for="crUsuario">Registró</label><input id="crUsuario" maxlength="60"></div>
       <div class="err" id="crudErr"></div>
       <div class="share-btns"><button class="btn" id="crudSave" type="button"><span>Guardar</span></button><button class="btn ghost" id="crudCancel" type="button">Cancelar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Excel con galones por rango de fechas -->
+<div class="modal" id="galModal">
+  <div class="modal-box" style="max-width:560px">
+    <div class="mh"><h4>Excel con galones</h4><button class="x" type="button" aria-label="Cerrar" id="galClose">Cerrar</button></div>
+    <div class="mb">
+      <p class="crud-note">Lista de abastecimientos con lempiras, litros y galones, más un resumen por vehículo.</p>
+      <div class="seg gal-quick" id="galQuick"><button data-q="hoy" type="button">Hoy</button><button data-q="semana" type="button">Esta semana</button><button data-q="mes" type="button">Este mes</button><button data-q="mesant" type="button">Mes anterior</button></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="field"><label for="galDesde">Desde</label><input id="galDesde" type="date"></div>
+        <div class="field"><label for="galHasta">Hasta</label><input id="galHasta" type="date"></div>
+      </div>
+      <div class="field"><label for="galVeh">Vehículo</label><select id="galVeh"></select></div>
+      <div class="stat-row s4 gal-prev">
+        <div class="stat"><div class="k">Registros</div><div class="v num" id="galN">0</div></div>
+        <div class="stat"><div class="k">Lempiras</div><div class="v amber num" id="galLps">L 0.00</div></div>
+        <div class="stat"><div class="k">Litros</div><div class="v num" id="galLts">0.00</div></div>
+        <div class="stat"><div class="k">Galones</div><div class="v num" id="galGal">0.00</div></div>
+      </div>
+      <div class="err" id="galErr"></div>
+      <div class="share-btns"><button class="btn" id="galDownload" type="button"><span>Descargar Excel</span></button><button class="btn ghost" id="galCancel" type="button">Cancelar</button></div>
     </div>
   </div>
 </div>
@@ -5026,6 +5161,15 @@ let MANT_AVISO = 1000;
 let MANT_PROPIETARIO = 'INGLOSA';
 let MANT_ASIGNADO = 'DIPOL URIP-III LA PAZ';
 let MANT_FIRMA = ['Sub Comisario de Policía','Elena Ordoñez Gomez','Jefe URIP-III'];
+/* Opciones adicionales (Configuración del sistema) */
+let FRENOS_INTERVALO = 3000;          /* intervalo sugerido al activar frenos en un vehículo */
+let FRENOS_AVISO = 500;               /* avisar cuando falten estos km para el cambio de frenos */
+let MANT_OPCIONES = [3000,5000,7000,10000];  /* intervalos que se ofrecen al configurar cada vehículo */
+let TALLER_ABASTECER = 'advertir';    /* advertir | bloquear | permitir — vehículo en taller */
+let ALERTAS_ABIERTAS = false;         /* detalle de alertas desplegado al abrir la pantalla */
+let FOTO_FACTURA = 'advertir';        /* advertir | obligatoria | opcional */
+let KM_SALTO_MAX = 1500;              /* pedir confirmación si el km sube más que esto */
+let REP_ASIGNACION = 'URIP-III, LA PAZ, LA PAZ', REP_ARR_RENT = 'HERTZ', REP_ARR_ORG = 'SECRETARIA DE SEGURIDAD';
 function saludoNocturno(dateObj){
   return 'Buenas noche, con todo respeto se envía los kilometrajes de la URIP III La Paz.\nFecha: '+fechaLarga(dateObj)+'.';
 }
@@ -5084,7 +5228,7 @@ function abrirWhatsApp(texto){
 /* Recorta y limpia texto escrito por el usuario (quita caracteres de control) */
 function limpiarTxt(s,max){ return String(s==null?'':s).replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim().slice(0,max||120); }
 /* Límites razonables para los datos que se escriben */
-const KM_MAX=2000000, LPS_MAX=50000, LTS_MAX=1000;
+const KM_MAX=2000000; let LPS_MAX=50000, LTS_MAX=1000;
 const ORD_MAXLEN={oPlaca:15,oMarca:30,oModelo:30,oTipo:25,oColor:25,oAnio:4,oMotor:25,oChasis:25,oEquipo:15,oAsignado:50,oCond:60};
 function gasolinerasValidas(){ return [...$('#fGas').options].map(o=>o.value).filter(Boolean); }
 function imagenValida(f){ return !!f && /^image\//.test(f.type||'image/') && f.size>0 && f.size<=25*1024*1024; }
@@ -5104,7 +5248,9 @@ let vehiculos=[];
 /* Adaptadores fila(BD) <-> objeto interno */
 function vehFromRow(r){ return { id:r.id, marca:r.marca, tipo:r.tipo, color:r.color, modelo:r.modelo, motor:r.motor,
   chasis:r.chasis, anio:r.anio, placa:r.placa, numeroEquipo:r.numero_equipo,
-  limiteMantenimiento:r.limite_mantenimiento, kmBaseMantenimiento:r.km_base_mantenimiento }; }
+  limiteMantenimiento:r.limite_mantenimiento, kmBaseMantenimiento:r.km_base_mantenimiento,
+  limiteFrenos:r.limite_frenos, kmBaseFrenos:r.km_base_frenos,
+  enTaller:('en_taller' in r)?!!r.en_taller:undefined, tallerDesde:r.taller_desde, tallerNombre:r.taller_nombre }; }
 function recFromRow(r){ return { id:r.id, fecha:r.fecha, vehiculoId:r.vehiculo_id, vehiculoDesc:r.vehiculo_desc, vehiculoPlaca:r.vehiculo_placa,
   marca:r.marca, tipo:r.tipo, color:r.color, modelo:r.modelo, anio:r.anio, motor:r.motor, chasis:r.chasis, numeroEquipo:r.numero_equipo,
   gasolinera:r.gasolinera, kilometraje:Number(r.kilometraje), lempiras:Number(r.lempiras), litros:Number(r.litros),
@@ -5150,6 +5296,30 @@ function limiteMant(v){ const l=(v.limiteMantenimiento!=null?Number(v.limiteMant
 function mantOf(id){ const v=vehById(id); return { limite:limiteMant(v), kmBase:Math.max(Number(v.kmBaseMantenimiento)||0, kmBaseRoster(v)||0) }; }
 async function saveMant(id,obj){ const upd={}; if(obj.limite!=null)upd.limite_mantenimiento=obj.limite; if(obj.kmBase!=null)upd.km_base_mantenimiento=obj.kmBase;
   const { error }=await sb.from('vehiculos').update(upd).eq('id',id); if(error){toast('No se pudo guardar',true);return;} await loadVehiculos(); }
+/* ---------- Estado "En taller" (columna en_taller; si aún no existe, se guarda en este dispositivo) ---------- */
+const LS_TALLER='urip_taller_v1';
+function tallerLocal(){ try{ return JSON.parse(localStorage.getItem(LS_TALLER)||'{}'); }catch(_){ return {}; } }
+function tallerDe(v){ if(!v || !v.id) return {on:false};
+  if(v.enTaller!==undefined) return {on:!!v.enTaller, desde:v.tallerDesde, taller:v.tallerNombre};
+  const l=tallerLocal()[v.id]; return l?{on:true,desde:l.desde,taller:l.taller,local:true}:{on:false}; }
+const noExisteFn=e=>/PGRST202|could not find|does not exist|schema cache/i.test(((e&&e.message)||'')+' '+((e&&e.code)||''));
+async function marcarTaller(v,on,taller){
+  const r=await sb.rpc('marcar_taller',{p_vehiculo:String(v.id),p_en_taller:!!on,p_taller:taller||null});
+  if(r.error){
+    if(!noExisteFn(r.error)) throw r.error;
+    const l=tallerLocal(); if(on) l[v.id]={desde:new Date().toISOString(),taller:taller||''}; else delete l[v.id];
+    try{ localStorage.setItem(LS_TALLER,JSON.stringify(l)); }catch(_){}
+    return 'local';
+  }
+  await loadVehiculos(); return 'ok';
+}
+/* ---------- Mantenimiento de frenos (opcional por vehículo) ---------- */
+function frenosLim(v){ const l=Number(v && v.limiteFrenos); return (isFinite(l) && l>0)?l:0; }
+function frenosStatus(id,currentKm){ const v=vehById(id), limite=frenosLim(v); if(!limite) return null;
+  const kmBase=Number(v.kmBaseFrenos)||0; const cur=(currentKm!=null?Math.max(Number(currentKm),kmBase):kmBase);
+  const kmMant=Math.max(0,cur-kmBase), aviso=Math.min(FRENOS_AVISO,Math.floor(limite/2));
+  let estado='ok'; if(kmMant>=limite) estado='vencido'; else if(kmMant>=limite-aviso) estado='proximo';
+  return {estado,kmMant,limite,kmBase,cur,proximo:kmBase+limite,restante:(kmBase+limite)-cur,tipo:'frenos'}; }
 function mantStatus(id,currentKm){ const {limite,kmBase}=mantOf(id);
   const cur=(currentKm!=null?Math.max(Number(currentKm),kmBase):kmBase); const kmMant=Math.max(0,cur-kmBase);
   let estado='ok'; if(kmMant>=limite)estado='vencido'; else if(kmMant>=(limite-MANT_AVISO))estado='proximo';
@@ -5157,12 +5327,14 @@ function mantStatus(id,currentKm){ const {limite,kmBase}=mantOf(id);
 /* Baliza LED rojo/azul + km restante para llegar al límite de mantenimiento.
    Aparece cuando el vehículo entra en los 1000 km próximos ('proximo') o ya está 'vencido'.
    Se usa igual en todas las vistas y roles (operadores y administradores). */
-function ledMantHTML(st){
+function ledMantHTML(st,etq){
   if(!st || st.estado==='ok') return '';
   const restante=st.limite-st.kmMant;
-  const txt = restante>0
-    ? ('Faltan '+fmtKm(restante)+' km para mantenimiento')
-    : ('Mantenimiento vencido por '+fmtKm(Math.abs(restante))+' km');
+  const txt = etq
+    ? (etq+': '+(restante>0?'faltan '+fmtKm(restante)+' km':'vencido por '+fmtKm(Math.abs(restante))+' km'))
+    : restante>0
+      ? ('Faltan '+fmtKm(restante)+' km para mantenimiento')
+      : ('Mantenimiento vencido por '+fmtKm(Math.abs(restante))+' km');
   return '<span class="led-mant '+(st.estado==='vencido'?'vencido':'proximo')+'" '+
       'title="'+txt+'">'+
     '<span class="led-bar" aria-hidden="true"><span class="led-dot red"></span><span class="led-dot blue"></span></span>'+
@@ -5325,17 +5497,23 @@ function pintarVehiculos(){
     const cls=st.estado==='vencido'?' danger':st.estado==='proximo'?' warn':'';
     let mb=''; if(st.estado==='vencido')mb='<span class="badge-mant danger">Mantenimiento requerido</span>';
     else if(st.estado==='proximo')mb='<span class="badge-mant warn">Próximo a mantenimiento</span>';
-    const led=ledMantHTML(st);
-    const card=document.createElement('div'); card.className='veh-card'+cls;
+    const fr=frenosStatus(v.id, vehKmMap[v.id]), tl=tallerDe(v);
+    const led=ledMantHTML(st)+ledMantHTML(fr,'Frenos');
+    const bloq=tl.on && TALLER_ABASTECER==='bloquear';
+    const card=document.createElement('div'); card.className='veh-card'+cls+(tl.on?' en-taller':'');
     card.innerHTML='<div class="plate">'+plateHTML(v.placa)+'</div>'+
       '<div class="veh-meta"><div class="mk">'+escH(v.marca+' '+v.modelo)+'</div>'+
         '<div class="sub">'+escH(v.tipo+' · '+v.color+' · Año '+(v.anio||'—'))+'</div></div>'+
-      ((mb||v.numeroEquipo)?'<div class="veh-spec">'+mb+(v.numeroEquipo?'<span class="badge-eq">Equipo '+escH(v.numeroEquipo)+'</span>':'')+'</div>':'')+
+      ((mb||v.numeroEquipo||tl.on)?'<div class="veh-spec">'+(tl.on?'<span class="badge-taller">En taller'+(tl.desde?' desde '+fechaLabel(tl.desde):'')+'</span>':'')+mb+(v.numeroEquipo?'<span class="badge-eq">Equipo '+escH(v.numeroEquipo)+'</span>':'')+'</div>':'')+
       (led?'<div class="veh-spec">'+led+'</div>':'')+
-      (led?'<div class="veh-spec mant-acts">'+botonesMant(v.id,true)+'</div>':'')+
-      '<div class="row-actions"><button class="btn sm" data-abast="1">Abastecer este vehículo</button>'+
-        '<button class="mini teal" data-gest="'+escH(v.id)+'" title="Abrir la página de citas de INGLOSA">Gestionar mantenimiento</button></div>';
-    card.querySelector('[data-abast]').addEventListener('click',()=>selectVehicle(v));
+      ((led||tl.on)?'<div class="veh-spec mant-acts">'+botonesMant(v.id,true)+'</div>':'')+
+      '<div class="row-actions"><button class="btn sm" data-abast="1"'+(bloq?' disabled title="Vehículo en taller"':'')+'>'+(bloq?'En taller · no disponible':'Abastecer este vehículo')+'</button>'+
+        '<button class="link-btn" type="button" data-gest="'+escH(v.id)+'" title="Abrir la página de citas del taller">Gestionar cita</button></div>';
+    card.querySelector('[data-abast]').addEventListener('click',()=>{
+      const t=tallerDe(v);
+      if(t.on && TALLER_ABASTECER==='bloquear'){ toast('Este vehículo está en taller. Reporte la salida de mantenimiento antes de abastecerlo.',true); return; }
+      if(t.on && TALLER_ABASTECER==='advertir' && !confirm('El vehículo '+v.placa+' está EN TALLER'+(t.desde?' desde el '+fechaLabel(t.desde):'')+(t.taller?' ('+t.taller+')':'')+'.\n\n¿Desea registrar un abastecimiento de todas formas?')) return;
+      selectVehicle(v); });
     grid.appendChild(card);
   });
 }
@@ -5408,8 +5586,11 @@ function enviarAbastecimiento(){
   if(isNaN(lts)){err.textContent='Escribe una cantidad de litros válida (máx. '+fmtNum(LTS_MAX,0)+').';return;}
   if(!selectedVeh || !currentUser){err.textContent='Vuelva a elegir el vehículo.';return;}
   if(selLastKm!=null && km<selLastKm){ err.textContent='El kilometraje no puede ser menor que el último registrado ('+fmtKm(selLastKm)+' km).'; return; }
-  if(!photoData && !noPhotoWarned){ noPhotoWarned=true;
+  if(!photoData && FOTO_FACTURA==='obligatoria'){ err.textContent='Adjunta la foto de la factura para poder enviar el abastecimiento.'; return; }
+  if(!photoData && FOTO_FACTURA==='advertir' && !noPhotoWarned){ noPhotoWarned=true;
     err.textContent='No adjuntaste la foto de la factura. Pulsa otra vez "Enviar y compartir" para enviarlo sin foto.'; return; }
+  if(selLastKm!=null && KM_SALTO_MAX>0 && km-selLastKm>KM_SALTO_MAX &&
+     !confirm('El kilometraje '+fmtKm(km)+' es '+fmtKm(km-selLastKm)+' km mayor que el último registrado ('+fmtKm(selLastKm)+' km).\n\n¿Es correcto?')) return;
   const id=nuevoId();
   const row={ id, fecha:new Date().toISOString(),
     vehiculo_id:selectedVeh.id, vehiculo_desc:vehDesc(selectedVeh), vehiculo_placa:selectedVeh.placa,
@@ -6169,6 +6350,9 @@ async function renderStats(){
   $('#gsLts').textContent=fmtNum(tL);
   $('#gsLtsS').textContent=recs.length?('Promedio '+fmtNum(tL/recs.length)+' L c/u'):' ';
   $('#gsPrecio').textContent=tL>0?fmtLps(tP/tL):'—';
+  $('#gsGal').textContent=fmtGal(tL);
+  $('#gsGalS').textContent=recs.length?('Promedio '+fmtGal(tL/recs.length)+' gal c/u'):' ';
+  $('#gsPrecioS').textContent=tL>0?('por litro · '+fmtLps(tP/galDe(tL))+' por galón'):'por litro';
   renderCharts(recs);
 }
 
@@ -6231,26 +6415,27 @@ function drawConsumo(recs){
   sorted.forEach(r=>{ const d=new Date(r.fecha);
     const k= modo==='hora'?pad(d.getHours())+':00' : modo==='mes'?MESES_C[d.getMonth()]+' '+String(d.getFullYear()).slice(2) : pad(d.getDate())+' '+MESES_C[d.getMonth()];
     addKey(k); t[k].l+=Number(r.litros||0); t[k].p+=Number(r.lempiras||0); t[k].n++; });
-  const isL=consumoModo==='l'; const vals=order.map(k=>+(isL?t[k].l:t[k].p).toFixed(2));
+  const M=consumoModo, isL=M!=='p', UN=M==='g'?' gal':' L', NOM=M==='g'?'Galones':M==='l'?'Litros':'Lempiras';
+  const vals=order.map(k=>+(M==='l'?t[k].l:M==='g'?galDe(t[k].l):t[k].p).toFixed(2));
   const max=Math.max(...vals); const conDatos=vals.filter(v=>v>0);
-  $('#chConsumoSub').textContent=(isL?'Litros':'Lempiras')+' por '+(modo==='hora'?'hora':modo==='mes'?'mes':'día');
+  $('#chConsumoSub').textContent=NOM+' por '+(modo==='hora'?'hora':modo==='mes'?'mes':'día');
   const prom=conDatos.length?conDatos.reduce((a,b)=>a+b,0)/conDatos.length:0; const iMax=vals.indexOf(max);
-  $('#consumoFoot').innerHTML='<span>Máximo: <b>'+(isL?fmtNum(max)+' L':fmtLps(max))+'</b> ('+order[iMax]+')</span>'+
-    '<span>Promedio por '+(modo==='hora'?'hora':modo==='mes'?'mes':'día')+' con consumo: <b>'+(isL?fmtNum(prom)+' L':fmtLps(prom))+'</b></span>';
-  const color=isL?ST.azul:ST.navy;
+  $('#consumoFoot').innerHTML='<span>Máximo: <b>'+(isL?fmtNum(max)+UN:fmtLps(max))+'</b> ('+order[iMax]+')</span>'+
+    '<span>Promedio por '+(modo==='hora'?'hora':modo==='mes'?'mes':'día')+' con consumo: <b>'+(isL?fmtNum(prom)+UN:fmtLps(prom))+'</b></span>';
+  const color=M==='g'?'#5b6f8a':isL?ST.azul:ST.navy;
   const opts=stBase();
   opts.plugins.tooltip.callbacks={
     title:it=>order[it[0].dataIndex],
-    label:it=>{const g=t[order[it.dataIndex]]; return [fmtNum(g.l)+' litros',fmtLps(g.p)];},
+    label:it=>{const g=t[order[it.dataIndex]]; return [fmtNum(g.l)+' litros · '+fmtGal(g.l)+' galones',fmtLps(g.p)];},
     footer:it=>{const g=t[order[it[0].dataIndex]]; return g.n+(g.n===1?' abastecimiento':' abastecimientos');} };
   opts.plugins.valueLabels={ fmt:v=>v>0?(isL?shortNum(v):'L '+shortNum(v)):'', skip:i=>i!==iMax };
-  opts.plugins.refLine={ value:conDatos.length>1?prom:null, label:'Promedio '+(isL?fmtNum(prom,1)+' L':fmtLps(prom)) };
+  opts.plugins.refLine={ value:conDatos.length>1?prom:null, label:'Promedio '+(isL?fmtNum(prom,1)+UN:fmtLps(prom)) };
   opts.scales={
     x:{grid:{display:false},border:{color:ST.line},ticks:{color:ST.ink2,font:stFont(sm?10.5:11.5),maxRotation:0,autoSkip:true,autoSkipPadding:12}},
     y:{beginAtZero:true,grace:'12%',grid:{color:ST.grid},border:{display:false},
        ticks:{color:ST.ink2,font:stFont(sm?10.5:11.5),maxTicksLimit:sm?4:6,callback:v=>isL?shortNum(v):'L '+shortNum(v)}} };
   drawChart('chConsumo',{type:'bar',plugins:[valueLabels,refLine],
-    data:{labels:order,datasets:[{label:isL?'Litros':'Lempiras',data:vals,backgroundColor:color,hoverBackgroundColor:isL?ST.azulHover:ST.navyHover,
+    data:{labels:order,datasets:[{label:NOM,data:vals,backgroundColor:color,hoverBackgroundColor:isL?ST.azulHover:ST.navyHover,
       borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:24,categoryPercentage:.8,barPercentage:.9}]},
     options:opts});
   drawPrecio(sorted,modo);
@@ -6320,7 +6505,7 @@ function renderCharts(recs){
 
   const vs=groupVehiculos(sorted); vs.forEach(g=>g.label=g.placa);
   const vehTip=g=>({title:g.placa+(g.desc?' · '+g.desc:''),
-    lines:[g.n+(g.n===1?' abastecimiento':' abastecimientos'),fmtNum(g.l)+' litros · '+fmtLps(g.p)]
+    lines:[g.n+(g.n===1?' abastecimiento':' abastecimientos'),fmtNum(g.l)+' litros · '+fmtGal(g.l)+' gal · '+fmtLps(g.p)]
       .concat(g.other?[]:['Rendimiento: '+(g.rend?fmtNum(g.rend)+' km/L':'sin datos suficientes')])});
 
   const byN=topN([...vs].sort((a,b)=>b.n-a.n||b.l-a.l),'n',10); byN.forEach(g=>g.label=g.placa);
@@ -6334,7 +6519,7 @@ function renderCharts(recs){
     gm[k].n++; gm[k].p+=Number(r.lempiras||0); gm[k].l+=Number(r.litros||0); });
   const gs=Object.values(gm).sort((a,b)=>b.n-a.n);
   hbar('chGas','#boxGas',gs,g=>g.n,ST.navy,(v)=>v+' · '+Math.round(v/total*100)+'%',
-    g=>({title:g.label,lines:[g.n+(g.n===1?' abastecimiento':' abastecimientos')+' ('+Math.round(g.n/total*100)+'%)',fmtNum(g.l)+' litros','Total: '+fmtLps(g.p)]}),false);
+    g=>({title:g.label,lines:[g.n+(g.n===1?' abastecimiento':' abastecimientos')+' ('+Math.round(g.n/total*100)+'%)',fmtNum(g.l)+' litros · '+fmtGal(g.l)+' galones','Total: '+fmtLps(g.p)]}),false);
 
   drawPies(sorted);
 
@@ -6344,6 +6529,7 @@ function renderCharts(recs){
     '<tr><td><span class="pl">'+escH(g.placa)+'</span> <span class="mm">'+escH(g.desc||'')+'</span></td>'+
     '<td class="n">'+g.n+'</td>'+
     '<td class="n"><span class="bar-mini" style="width:'+Math.max(4,Math.round(g.l/maxL*60))+'px"></span>'+fmtNum(g.l)+'</td>'+
+    '<td class="n">'+fmtGal(g.l)+'</td>'+
     '<td class="n">'+fmtLps(g.p)+'</td>'+
     '<td class="n">'+(g.rec>0?Math.round(g.rec).toLocaleString('es-HN')+' km':'—')+'</td>'+
     '<td class="n">'+(g.rend?'<b>'+fmtNum(g.rend)+'</b> km/L':'—')+'</td></tr>').join('');
@@ -6427,6 +6613,8 @@ $('#closeModal').addEventListener('click',()=>$('#photoModal').classList.remove(
 $('#photoModal').addEventListener('click',e=>{if(e.target.id==='photoModal')$('#photoModal').classList.remove('show');});
 
 /* Vehículos (admin) */
+function opcionesKm(lista,actual){ const set=[...new Set(lista.concat(actual?[actual]:[]).map(Number).filter(n=>n>0))].sort((a,b)=>a-b);
+  return set.map(n=>'<option value="'+n+'"'+(n===Number(actual)?' selected':'')+'>'+fmtKm(n)+' km</option>').join(''); }
 async function renderAdmVehGrid(){
   const grid=$('#admVehGrid'); grid.innerHTML='';
   if(vehiculos.length===0){
@@ -6442,6 +6630,7 @@ async function renderAdmVehGrid(){
       :st.estado==='proximo'?'<span class="badge-mant warn">Próximo a mantenimiento</span>'
       :'<span class="badge-mant ok">Al día</span>';
     const led=ledMantHTML(st);
+    const fr=frenosStatus(v.id, kmMap[v.id]), tl=tallerDe(v);
     const restante=st.limite-st.kmMant;
     const restanteTxt = restante>0
       ? 'Faltan <b>'+fmtKm(restante)+' km</b> para el mantenimiento'
@@ -6451,13 +6640,16 @@ async function renderAdmVehGrid(){
       '<div class="veh-meta"><div class="mk">'+escH(v.marca+' '+v.modelo)+'</div>'+
         '<div class="sub">'+escH(v.tipo+' · '+v.color+' · Año '+(v.anio||'—'))+'</div></div>'+
       '<div class="veh-spec">'+badge+(v.numeroEquipo?'<span class="badge-eq">Equipo '+escH(v.numeroEquipo)+'</span>':'')+'</div>'+
-      (led?'<div class="veh-spec">'+led+'</div>':'')+
+      ((led||fr&&fr.estado!=='ok')?'<div class="veh-spec">'+led+ledMantHTML(fr,'Frenos')+'</div>':'')+
       '<div class="mant-box">Km actual: <b>'+fmtKm(st.cur)+'</b> · Recorrido desde último mant.: <b>'+fmtKm(st.kmMant)+' km</b><br>'+
         restanteTxt+'<br>'+
         'Último mantenimiento: <b>'+fmtKm(st.kmBase)+' km</b> · Próximo: <b>'+fmtKm(st.proximo)+' km</b><br>'+
         'Alerta a los '+fmtKm(Math.max(0,st.proximo-MANT_AVISO))+' km · Intervalo: '+fmtKm(st.limite)+' km'+
+        (fr?'<br>Frenos: último <b>'+fmtKm(fr.kmBase)+' km</b> · próximo <b>'+fmtKm(fr.proximo)+' km</b> · '+(fr.restante>=0?'faltan '+fmtKm(fr.restante):'vencido por '+fmtKm(Math.abs(fr.restante)))+' km':'')+
+        (tl.on?'<br><span class="badge-taller">En taller'+(tl.desde?' desde '+fechaLabel(tl.desde):'')+(tl.taller?' · '+escH(tl.taller):'')+'</span>':'')+
         '<div class="mant-ctrls">'+
-          '<span>Límite (km):</span><input type="number" min="1000" step="500" value="'+escH(st.limite)+'" data-lim="'+escH(v.id)+'">'+
+          '<label class="mc-l">Preventivo cada<select data-lim="'+escH(v.id)+'">'+opcionesKm(MANT_OPCIONES,st.limite)+'</select></label>'+
+          '<label class="mc-l">Frenos cada<select data-fren="'+escH(v.id)+'"><option value="0"'+(fr?'':' selected')+'>No aplica</option>'+opcionesKm([FRENOS_INTERVALO,2000,3000,4000,5000],fr?fr.limite:null)+'</select></label>'+
           '<button class="mini" data-savelim="'+escH(v.id)+'">Guardar</button>'+
           '<button class="mini wa" data-coord="'+escH(v.id)+'">Coordinar</button>'+
           botonesMant(v.id)+
@@ -6466,9 +6658,17 @@ async function renderAdmVehGrid(){
     grid.appendChild(card);
   });
   grid.querySelectorAll('[data-savelim]').forEach(b=>b.addEventListener('click',async()=>{
-    const id=b.getAttribute('data-savelim'); const inp=[...grid.querySelectorAll('[data-lim]')].find(x=>x.getAttribute('data-lim')===id);
-    const val=parseInt(inp.value,10); if(isNaN(val)||val<1000||val>50000){toast('El límite debe estar entre 1,000 y 50,000 km',true);return;}
-    await saveMant(id,{limite:val}); await renderAdmVehGrid(); toast('Límite de mantenimiento actualizado'); }));
+    const id=b.getAttribute('data-savelim'), v=vehById(id);
+    const selL=[...grid.querySelectorAll('[data-lim]')].find(x=>x.getAttribute('data-lim')===id);
+    const selF=[...grid.querySelectorAll('[data-fren]')].find(x=>x.getAttribute('data-fren')===id);
+    const val=parseInt(selL.value,10), frv=parseInt(selF.value,10)||0;
+    if(isNaN(val)||val<500||val>50000){ toast('El intervalo debe estar entre 500 y 50,000 km',true); return; }
+    const upd={limite_mantenimiento:val};
+    if(frv!==frenosLim(v)){ upd.limite_frenos=frv||null; if(frv && !frenosLim(v)) upd.km_base_frenos=kmMap[id]||0; }
+    const { error }=await sb.from('vehiculos').update(upd).eq('id',id);
+    if(error){ toast(/column|PGRST204|42703/i.test((error.message||'')+' '+(error.code||''))?'Para activar frenos ejecute mantenimiento_frenos_taller.sql en Supabase':'No se pudo guardar',true); return; }
+    auditar('vehiculo_mant',{vehiculo:v.placa,preventivo:val,frenos:frv});
+    await loadVehiculos(); await renderAdmVehGrid(); toast('Intervalos de mantenimiento actualizados'); }));
   renderMantAlerts(kmMap);
   grid.querySelectorAll('[data-coord]').forEach(b=>b.addEventListener('click',()=>openMant(b.getAttribute('data-coord'))));
   grid.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>deleteVeh(b.getAttribute('data-del'))));
@@ -6526,27 +6726,43 @@ function mostrarBienvenida(){
   toast('¡Bienvenido(a)'+(n?', '+n:'')+'!');
 }
 /* Alerta general: todos los usuarios ven los vehículos a 1,000 km o menos del mantenimiento */
+let alertasAbiertas=null;
+function alertasMant(kmMap){
+  return vehiculos.map(v=>{ const km=kmMap[v.id], p=mantStatus(v.id,km), f=frenosStatus(v.id,km), t=tallerDe(v);
+      const tipos=[]; if(p.estado!=='ok') tipos.push(['Preventivo',p]); if(f && f.estado!=='ok') tipos.push(['Frenos',f]);
+      return { v, p, tipos, t, venc:tipos.some(x=>x[1].estado==='vencido'), rest:tipos.length?Math.min(...tipos.map(x=>x[1].restante)):Infinity }; })
+    .filter(x=>x.tipos.length || x.t.on)
+    .sort((a,b)=>(b.venc-a.venc)||(a.t.on-b.t.on)||(a.rest-b.rest));
+}
 function renderMantAlerts(kmMap){
   const box=$('#mantAlerts'); if(!box) return;
-  const items=vehiculos.map(v=>({v,st:mantStatus(v.id,kmMap[v.id])})).filter(x=>x.st.estado!=='ok')
-    .sort((a,b)=>a.st.restante-b.st.restante);
-  box.innerHTML=items.map(({v,st})=>'<div class="ma-item '+escH(st.estado)+'">'+ledMantHTML(st)+
-    '<div class="ma-txt"><b>'+escH(v.marca+' '+v.modelo)+' · Placa '+escH(v.placa)+(v.numeroEquipo?' · Equipo '+escH(v.numeroEquipo):'')+'</b>'+
-    '<span>Km actual '+fmtKm(st.cur)+' · Próximo mantenimiento a los '+fmtKm(st.proximo)+' km</span></div>'+
-    '<div class="mant-acts">'+botonesMant(v.id)+'</div></div>').join('');
-  /* Resumen en la bienvenida */
+  const items=alertasMant(kmMap);
+  if(alertasAbiertas===null) alertasAbiertas=ALERTAS_ABIERTAS;
+  const nAl=items.reduce((s,x)=>s+x.tipos.length,0), nVenc=items.reduce((s,x)=>s+x.tipos.filter(t=>t[1].estado==='vencido').length,0), nTal=items.filter(x=>x.t.on).length;
+  box.innerHTML=items.map(x=>{ const v=x.v;
+    const chips=x.tipos.map(([n,st])=>ledMantHTML(st,n)).join('')+
+      (x.t.on?'<span class="badge-taller">En taller'+(x.t.desde?' desde '+fechaLabel(x.t.desde):'')+'</span>':'');
+    return '<div class="ma-item '+(x.venc?'vencido':(x.t.on&&!x.tipos.length?'taller':'proximo'))+'">'+
+      '<div class="ma-txt"><b>'+escH(v.marca+' '+v.modelo)+' · '+escH(v.placa)+'</b>'+
+      '<span>Km actual '+fmtKm(x.p.cur)+(x.t.on&&x.t.taller?' · '+escH(x.t.taller):'')+'</span></div>'+
+      '<div class="ma-chips">'+chips+'</div>'+
+      '<div class="mant-acts">'+botonesMant(v.id,true)+'</div></div>'; }).join('');
+  box.classList.toggle('collapsed',!alertasAbiertas);
   const wa=$('#wlAlert');
   if(items.length){
-    const venc=items.filter(x=>x.st.estado==='vencido').length, prox=items.length-venc;
-    wa.className='wl-alert '+(venc?'vencido':'proximo');
-    wa.innerHTML='<span class="led-bar" aria-hidden="true"><span class="led-dot red"></span><span class="led-dot blue"></span></span>'+
-      '<span><b>'+(venc?venc+(venc===1?' vehículo con mantenimiento vencido':' vehículos con mantenimiento vencido'):'')+(venc&&prox?' · ':'')+
-      (prox?prox+(prox===1?' vehículo próximo a mantenimiento':' vehículos próximos a mantenimiento'):'')+'</b>'+
-      items.map(({v,st})=>'<span class="wl-li">'+escH(v.marca+' '+v.modelo+' · '+v.placa)+': '+(st.restante>0?'faltan '+fmtKm(st.restante)+' km':'vencido por '+fmtKm(Math.abs(st.restante))+' km')+'</span>').join('')+'</span>';
+    const partes=[]; if(nAl) partes.push(nAl+(nAl===1?' alerta de mantenimiento activa':' alertas de mantenimiento activas'));
+    if(nTal) partes.push(nTal+(nTal===1?' vehículo en taller':' vehículos en taller'));
+    wa.className='wl-alert compact '+(nVenc?'vencido':'proximo');
+    wa.innerHTML='<span class="wl-sum"><b>'+partes.join(' · ')+'</b>'+(nVenc?'<span class="wl-venc">'+nVenc+(nVenc===1?' vencida':' vencidas')+'</span>':'')+'</span>'+
+      '<button type="button" class="wl-toggle" id="wlToggle" aria-controls="mantAlerts" aria-expanded="'+alertasAbiertas+'">'+(alertasAbiertas?'Ocultar detalle':'Ver detalle')+'</button>';
   } else { wa.className='wl-alert hidden'; wa.innerHTML=''; }
   /* Copia para el aviso del login en este dispositivo (sin placas) */
-  try{ localStorage.setItem('urip_alertas',JSON.stringify({t:Date.now(),a:items.map(({v,st})=>({vehiculo:(v.marca+' '+v.modelo).trim(),estado:st.estado,faltan:st.restante}))})); }catch(_){}
+  try{ localStorage.setItem('urip_alertas',JSON.stringify({t:Date.now(),a:items.filter(x=>x.tipos.length).map(x=>({vehiculo:(x.v.marca+' '+x.v.modelo).trim(),estado:x.venc?'vencido':'proximo',faltan:x.rest}))})); }catch(_){}
 }
+document.addEventListener('click',e=>{ const b=e.target.closest('#wlToggle'); if(!b) return;
+  alertasAbiertas=!alertasAbiertas; $('#mantAlerts').classList.toggle('collapsed',!alertasAbiertas);
+  b.textContent=alertasAbiertas?'Ocultar detalle':'Ver detalle'; b.setAttribute('aria-expanded',alertasAbiertas);
+  if(alertasAbiertas) $('#mantAlerts').scrollIntoView({behavior:'smooth',block:'nearest'}); });
 async function refreshMantAlerts(){ try{ renderMantAlerts(await kmActualMap()); }catch(_){} }
 
 /* Odómetro del formulario de abastecimiento con cuenta regresiva */
@@ -6557,6 +6773,7 @@ function renderOdo(){
   const base=selLastKm;
   const useTyped=!isNaN(typed) && (base==null || typed>=base);
   const st=mantStatus(selectedVeh.id, useTyped?typed:base);
+  const frO=frenosStatus(selectedVeh.id, useTyped?typed:base);
   const cls=st.estado==='vencido'?'st-danger':(st.estado==='proximo'?'st-warn':'st-ok');
   const digits=String(Math.round(st.cur)).padStart(6,'0').split('');
   const pct=Math.min(100,Math.max(0,(st.kmMant/st.limite)*100));
@@ -6569,14 +6786,15 @@ function renderOdo(){
   el.className='odo '+cls;
   el.innerHTML='<div class="odo-top"><span class="odo-lbl">Odómetro · kilometraje actual</span>'+ledMantHTML(st)+'</div>'+
     '<div class="odo-read"><span class="odo-digits">'+digits.map((d,i)=>'<span'+(i===digits.length-1?' class="last"':'')+'>'+d+'</span>').join('')+'</span><span class="odo-unit">KM</span>'+
-      '<span class="odo-acts"><button class="btn sm teal odo-rep" type="button" id="odoCita">Gestionar mantenimiento</button>'+
-      '<button class="btn sm gold odo-rep" type="button" id="odoRep">Reportar mantenimiento</button></span></div>'+
+      '<span class="odo-acts"><button class="btn sm teal odo-rep" type="button" id="odoCita">Gestionar cita</button>'+
+      '<button class="btn sm gold odo-rep" type="button" id="odoRep">'+(tallerDe(selectedVeh).on?'Reportar salida de mantenimiento':'Reportar entrada a mantenimiento')+'</button></span></div>'+
     '<div class="odo-src">'+(useTyped?'Según el kilometraje que está escribiendo':(base!=null?(kmBaseRoster(selectedVeh)===base?'Kilometraje registrado de la unidad':'Según el último abastecimiento registrado'):'Sin abastecimientos registrados'))+'</div>'+
     '<div class="odo-grid"><div class="odo-cell"><small>Próximo mantenimiento</small><b>'+fmtKm(st.proximo)+' km</b></div>'+
-    '<div class="odo-cell"><small>'+(st.restante>=0?'Faltan':'Vencido por')+'</small><b class="odo-count" id="odoCount">'+fmtKm(Math.abs(odoShown==null?st.restante:odoShown))+' km</b></div></div>'+
+    '<div class="odo-cell"><small>'+(st.restante>=0?'Faltan':'Vencido por')+'</small><b class="odo-count" id="odoCount">'+fmtKm(Math.abs(odoShown==null?st.restante:odoShown))+' km</b></div>'+
+    (frO?'<div class="odo-cell"><small>Frenos · '+(frO.restante>=0?'faltan':'vencido por')+'</small><b>'+fmtKm(Math.abs(frO.restante))+' km</b></div>':'')+'</div>'+
     '<div class="odo-bar"><i style="width:'+pct+'%"></i><em style="left:'+mark+'%"></em></div>'+
     '<div class="odo-msg">'+msg+'</div>';
-  $('#odoRep').addEventListener('click',()=>openMantReport(selectedVeh.id));
+  $('#odoRep').addEventListener('click',()=>openMantReport(selectedVeh.id, tallerDe(selectedVeh).on?'salida':'entrada'));
   $('#odoCita').addEventListener('click',abrirCitaInglosa);
   animarCuenta(st.restante);
 }
@@ -6590,12 +6808,15 @@ function animarCuenta(target){
 }
 
 /* ---------- Reporte de mantenimiento preventivo ---------- */
-let mrVeh=null, mrSt=null, mrModo='salida';
+let mrVeh=null, mrSt=null, mrFr=null, mrModo='salida';
+const mrTipo=()=>(mrModo==='salida' && mrFr)?$('#mrTipo').value:'preventivo';
+const TIPO_TXT={preventivo:'preventivo',frenos:'de frenos',ambos:'preventivo y de frenos'};
 const LS_MANT='urip_mant_v1';
 function lsGet(){ try{ return JSON.parse(localStorage.getItem(LS_MANT)||'{}'); }catch(_){ return {}; } }
 function lsSet(o){ try{ localStorage.setItem(LS_MANT, JSON.stringify(o)); }catch(_){} }
 async function openMantReport(id,modo){
-  const v=vehById(id); if(!v || !v.id) return; mrVeh=v; mrModo=(modo==='entrada'?'entrada':'salida');
+  const v=vehById(id); if(!v || !v.id) return; mrVeh=v;
+  mrModo = modo==='entrada'?'entrada':(modo==='salida'?'salida':(tallerDe(v).on?'salida':'entrada'));
   const ent=mrModo==='entrada';
   $('#mrTitle').textContent=ent?'Reportar entrada a mantenimiento':'Reportar salida de mantenimiento';
   $('#mrKmLbl').textContent=ent?'Kilometraje de entrada al taller':'Kilometraje del mantenimiento';
@@ -6604,11 +6825,13 @@ async function openMantReport(id,modo){
   $('#mrNext').classList.toggle('hidden',ent);
   $('#mrSend').querySelector('span').textContent=mrBtnTxt();
   let kmMap={}; try{ kmMap=await kmActualMap(); }catch(_){}
-  mrSt=mantStatus(id, kmMap[id]);
+  mrSt=mantStatus(id, kmMap[id]); mrFr=frenosStatus(id, kmMap[id]);
+  $('#mrTipoWrap').classList.toggle('hidden', ent || !mrFr);
+  $('#mrTipo').value = (mrFr && mrFr.estado!=='ok' && mrSt.estado==='ok') ? 'frenos' : (mrFr && mrFr.estado!=='ok' ? 'ambos' : 'preventivo');
   const mem=lsGet();
   $('#mrPlate').innerHTML=plateHTML(v.placa);
   $('#mrMk').textContent=v.marca+' '+v.modelo;
-  $('#mrSub').textContent='Km actual '+fmtKm(mrSt.cur)+' · Último mantenimiento '+fmtKm(mrSt.kmBase)+' km';
+  $('#mrSub').textContent='Km actual '+fmtKm(mrSt.cur)+' · Último mantenimiento '+fmtKm(mrSt.kmBase)+' km'+(mrFr?' · Últimos frenos '+fmtKm(mrFr.kmBase)+' km':'');
   $('#mrKm').value=Math.round(mrSt.cur)||'';
   $('#mrTaller').value=(mem.taller&&mem.taller[id])||'';
   $('#mrCond').value=(mem.cond&&mem.cond[id])||'';
@@ -6620,20 +6843,22 @@ async function openMantReport(id,modo){
 function fechaDiaCorta(d){ const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   return dias[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(); }
 function lineasDesc(desc){ return String(desc||'').split(/\r?\n/).map(x=>x.replace(/^[\s\-•*·]+/,'').trim()).filter(Boolean); }
-function msgReporteMant(v,km,taller,cond,limite,desc){
-  const d=new Date(); const prox=km+limite;
+function msgReporteMant(v,km,taller,cond,limite,desc,tipo,limFr){
+  const d=new Date(); const prox=km+limite; tipo=tipo||'preventivo'; const tt=TIPO_TXT[tipo]||'preventivo';
   const items=[['Marca',v.marca],['Tipo',v.tipo],['Modelo',v.modelo],['Color',v.color],['Año',v.anio],['Placas',v.placa],
     ['Motor',v.motor],['Chasis',v.chasis],['Número de equipo',v.numeroEquipo],['Conductor',cond]]
     .filter(x=>x[1]!=null && String(x[1]).trim()!=='' && String(x[1]).trim()!=='—');
   return ['*República de Honduras*','*Secretaría de Seguridad*','*Dirección General Policía Nacional*','*DIPOL-URIP-III*','',
     '*'+fechaDiaCorta(d)+'*','',
-    '*Mantenimiento preventivo de vehículo asignado a la URIP-III*','',
-    saludoHora(d)+' señor, con todo respeto le reporto que el día de hoy se le realizó mantenimiento preventivo al vehículo con las siguientes características:','',
+    '*Mantenimiento '+tt+' de vehículo asignado a la URIP-III*','',
+    saludoHora(d)+' señor, con todo respeto le reporto que el día de hoy se le realizó mantenimiento '+tt+' al vehículo con las siguientes características:','',
     ...items.map((x,i)=>(i+1)+'. '+x[0]+': '+x[1]),'',
     'Dicho vehículo es propiedad de '+MANT_PROPIETARIO+' y está asignado a '+MANT_ASIGNADO+'.','',
     'Mantenimiento realizado a los *'+fmtKm(km)+' kilómetros*'+(taller?' en '+taller:'')+'.','',
     ...(lineasDesc(desc).length?['*Descripción de cambios en el mantenimiento:*',...lineasDesc(desc).map(x=>'• '+x),'']:[]),
-    '*NOTA:*','• El próximo mantenimiento se le realizará a los *'+fmtKm(prox)+' kilómetros*.','',
+    '*NOTA:*',
+    ...(tipo!=='frenos'?['• El próximo mantenimiento preventivo se le realizará a los *'+fmtKm(prox)+' kilómetros*.']:[]),
+    ...(tipo!=='preventivo' && limFr?['• El próximo cambio de frenos se le realizará a los *'+fmtKm(km+limFr)+' kilómetros*.']:[]),'',
     'Sin más que informar','','Respetuosamente','',
     ...MANT_FIRMA.map(x=>'*'+x+'*')].join('\n');
 }
@@ -6658,10 +6883,14 @@ function msgEntradaMant(v,km,taller,cond,desc){
 function mrPreview(){
   if(!mrVeh) return; const km=parseFloat($('#mrKm').value); const k=isNaN(km)?0:km;
   if(mrModo==='entrada'){ $('#mrPrev').textContent=msgEntradaMant(mrVeh,k,$('#mrTaller').value.trim(),$('#mrCond').value.trim(),$('#mrDesc').value); return; }
-  $('#mrNext').innerHTML='Próximo mantenimiento: <b>'+fmtKm(k+mrSt.limite)+' km</b> · la alerta se mostrará a los <b>'+fmtKm(k+mrSt.limite-MANT_AVISO)+' km</b>.';
-  $('#mrPrev').textContent=msgReporteMant(mrVeh,k,$('#mrTaller').value.trim(),$('#mrCond').value.trim(),mrSt.limite,$('#mrDesc').value);
+  const tp=mrTipo(), nx=[];
+  if(tp!=='frenos') nx.push('Próximo preventivo: <b>'+fmtKm(k+mrSt.limite)+' km</b> (alerta a los '+fmtKm(k+mrSt.limite-MANT_AVISO)+' km)');
+  if(tp!=='preventivo' && mrFr) nx.push('Próximos frenos: <b>'+fmtKm(k+mrFr.limite)+' km</b>');
+  $('#mrNext').innerHTML=nx.join('<br>')+'.';
+  $('#mrPrev').textContent=msgReporteMant(mrVeh,k,$('#mrTaller').value.trim(),$('#mrCond').value.trim(),mrSt.limite,$('#mrDesc').value,tp,mrFr&&mrFr.limite);
 }
-['#mrKm','#mrTaller','#mrCond','#mrDesc'].forEach(id=>$(id).addEventListener('input',()=>{ $('#mrErr').textContent=''; mrPreview(); }));
+['#mrKm','#mrTaller','#mrCond','#mrDesc','#mrTipo'].forEach(id=>$(id).addEventListener('input',()=>{ $('#mrErr').textContent=''; mrPreview(); }));
+$('#mrTipo').addEventListener('change',()=>{ $('#mrErr').textContent=''; mrPreview(); });
 function cerrarMR(){ $('#mrModal').classList.remove('show'); }
 $('#mrClose').addEventListener('click',cerrarMR); $('#mrCancel').addEventListener('click',cerrarMR);
 $('#mrOpen').addEventListener('click',()=>setTimeout(cerrarMR,300));
@@ -6683,6 +6912,22 @@ async function registrarMantenimiento(v,km,taller,cond,desc){
   }
   await loadVehiculos();
 }
+async function registrarFrenos(v,km,taller,cond,desc){
+  const r=await sb.rpc('registrar_frenos',{p_vehiculo:String(v.id),p_km:km,p_taller:taller,p_conductor:cond||null,p_usuario:currentUser.nombre,p_descripcion:desc||null});
+  if(r.error){
+    if(!noExisteFn(r.error)) throw r.error;
+    if(currentUser.rol!=='admin') throw new Error('FALTA_SQL');
+    const u=await sb.from('vehiculos').update({ km_base_frenos:km }).eq('id',v.id).select('id');
+    if(u.error) throw u.error; if(!u.data || !u.data.length) throw new Error('SIN_PERMISO');
+  }
+  await loadVehiculos();
+}
+function refrescarVistasMant(){
+  refreshMantAlerts();
+  if(!$('#opSelect').classList.contains('hidden')) renderVehGrid();
+  if(selectedVeh && mrVeh && selectedVeh.id===mrVeh.id && !$('#opForm').classList.contains('hidden')){ selectedVeh=vehById(mrVeh.id); renderOdo(); }
+  if($('#admVehiculos') && !$('#admVehiculos').classList.contains('hidden') && !$('#adminView').classList.contains('hidden')) renderAdmVehGrid();
+}
 $('#mrSend').addEventListener('click',async()=>{
   const err=$('#mrErr'); err.textContent='';
   const km=numRango($('#mrKm').value,1,KM_MAX), taller=limpiarTxt($('#mrTaller').value,60), cond=limpiarTxt($('#mrCond').value,60), desc=lineasDesc($('#mrDesc').value).slice(0,30).map(x=>x.slice(0,200)).join('\n');
@@ -6692,38 +6937,48 @@ $('#mrSend').addEventListener('click',async()=>{
     const msgE=msgEntradaMant(mrVeh,km,taller,cond,desc);
     const memE=lsGet(); memE.taller=memE.taller||{}; memE.cond=memE.cond||{}; memE.taller[mrVeh.id]=taller; if(cond) memE.cond[mrVeh.id]=cond;
     memE.talleres=[taller].concat((memE.talleres||[]).filter(t=>t!==taller)).slice(0,8); lsSet(memE);
+    const bE=$('#mrSend'); bE.disabled=true; bE.classList.add('loading');
+    let modoT='ok';
+    try{ modoT=await marcarTaller(mrVeh,true,taller); }
+    catch(e){ err.textContent='No se pudo marcar el vehículo en taller: '+((e&&e.message)||'sin conexión'); return; }
+    finally{ bE.disabled=false; bE.classList.remove('loading'); }
     auditar('mant_entrada',{vehiculo:mrVeh.placa,km:km,taller:taller});
+    refrescarVistasMant();
+    if(modoT==='local') toast('Marcado "En taller" solo en este dispositivo. Ejecute mantenimiento_frenos_taller.sql para compartirlo con todos.',true);
     if(abrirWhatsApp(msgE)){ toast('Entrada a mantenimiento lista para enviar'); cerrarMR(); }
     else { $('#mrOpen').href='https://wa.me/?text='+encodeURIComponent(msgE); $('#mrOpen').classList.remove('hidden'); $('#mrSend').classList.add('hidden'); }
     return;
   }
-  if(km<mrSt.kmBase){ err.textContent='El kilometraje no puede ser menor que el del último mantenimiento ('+fmtKm(mrSt.kmBase)+' km).'; return; }
+  const tp=mrTipo();
+  if(tp!=='frenos' && km<mrSt.kmBase){ err.textContent='El kilometraje no puede ser menor que el del último mantenimiento ('+fmtKm(mrSt.kmBase)+' km).'; return; }
+  if(tp!=='preventivo' && mrFr && km<mrFr.kmBase){ err.textContent='El kilometraje no puede ser menor que el del último cambio de frenos ('+fmtKm(mrFr.kmBase)+' km).'; return; }
   if(!taller){ err.textContent='Escriba el taller o lugar donde se realizó el mantenimiento.'; $('#mrTaller').focus(); return; }
   if(!desc){ err.textContent='Escriba la descripción de los cambios realizados en el mantenimiento.'; $('#mrDesc').focus(); return; }
   if(km>mrSt.cur+MANT_INTERVALO && !confirm('El kilometraje '+fmtKm(km)+' es mucho mayor que el actual ('+fmtKm(mrSt.cur)+'). ¿Es correcto?')) return;
-  if(!confirm('¿Registrar la salida de mantenimiento de '+mrVeh.placa+' a los '+fmtKm(km)+' km?\n\nEl conteo del próximo mantenimiento se reiniciará desde ese kilometraje.')) return;
-  const msg=msgReporteMant(mrVeh,km,taller,cond,mrSt.limite,desc);
+  if(!confirm('¿Registrar la salida de mantenimiento '+TIPO_TXT[tp]+' de '+mrVeh.placa+' a los '+fmtKm(km)+' km?\n\nEl conteo del próximo mantenimiento se reiniciará desde ese kilometraje y el vehículo dejará de estar "En taller".')) return;
+  const msg=msgReporteMant(mrVeh,km,taller,cond,mrSt.limite,desc,tp,mrFr&&mrFr.limite);
   const url='https://wa.me/?text='+encodeURIComponent(msg);
   const btn=$('#mrSend'); btn.disabled=true; btn.classList.add('loading'); btn.querySelector('span').textContent='Guardando…';
   try{
-    await registrarMantenimiento(mrVeh,km,taller,cond,desc);
+    if(tp!=='frenos') await registrarMantenimiento(mrVeh,km,taller,cond,desc);
+    if(tp!=='preventivo') await registrarFrenos(mrVeh,km,taller,cond,desc);
+    try{ await marcarTaller(mrVeh,false); }catch(_){}
   }catch(e){
-    err.textContent = (e && e.message==='SIN_PERMISO')
+    err.textContent = (e && e.message==='FALTA_SQL')
+      ? 'Para registrar frenos falta ejecutar mantenimiento_frenos_taller.sql en Supabase (o pida a un administrador que lo registre).'
+      : (e && e.message==='SIN_PERMISO')
       ? 'Su usuario no tiene permiso para actualizar el mantenimiento. Pida a un administrador que lo registre o que active la función "registrar_mantenimiento" en Supabase.'
       : 'No se pudo guardar el mantenimiento: '+((e&&e.message)||'sin conexión');
     return;
   }finally{ btn.disabled=false; btn.classList.remove('loading'); btn.querySelector('span').textContent=mrBtnTxt(); }
   const mem=lsGet(); mem.taller=mem.taller||{}; mem.cond=mem.cond||{}; mem.taller[mrVeh.id]=taller; if(cond) mem.cond[mrVeh.id]=cond;
   mem.talleres=[taller].concat((mem.talleres||[]).filter(t=>t!==taller)).slice(0,8); lsSet(mem);
-  toast('Mantenimiento registrado. Próximo a los '+fmtKm(km+mrSt.limite)+' km');
+  toast(tp==='frenos'?'Cambio de frenos registrado. Próximo a los '+fmtKm(km+(mrFr?mrFr.limite:0))+' km':'Mantenimiento registrado. Próximo a los '+fmtKm(km+mrSt.limite)+' km');
   if(abrirWhatsApp(msg)){ cerrarMR(); }
   else { $('#mrOpen').href=url; $('#mrOpen').classList.remove('hidden'); $('#mrSend').classList.add('hidden');
     err.style.color='var(--ink-2)'; err.textContent='Mantenimiento guardado. Pulse el botón verde para enviar el reporte por WhatsApp.'; setTimeout(()=>err.style.color='',4000); }
   /* Refrescar vistas */
-  refreshMantAlerts();
-  if(!$('#opSelect').classList.contains('hidden')) renderVehGrid();
-  if(selectedVeh && selectedVeh.id===mrVeh.id && !$('#opForm').classList.contains('hidden')){ selectedVeh=vehById(mrVeh.id); renderOdo(); }
-  if($('#admVehiculos') && !$('#admVehiculos').classList.contains('hidden') && !$('#adminView').classList.contains('hidden')) renderAdmVehGrid();
+  refrescarVistasMant();
 });
 
 
@@ -7221,12 +7476,19 @@ const CFG_DEF={
   mant_intervalo:MANT_INTERVALO, mant_intervalo_moto:MANT_INTERVALO_MOTO, mant_aviso:MANT_AVISO,
   mant_propietario:MANT_PROPIETARIO, mant_asignado:MANT_ASIGNADO, mant_firma:MANT_FIRMA.slice(), cita_url:CITA_URL,
   jefe_nombre:ROSTER_JEFE, jefe_grado:ROSTER_GRADO, jefe_cargo:ROSTER_CARGO, inactividad_min:SEG_INACTIVIDAD_MIN,
+  frenos_intervalo:FRENOS_INTERVALO, frenos_aviso:FRENOS_AVISO, mant_opciones:MANT_OPCIONES.join(', '),
+  taller_abastecer:TALLER_ABASTECER, alertas_detalle:ALERTAS_ABIERTAS?'abierto':'cerrado',
+  foto_factura:FOTO_FACTURA, lps_max:LPS_MAX, lts_max:LTS_MAX, km_salto_max:KM_SALTO_MAX,
+  rep_asignacion:REP_ASIGNACION, rep_arr_rent:REP_ARR_RENT, rep_arr_org:REP_ARR_ORG,
   gasolineras:[...$('#fGas').options].map(o=>o.value).filter(Boolean)
 };
 let CFG=JSON.parse(JSON.stringify(CFG_DEF)), cfgMeta={};
 const GAS_PLACEHOLDER=($('#fGas').options[0]&&!$('#fGas').options[0].value)?$('#fGas').options[0].textContent:'Selecciona la gasolinera...';
+const CFG_ENUM={ taller_abastecer:['advertir','bloquear','permitir'], alertas_detalle:['cerrado','abierto'], foto_factura:['advertir','obligatoria','opcional'] };
+const parseKmLista=t=>[...new Set(String(t||'').split(/[,;\s]+/).map(x=>parseInt(x.replace(/[^\d]/g,''),10)).filter(n=>n>=500&&n<=50000))].sort((a,b)=>a-b);
 function cfgValida(k,v){
   const d=CFG_DEF[k];
+  if(CFG_ENUM[k]) return CFG_ENUM[k].includes(v)?v:d;
   if(typeof d==='number') return (typeof v==='number' && isFinite(v) && v>0)?v:d;
   if(Array.isArray(d)) return (Array.isArray(v) && v.length && v.every(x=>typeof x==='string'))?v.map(x=>x.slice(0,80)).slice(0,40):d;
   if(k==='cita_url') return (typeof v==='string' && /^https:\/\/[^\s"'<>]+$/.test(v))?v:d;
@@ -7236,6 +7498,11 @@ function aplicarConfig(){
   MANT_INTERVALO=CFG.mant_intervalo; MANT_INTERVALO_MOTO=CFG.mant_intervalo_moto; MANT_AVISO=CFG.mant_aviso;
   MANT_PROPIETARIO=CFG.mant_propietario; MANT_ASIGNADO=CFG.mant_asignado; MANT_FIRMA=CFG.mant_firma.slice(); CITA_URL=CFG.cita_url;
   ROSTER_JEFE=CFG.jefe_nombre; ROSTER_GRADO=CFG.jefe_grado; ROSTER_CARGO=CFG.jefe_cargo; SEG_INACTIVIDAD_MIN=CFG.inactividad_min;
+  FRENOS_INTERVALO=CFG.frenos_intervalo; FRENOS_AVISO=CFG.frenos_aviso; MANT_OPCIONES=parseKmLista(CFG.mant_opciones).length?parseKmLista(CFG.mant_opciones):[3000,5000,7000,10000];
+  TALLER_ABASTECER=CFG.taller_abastecer; ALERTAS_ABIERTAS=CFG.alertas_detalle==='abierto'; FOTO_FACTURA=CFG.foto_factura;
+  LPS_MAX=CFG.lps_max; LTS_MAX=CFG.lts_max; KM_SALTO_MAX=CFG.km_salto_max;
+  REP_ASIGNACION=CFG.rep_asignacion; REP_ARR_RENT=CFG.rep_arr_rent; REP_ARR_ORG=CFG.rep_arr_org;
+  const fl=$('#fLts'); if(fl) fl.max=LTS_MAX;
   const sel=$('#fGas'), actual=sel.value;
   sel.innerHTML='<option value="">'+escH(GAS_PLACEHOLDER)+'</option>'+CFG.gasolineras.map(g=>'<option>'+escH(g)+'</option>').join('');
   if(CFG.gasolineras.includes(actual)) sel.value=actual;
@@ -7254,7 +7521,11 @@ cargarConfig();
 
 const CFG_CAMPOS=[['cfMantInt','mant_intervalo','n'],['cfMantMoto','mant_intervalo_moto','n'],['cfMantAviso','mant_aviso','n'],
   ['cfProp','mant_propietario','t'],['cfAsig','mant_asignado','t'],['cfCita','cita_url','t'],['cfFirma','mant_firma','l'],
-  ['cfJefe','jefe_nombre','t'],['cfGrado','jefe_grado','t'],['cfCargo','jefe_cargo','t'],['cfGasList','gasolineras','l'],['cfInact','inactividad_min','n']];
+  ['cfJefe','jefe_nombre','t'],['cfGrado','jefe_grado','t'],['cfCargo','jefe_cargo','t'],['cfGasList','gasolineras','l'],['cfInact','inactividad_min','n'],
+  ['cfMantOpc','mant_opciones','t'],['cfFrenInt','frenos_intervalo','n'],['cfFrenAviso','frenos_aviso','n'],
+  ['cfTallerAb','taller_abastecer','t'],['cfAlertas','alertas_detalle','t'],
+  ['cfFoto','foto_factura','t'],['cfLpsMax','lps_max','n'],['cfLtsMax','lts_max','n'],['cfKmSalto','km_salto_max','n'],
+  ['cfRepAsig','rep_asignacion','t'],['cfRepArrR','rep_arr_rent','t'],['cfRepArrO','rep_arr_org','t']];
 let cfgSucio=false;
 function cfgPintar(fuente){
   CFG_CAMPOS.forEach(([id,k,t])=>{ const v=fuente[k]; $('#'+id).value=t==='l'?v.join('\n'):v; });
@@ -7285,6 +7556,15 @@ function cfgLeer(){
   if(!out.jefe_nombre||!out.jefe_grado||!out.jefe_cargo) err.push(['cfJefe','Complete nombre, grado y cargo de la jefatura.']);
   if(!out.gasolineras.length||out.gasolineras.length>40) err.push(['cfGasList','Escriba entre 1 y 40 gasolineras.']);
   if(!(out.inactividad_min>=5&&out.inactividad_min<=240)) err.push(['cfInact','El cierre por inactividad debe estar entre 5 y 240 minutos.']);
+  if(!parseKmLista(out.mant_opciones).length) err.push(['cfMantOpc','Escriba al menos un intervalo válido (ej. 5000, 7000).']);
+  else out.mant_opciones=parseKmLista(out.mant_opciones).join(', ');
+  if(!(out.frenos_intervalo>=500&&out.frenos_intervalo<=50000)) err.push(['cfFrenInt','El intervalo de frenos debe estar entre 500 y 50,000 km.']);
+  if(!(out.frenos_aviso>=100&&out.frenos_aviso<out.frenos_intervalo)) err.push(['cfFrenAviso','El aviso de frenos debe ser mayor de 100 km y menor que su intervalo.']);
+  Object.keys(CFG_ENUM).forEach(k=>{ if(!CFG_ENUM[k].includes(out[k])) err.push([{taller_abastecer:'cfTallerAb',alertas_detalle:'cfAlertas',foto_factura:'cfFoto'}[k],'Elija una opción válida.']); });
+  if(!(out.lps_max>=100&&out.lps_max<=500000)) err.push(['cfLpsMax','El máximo en Lempiras debe estar entre 100 y 500,000.']);
+  if(!(out.lts_max>=10&&out.lts_max<=5000)) err.push(['cfLtsMax','El máximo de litros debe estar entre 10 y 5,000.']);
+  if(!(out.km_salto_max>=100&&out.km_salto_max<=20000)) err.push(['cfKmSalto','El aviso de kilometraje debe estar entre 100 y 20,000 km.']);
+  if(!out.rep_asignacion||!out.rep_arr_rent||!out.rep_arr_org) err.push(['cfRepAsig','Complete asignación y arrendadoras de los reportes.']);
   return {out,err};
 }
 function abrirConfig(){
@@ -7429,10 +7709,10 @@ $('#pwdSave').addEventListener('click',async()=>{
 });
 /* Botones de mantenimiento: gestionar (cita INGLOSA), entrada y salida */
 function botonesMant(id,sinGestion){
-  const i=escH(id);
-  return (sinGestion?'':'<button class="mini teal" data-gest="'+i+'">Gestionar mantenimiento</button>')+
-    '<button class="mini navy" data-ment="'+i+'">Reportar entrada a mantenimiento</button>'+
-    '<button class="mini gold" data-mrep="'+i+'">Reportar salida de mantenimiento</button>';
+  const i=escH(id), t=tallerDe(vehById(id));
+  return (t.on ? '<button class="mini gold" data-mrep="'+i+'">Reportar salida de mantenimiento</button>'
+               : '<button class="mini navy" data-ment="'+i+'">Reportar entrada a mantenimiento</button>')+
+    (sinGestion?'':'<button class="link-btn" type="button" data-gest="'+i+'">Gestionar cita</button>');
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-gest]'); if(g){ abrirCitaInglosa(); auditar('inglosa',{vehiculo:(vehById(g.getAttribute('data-gest')).placa||'')}); return; }
@@ -7556,7 +7836,7 @@ $('#dailyDownloadX').addEventListener('click',async()=>{ if(dailyBuilt){ const b
 $('#dailyDownloadP').addEventListener('click',()=>{ if(dailyPdfDoc) dailyPdfDoc.save(dailyPdfFname); });
 $('#dailyClose2').addEventListener('click',()=>$('#dailyModal').classList.remove('show'));
 $('#closeDaily').addEventListener('click',()=>$('#dailyModal').classList.remove('show'));
-$('#dailyPdfBtn').addEventListener('click',openReportPrompt);
+if($('#dailyPdfBtn')) $('#dailyPdfBtn').addEventListener('click',openReportPrompt);
 
 function startScheduler(){ if(dailyTimer)clearInterval(dailyTimer); dailyTimer=setInterval(checkDaily,60000); checkDaily(); }
 function stopScheduler(){ if(dailyTimer)clearInterval(dailyTimer); dailyTimer=null; }
@@ -7586,8 +7866,8 @@ function xlFecha(v){
 async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
   const AZUL='FF9DC3E6', AZUL_CLARO='FFBDD7EE', BLANCO='FFFFFFFF', NEGRO='FF000000';
   const ANT='Book Antiqua', CAL='Calibri';
-  const C={NO:2,MARCA:3,TIPO:4,COLOR:5,MOTOR:6,CHASIS:7,REG:8,RENT:9,ORG:10,FECHA:11,LTS:12,GAL:13,LPS:14,KM:15,S1:16,S3:17,S4:18,EQ:19,X1:20,X2:21,X3:22};
-  const FIRST=2, LAST=22;
+  const C={NO:2,MARCA:3,TIPO:4,COLOR:5,MOTOR:6,CHASIS:7,REG:8,RENT:9,ORG:10,FECHA:11,LTS:12,LPS:13,KM:14,S1:15,S3:16,S4:17,EQ:18,X1:19,X2:20,X3:21};
+  const FIRST=2, LAST=21;
   const wb=new ExcelJS.Workbook();
   const ws=wb.addWorksheet('URIP III',{
     views:[{showGridLines:false}],
@@ -7633,7 +7913,7 @@ async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
     .forEach(([c,t])=>{ ws.mergeCells(H1,c,H2,c); ws.getCell(H1,c).value=t; });
   ws.mergeCells(H1,C.FECHA,H1,C.KM); ws.getCell(H1,C.FECHA).value='VEHICULOS ABASTECIDOS';
   ws.mergeCells(H1,C.S1,H1,C.S4); ws.getCell(H1,C.S1).value='ESTATUS DEL VEHICULO';
-  [[C.FECHA,'FECHA'],[C.LTS,'CANTIDAD LITROS'],[C.GAL,'CANTIDAD GALONES'],[C.LPS,'VALOR EN LPS.'],[C.KM,'KMTS'],[C.S1,'S-1'],[C.S3,'S-3'],[C.S4,'S-4']]
+  [[C.FECHA,'FECHA'],[C.LTS,'CANTIDAD LITROS'],[C.LPS,'VALOR EN LPS.'],[C.KM,'KMTS'],[C.S1,'S-1'],[C.S3,'S-3'],[C.S4,'S-4']]
     .forEach(([c,t])=>{ ws.getCell(H2,c).value=t; });
   [[C.X1,'LTS'],[C.X2,'KM'],[C.X3,'LPS']].forEach(([c,t])=>{ ws.getCell(H1,c).value=t; });
   for(let r=H1;r<=H2;r++) for(let c=FIRST;c<=LAST;c++){
@@ -7652,21 +7932,20 @@ async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
   const equipoVal=e=>{ const s=String(e==null?'':e).trim(); return /^\d{1,15}$/.test(s)?Number(s):(s||null); };
   const FD=H2+1; let LD;
   function fila(r, v, fecha, litros, valor, km, ultima){
-    const galones=(litros===''||litros==null)?'':Math.round(galDe(litros)*1000)/1000;
     ws.getRow(r).height=ultima?16.5:15.75;
     const vals={ [C.NO]:v.no, [C.MARCA]:v.marca, [C.TIPO]:v.tipo, [C.COLOR]:v.color, [C.MOTOR]:v.motor, [C.CHASIS]:v.chasis,
-      [C.REG]:v.placa, [C.RENT]:v.rentado, [C.ORG]:v.organico, [C.FECHA]:fecha, [C.LTS]:litros, [C.GAL]:galones, [C.LPS]:valor, [C.KM]:km,
+      [C.REG]:v.placa, [C.RENT]:v.rentado, [C.ORG]:v.organico, [C.FECHA]:fecha, [C.LTS]:litros, [C.LPS]:valor, [C.KM]:km,
       [C.S1]:v.s1, [C.S3]:v.s3, [C.S4]:v.s4, [C.EQ]:equipoVal(v.equipo) };
     for(let c=FIRST;c<=LAST;c++){
       const cell=ws.getCell(r,c), val=vals[c];
       if(!(mode==='dia' && c===C.FECHA)) cell.value=(val===''||val===undefined)?null:val;
       cell.font=estilo[c]||F_TXT;
-      cell.alignment=(c===C.LTS||c===C.GAL)?{horizontal:'right',vertical:'middle'}:(c>=C.X1?{vertical:'middle'}:{horizontal:'center',vertical:'middle',wrapText:c===C.FECHA});
-      if(c<C.X1 && c!==C.MARCA && c!==C.TIPO && c!==C.COLOR && c!==C.MOTOR && c!==C.CHASIS && c!==C.REG && c!==C.LTS && c!==C.GAL && c!==C.EQ) cell.fill=fill(BLANCO);
+      cell.alignment=c===C.LTS?{horizontal:'right',vertical:'middle'}:(c>=C.X1?{vertical:'middle'}:{horizontal:'center',vertical:'middle',wrapText:c===C.FECHA});
+      if(c<C.X1 && c!==C.MARCA && c!==C.TIPO && c!==C.COLOR && c!==C.MOTOR && c!==C.CHASIS && c!==C.REG && c!==C.LTS && c!==C.EQ) cell.fill=fill(BLANCO);
       cell.border=lado(c===FIRST||c===C.X1?'medium':'thin', c===C.EQ||c===LAST?'medium':'thin','thin', ultima?'medium':'thin');
     }
     ws.getCell(r,C.FECHA).numFmt='mm-dd-yy';
-    ws.getCell(r,C.LTS).numFmt='#,##0.000'; ws.getCell(r,C.GAL).numFmt='#,##0.000'; ws.getCell(r,C.LPS).numFmt='0.00'; ws.getCell(r,C.KM).numFmt='#,##0';
+    ws.getCell(r,C.LTS).numFmt='#,##0.000'; ws.getCell(r,C.LPS).numFmt='0.00'; ws.getCell(r,C.KM).numFmt='#,##0';
   }
   if(mode==='dia'){
     const lastKmMap=await lastKmRosterMap();
@@ -7702,13 +7981,13 @@ async function buildOfficialXLSX(recs, subtitle, mode, dateStr){
 }
 
 /* ===================== PDF OFICIAL (jsPDF + autoTable) ===================== */
-/* Mismo cuadro que el Excel (plantilla 19-10-26): columnas No. … NUMERO DE EQUIPO, LTS, KM, LPS (con CANTIDAD GALONES junto a los litros). */
+/* Mismo cuadro que el Excel (plantilla 19-10-26): columnas No. … NUMERO DE EQUIPO, LTS, KM, LPS. */
 async function buildOfficialPDF(recs, subtitle, mode, dateStr){
   const { jsPDF }=window.jspdf;
   const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
   const pw=doc.internal.pageSize.getWidth(), M=8, AZUL=[157,195,230], AZUL_CLARO=[189,215,238];
   /* Anchos proporcionales a las columnas de la plantilla (B a U) */
-  const xw=[5.38,10.76,10.76,10.76,10.76,17.08,13.86,13.45,14.8,15.33,10.89,10.89,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76];
+  const xw=[5.38,10.76,10.76,10.76,10.76,17.08,13.86,13.45,14.8,15.33,10.89,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76,10.76];
   const tot=xw.reduce((a,b)=>a+b,0), ancho=pw-2*M;
   const colW=xw.map(w=>w/tot*ancho);
   let y=6;
@@ -7723,41 +8002,40 @@ async function buildOfficialPDF(recs, subtitle, mode, dateStr){
   const H=(t,o)=>Object.assign({content:t},o||{});
   const extra={fillColor:AZUL_CLARO,fontStyle:'italic',fontSize:7.5};
   const head=[
-    [H('URIP, III LA PAZ.',{colSpan:21,styles:{fillColor:[255,255,255],fontStyle:'bolditalic',fontSize:7.5,lineWidth:0.4}})],
+    [H('URIP, III LA PAZ.',{colSpan:20,styles:{fillColor:[255,255,255],fontStyle:'bolditalic',fontSize:7.5,lineWidth:0.4}})],
     [H('No.',{rowSpan:2}),H('MARCA',{rowSpan:2}),H('TIPO',{rowSpan:2}),H('COLOR',{rowSpan:2}),H('MOTOR',{rowSpan:2}),H('CHASIS',{rowSpan:2}),
      H('REGISTRO',{rowSpan:2}),H('RENTADO',{rowSpan:2}),H('ORGANICO',{rowSpan:2}),
-     H('VEHICULOS ABASTECIDOS',{colSpan:5}),H('ESTATUS DEL VEHICULO',{colSpan:3}),H('NUMERO DE EQUIPO',{rowSpan:2}),
+     H('VEHICULOS ABASTECIDOS',{colSpan:4}),H('ESTATUS DEL VEHICULO',{colSpan:3}),H('NUMERO DE EQUIPO',{rowSpan:2}),
      H('LTS',{styles:extra}),H('KM',{styles:extra}),H('LPS',{styles:extra})],
-    ['FECHA','CANTIDAD LITROS','CANTIDAD GALONES','VALOR EN LPS.','KMTS','S-1','S-3','S-4',
+    ['FECHA','CANTIDAD LITROS','VALOR EN LPS.','KMTS','S-1','S-3','S-4',
      H('',{styles:{fillColor:[255,255,255]}}),H('',{styles:{fillColor:[255,255,255]}}),H('',{styles:{fillColor:[255,255,255]}})]
   ];
-  const n3=v=>v===''||v==null?'':fmtNum(v,3), g3=v=>v===''||v==null?'':fmtGal(v,3), n2=v=>v===''||v==null?'':Number(v).toFixed(2), km=v=>v===''||v==null?'':fmtKm(v);
+  const n3=v=>v===''||v==null?'':fmtNum(v,3), n2=v=>v===''||v==null?'':Number(v).toFixed(2), km=v=>v===''||v==null?'':fmtKm(v);
   const body=[];
   if(mode==='dia'){
     const lastKmMap=await lastKmRosterMap();
     ROSTER_URIP.forEach((v,i)=>{ const d=dayDataFor(v,recs,lastKmMap);
       const fila=[String(v.no),v.marca,v.tipo,v.color,v.motor,v.chasis,v.placa,v.rentado,v.organico];
       if(i===0) fila.push(H(dateStr,{rowSpan:ROSTER_URIP.length,styles:{fontStyle:'bolditalic',fontSize:8}}));
-      fila.push(n3(d.litros),g3(d.litros),n2(d.valor),km(d.kmts),v.s1,v.s3,v.s4,String(v.equipo||''),'','','');
+      fila.push(n3(d.litros),n2(d.valor),km(d.kmts),v.s1,v.s3,v.s4,String(v.equipo||''),'','','');
       body.push(fila); });
   } else {
     const sorted=[...recs].sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
     sorted.forEach((rec,i)=>{ const v=rosterOf(rec);
       body.push([String(i+1),v.marca,v.tipo,v.color,v.motor,v.chasis,v.placa,v.rentado,v.organico,
-        fechaLabel(rec.fecha),n3(rec.litros),g3(rec.litros),n2(rec.lempiras),km(rec.kilometraje),v.s1,v.s3,v.s4,String(v.equipo||''),'','','']); });
-    if(!sorted.length) body.push([H('No hubo abastecimientos en este período.',{colSpan:21,styles:{textColor:[136,136,136],fontStyle:'italic'}})]);
+        fechaLabel(rec.fecha),n3(rec.litros),n2(rec.lempiras),km(rec.kilometraje),v.s1,v.s3,v.s4,String(v.equipo||''),'','','']); });
+    if(!sorted.length) body.push([H('No hubo abastecimientos en este período.',{colSpan:20,styles:{textColor:[136,136,136],fontStyle:'italic'}})]);
   }
   const columnStyles={}; colW.forEach((w,i)=>{ columnStyles[i]={cellWidth:w}; });
-  [1,2,3,4,5,6,17].forEach(i=>{ Object.assign(columnStyles[i],{fontSize:4.6,fontStyle:'normal',cellPadding:0.3}); });  /* texto pequeño como en la plantilla (Calibri 8) */
-  [10,11].forEach(i=>Object.assign(columnStyles[i],{halign:'right',fontSize:5,fontStyle:'normal'}));
+  [1,2,3,4,5,6,16].forEach(i=>{ Object.assign(columnStyles[i],{fontSize:4.6,fontStyle:'normal',cellPadding:0.3}); });  /* texto pequeño como en la plantilla (Calibri 8) */
+  Object.assign(columnStyles[10],{halign:'right',fontSize:5,fontStyle:'normal'});
   doc.autoTable({
     head, body, startY:y+3, theme:'grid', margin:{left:M,right:M}, tableWidth:ancho,
     styles:{font:'helvetica',fontStyle:'italic',fontSize:7.5,cellPadding:0.8,halign:'center',valign:'middle',
       lineColor:[0,0,0],lineWidth:0.15,textColor:[0,0,0],overflow:'linebreak',minCellHeight:5},
     headStyles:{fillColor:AZUL,textColor:[0,0,0],fontStyle:'bolditalic',fontSize:7,halign:'center',valign:'middle'},
     columnStyles,
-    didParseCell(data){ if(data.section==='body' && data.column.index===0) data.cell.styles.fontSize=7.5;
-      if(data.section==='head' && data.row.index===2 && (data.column.index===10||data.column.index===11)) data.cell.styles.fontSize=5.6; }
+    didParseCell(data){ if(data.section==='body' && data.column.index===0) data.cell.styles.fontSize=7.5; }
   });
   /* Borde exterior grueso como en la plantilla */
   const t=doc.lastAutoTable; doc.setLineWidth(0.5); doc.setDrawColor(0);
@@ -7859,11 +8137,11 @@ async function rxRecolectar(){
     return { id:v.id, v, org, n:enP.length, litros, lps, km,
       comb: pick('comb',v.id, grupoDe(v)==='moto'?'GASOLINA':'DIESEL'),
       obs: ms.length ? ms.map(m=>rxObsMant(v,m)).join('\n') : 'SIN NOVEDAD',
-      asig: pick('asig',v.id,'URIP-III, LA PAZ, LA PAZ'),
+      asig: pick('asig',v.id,REP_ASIGNACION),
       diasOp: String(Math.max(0,dias-diasTaller))+(org?'':' BASE'),
       diasTaller: String(diasTaller),
       comodin: pick('com',v.id,'N/A'),
-      arr: pick('arr',v.id, org?'SECRETARIA DE SEGURIDAD':'HERTZ'),
+      arr: pick('arr',v.id, org?REP_ARR_ORG:REP_ARR_RENT),
       cond: pick('cond',v.id,(memM.cond && memM.cond[v.id])||'') };
   });
   return { start, end, dias, filas, periodo:rxPeriodoTxt(start,end) };
@@ -8049,6 +8327,91 @@ function rxExcelOper(d){
   rxFirma(wb,ws,fin+3,3,16,9,12,7.3);
   return wb;
 }
+
+
+/* =====================================================================
+   EXCEL CON GALONES — rango de fechas propio (independiente del período)
+   ===================================================================== */
+let galRecs=[];
+function galRango(){ const a=$('#galDesde').value, b=$('#galHasta').value; if(!a||!b) return null;
+  const s=new Date(a+'T00:00:00'), e=new Date(b+'T23:59:59.999'); return (isNaN(s)||isNaN(e))?null:{s,e}; }
+async function galCalcular(){
+  const err=$('#galErr'); err.textContent=''; const r=galRango();
+  if(!r){ err.textContent='Elija las fechas Desde y Hasta.'; galRecs=[]; }
+  else if(r.s>r.e){ err.textContent='La fecha "Desde" no puede ser mayor que "Hasta".'; galRecs=[]; }
+  else { const vid=$('#galVeh').value; const all=await loadAll();
+    galRecs=all.filter(x=>{ const d=new Date(x.fecha); return d>=r.s && d<=r.e && (!vid || x.vehiculoId===vid); })
+      .sort((a,b)=>new Date(a.fecha)-new Date(b.fecha)); }
+  const tL=galRecs.reduce((s,x)=>s+Number(x.litros||0),0), tP=galRecs.reduce((s,x)=>s+Number(x.lempiras||0),0);
+  $('#galN').textContent=galRecs.length; $('#galLps').textContent=fmtLps(tP); $('#galLts').textContent=fmtNum(tL); $('#galGal').textContent=fmtGal(tL);
+}
+function galQuick(q){ const h=new Date(); let a=new Date(h), b=new Date(h);
+  if(q==='semana'){ a.setDate(h.getDate()-((h.getDay()+6)%7)); }
+  else if(q==='mes'){ a=new Date(h.getFullYear(),h.getMonth(),1); }
+  else if(q==='mesant'){ a=new Date(h.getFullYear(),h.getMonth()-1,1); b=new Date(h.getFullYear(),h.getMonth(),0); }
+  $('#galDesde').value=toDateStr(a); $('#galHasta').value=toDateStr(b);
+  [...$('#galQuick').children].forEach(x=>x.classList.toggle('active',x.dataset.q===q)); galCalcular(); }
+$('#galExcelBtn').addEventListener('click',()=>{
+  const {start,end}=rangeFor(period,$('#refDate').value);
+  $('#galDesde').value=toDateStr(start); $('#galHasta').value=toDateStr(end);
+  [...$('#galQuick').children].forEach(x=>x.classList.remove('active'));
+  const vs=[...vehiculos].sort((a,b)=>(a.marca+a.modelo+a.placa).localeCompare(b.marca+b.modelo+b.placa,'es'));
+  $('#galVeh').innerHTML='<option value="">Todos los vehículos</option>'+vs.map(v=>'<option value="'+escH(v.id)+'">'+escH(v.placa+' · '+v.marca+' '+v.modelo)+'</option>').join('');
+  $('#galModal').classList.add('show'); galCalcular(); });
+$('#galQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) galQuick(b.dataset.q); });
+['#galDesde','#galHasta','#galVeh'].forEach(id=>$(id).addEventListener('change',()=>{ [...$('#galQuick').children].forEach(x=>x.classList.remove('active')); galCalcular(); }));
+const cerrarGal=()=>$('#galModal').classList.remove('show');
+$('#galClose').addEventListener('click',cerrarGal); $('#galCancel').addEventListener('click',cerrarGal);
+$('#galDownload').addEventListener('click',async()=>{
+  await galCalcular(); const r=galRango(); if(!r || r.s>r.e) return;
+  if(!galRecs.length){ $('#galErr').textContent='No hay abastecimientos en ese rango.'; return; }
+  const btn=$('#galDownload'); btn.disabled=true; btn.querySelector('span').textContent='Generando…';
+  try{
+    const wb=new ExcelJS.Workbook(); const AZ='FF0B2E63';
+    const head=(ws,n)=>{ const h=ws.getRow(n); h.font={bold:true,color:{argb:'FFFFFFFF'}}; h.alignment={vertical:'middle',horizontal:'center',wrapText:true};
+      h.eachCell(c=>{ c.fill={type:'pattern',pattern:'solid',fgColor:{argb:AZ}}; c.border=RX_BOX; }); h.height=30; };
+    const tit=(ws,cols,txt)=>{ ws.mergeCells(1,1,1,cols); const c=ws.getCell(1,1); c.value=txt; c.font={bold:true,size:13,color:{argb:AZ}}; c.alignment={horizontal:'center'};
+      ws.mergeCells(2,1,2,cols); const d=ws.getCell(2,1); d.value='Del '+fechaLabel(r.s)+' al '+fechaLabel(r.e)+' · 1 galón = 3.785 litros'; d.alignment={horizontal:'center'}; d.font={italic:true,color:{argb:'FF555555'}}; };
+    /* Hoja 1: detalle */
+    const ws=wb.addWorksheet('Abastecimientos',{views:[{state:'frozen',ySplit:4}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+    const cols=[['Fecha',11],['Hora',8],['N° equipo',11],['Placa',11],['Marca',13],['Modelo',14],['Tipo',13],['Gasolinera',22],['Kilometraje',12],['Lempiras',13],['Litros',11],['Galones',11],['Registró',20]];
+    cols.forEach(([h,w],i)=>ws.getColumn(i+1).width=w);
+    tit(ws,cols.length,'ABASTECIMIENTOS DE URIP III — LEMPIRAS, LITROS Y GALONES');
+    ws.getRow(4).values=cols.map(c=>c[0]); head(ws,4);
+    let tL=0,tP=0;
+    galRecs.forEach(x=>{ const c=vehChars(x), l=Number(x.litros||0), p=Number(x.lempiras||0); tL+=l; tP+=p;
+      const row=ws.addRow([fechaLabel(x.fecha),horaLabel(x.fecha),c.numeroEquipo||'',c.placa||'',c.marca||'',c.modelo||'',c.tipo||'',x.gasolinera||'',
+        Number(x.kilometraje||0),p,l,Math.round(galDe(l)*1000)/1000,x.usuario||'']);
+      row.getCell(9).numFmt='#,##0'; row.getCell(10).numFmt='"L" #,##0.00'; row.getCell(11).numFmt='#,##0.00'; row.getCell(12).numFmt='#,##0.000';
+      row.eachCell({includeEmpty:true},cc=>{ cc.border=RX_BOX; }); });
+    const tr=ws.addRow(['TOTAL','','','','','','','','',tP,tL,Math.round(galDe(tL)*1000)/1000,galRecs.length+' registros']);
+    ws.mergeCells(tr.number,1,tr.number,9); tr.font={bold:true}; tr.getCell(1).alignment={horizontal:'right'};
+    tr.getCell(10).numFmt='"L" #,##0.00'; tr.getCell(11).numFmt='#,##0.00'; tr.getCell(12).numFmt='#,##0.000';
+    tr.eachCell({includeEmpty:true},cc=>{ cc.border=RX_BOX; cc.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}; });
+    /* Hoja 2: resumen por vehículo */
+    const w2=wb.addWorksheet('Resumen por vehículo',{pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+    const c2=[['Placa',12],['Marca',14],['Modelo',16],['N° equipo',12],['Abastecimientos',15],['Lempiras',15],['Litros',13],['Galones',13],['Km inicial',13],['Km final',13],['Km recorridos',14]];
+    c2.forEach(([h,w],i)=>w2.getColumn(i+1).width=w);
+    tit(w2,c2.length,'RESUMEN POR VEHÍCULO — LEMPIRAS, LITROS Y GALONES');
+    w2.getRow(4).values=c2.map(c=>c[0]); head(w2,4);
+    const grupos={}; galRecs.forEach(x=>{ const c=vehChars(x), k=x.vehiculoId||normPlaca(c.placa); (grupos[k]=grupos[k]||{c,recs:[]}).recs.push(x); });
+    Object.values(grupos).sort((a,b)=>String(a.c.placa).localeCompare(String(b.c.placa),'es')).forEach(g=>{
+      const l=g.recs.reduce((s,x)=>s+Number(x.litros||0),0), p=g.recs.reduce((s,x)=>s+Number(x.lempiras||0),0);
+      const kms=g.recs.map(x=>Number(x.kilometraje||0)).filter(n=>n>0), k0=kms.length?Math.min(...kms):0, k1=kms.length?Math.max(...kms):0;
+      const row=w2.addRow([g.c.placa||'',g.c.marca||'',g.c.modelo||'',g.c.numeroEquipo||'',g.recs.length,p,l,Math.round(galDe(l)*1000)/1000,k0,k1,k1-k0]);
+      row.getCell(6).numFmt='"L" #,##0.00'; row.getCell(7).numFmt='#,##0.00'; row.getCell(8).numFmt='#,##0.000'; [9,10,11].forEach(i=>row.getCell(i).numFmt='#,##0');
+      row.eachCell({includeEmpty:true},cc=>{ cc.border=RX_BOX; }); });
+    const t2=w2.addRow(['TOTAL','','','',galRecs.length,tP,tL,Math.round(galDe(tL)*1000)/1000,'','','']); w2.mergeCells(t2.number,1,t2.number,4);
+    t2.font={bold:true}; t2.getCell(1).alignment={horizontal:'right'}; t2.getCell(6).numFmt='"L" #,##0.00'; t2.getCell(7).numFmt='#,##0.00'; t2.getCell(8).numFmt='#,##0.000';
+    t2.eachCell({includeEmpty:true},cc=>{ cc.border=RX_BOX; cc.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}; });
+    const buf=await wb.xlsx.writeBuffer();
+    descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
+      'ABASTECIMIENTOS_GALONES_'+toDateStr(r.s)+'_al_'+toDateStr(r.e)+'.xlsx');
+    auditar('exportar_excel',{seccion:'Excel con galones',desde:toDateStr(r.s),hasta:toDateStr(r.e)});
+    toast('Excel descargado'); cerrarGal();
+  }catch(e){ $('#galErr').textContent='No se pudo generar el Excel: '+((e&&e.message)||'error'); }
+  finally{ btn.disabled=false; btn.querySelector('span').textContent='Descargar Excel'; }
+});
 
 function descargarBlob(blob,filename){ const url=URL.createObjectURL(blob); const a=document.createElement('a');
   a.href=url; a.download=filename; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); }
