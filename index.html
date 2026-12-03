@@ -9,7 +9,7 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OxrmqhNpSItvTxx+dSaOGZvXgXHuo7auy5zM9B7s6Pw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CgCPvO5qh9zQgiOCLLmDT0SL1Q5mWaS/usPHevgYlx4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Control de Abastecimiento de vehiculos URIP III</title>
@@ -4181,6 +4181,67 @@
     #app .odo-acts .btn { width: 100%; }
     .rx-grid { grid-template-columns: 1fr 1fr; }
   }
+  /*  ===== INICIO DE SESIÓN · AÑO NUEVO (1 dic – 15 ene) =====
+      Cielo con estrellas (CSS), 5 fuegos artificiales (SVG, solo transform/opacity) y ciudad.
+      Se pausa con la pestaña oculta y respeta "reducir movimiento".  */
+  .ny-sky, .ny-year { display: none; }
+  #login.inst.ny { background: linear-gradient(180deg, #03050c 0%, #0a0f27 55%, #161b41 100%); color: #e6e9f2; }
+  #login.ny .ny-sky { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background-image: radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.4px), radial-gradient(circle, rgba(255,255,255,.28) .8px, transparent 1.2px);
+    background-size: 97px 89px, 53px 61px; background-position: 11px 7px, 31px 40px; }
+  #login.ny .ny-b { position: absolute; width: clamp(88px, 17vw, 170px); aspect-ratio: 1; }
+  #login.ny .ny-b svg { width: 100%; height: 100%; display: block; }
+  .ny-fw { transform-box: fill-box; transform-origin: center; opacity: 0; animation: nyBoom 4.2s ease-out infinite; animation-delay: var(--d, 0s); will-change: transform, opacity; }
+  @keyframes nyBoom { 0% { transform: scale(.12); opacity: 0; } 12% { opacity: 1; } 62% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.06) translateY(8px); opacity: 0; } }
+  #login.ny.paused .ny-fw { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .ny-fw { animation: none; opacity: .75; } }
+  #login.ny .ny-city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(110px, 20vh, 190px); }
+  #login.ny .login-card, #login.ny .login-alert, #login.ny .fuel { position: relative; z-index: 1; }
+  #login.inst.ny .login-top { background: transparent; border-bottom: 0; padding: 30px 24px 22px; }
+  #login.ny .li-orn { display: none; }
+  #login.ny .li-emblem { border-color: rgba(201,169,78,.7); background: rgba(10,15,39,.55); }
+  #login.ny .li-emblem svg g[transform] { display: none; }
+  #login.ny .ny-year { display: block; position: relative; margin-top: 10px; }
+  #login.ny .ny-year b { display: block; font-family: "Inter", sans-serif; font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #fff; }
+  #login.ny .ny-year span { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #e9cf7c; text-transform: uppercase; }
+  #login.inst.ny .login-body { margin: 0 16px; background: rgba(12,17,40,.9); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; }
+  #login.inst.ny .li-banner { background: rgba(201,169,78,.12); border-color: rgba(201,169,78,.38); color: #f1dc9a; }
+  #login.inst.ny .li-banner svg { color: #e9cf7c; }
+  #login.inst.ny .li-banner b { color: #f6e3a6; }
+  #login.inst.ny .login-welcome.inst b { color: #fff; }
+  #login.inst.ny .login-welcome.inst span { color: #9aa3bf; }
+  #login.inst.ny .mode-tg { background: transparent; border-color: rgba(255,255,255,.2); }
+  #login.inst.ny .mode-tg .tg-ind { background: #e9cf7c; }
+  #login.inst.ny .mode-tg button { color: #aab2cc; }
+  #login.inst.ny .mode-tg button.active { color: #14110a; }
+  #login.inst.ny .field label { color: #b8c0d8; }
+  #login.inst.ny .inp-ico input { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #fff; }
+  #login.inst.ny .inp-ico input::placeholder { color: #6f7894; }
+  #login.inst.ny .inp-ico input:focus { border-color: #e9cf7c !important; box-shadow: 0 0 0 2px rgba(233,207,124,.25) !important; }
+  #login.inst.ny .inp-ico input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #141a36 inset !important; -webkit-text-fill-color: #fff; caret-color: #fff; }
+  #login.inst.ny .pw-toggle { color: #e9cf7c; }
+  #login.inst.ny .pw-toggle:hover { background: rgba(255,255,255,.07); }
+  #login.inst.ny #loginBtn { background: #fff !important; color: #0a0f27; }
+  #login.inst.ny #loginBtn:hover { background: #f3e7bf !important; }
+  #login.inst.ny .err { color: #ff9a9a; }
+  #login.inst.ny .login-hint { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); color: #9aa3bf; }
+  #login.inst.ny .login-hint b { color: #fff; }
+  #login.inst.ny .login-footer { color: #8790ad; border-top-color: rgba(255,255,255,.1); }
+  #login.inst.ny .login-footer .link-priv { color: #e9cf7c; }
+  #login.inst.ny .ord-intro h3 { color: #fff; }
+  #login.inst.ny .ord-intro p, #login.inst.ny .ord-steps { color: #b5bdd4; }
+  #login.inst.ny .ord-steps li b { background: #e9cf7c; color: #14110a; }
+  #login.inst.ny .saved-h, #login.inst.ny .ord-divider { color: #b5bdd4; }
+  #login.inst.ny .btn.ghost { background: transparent; color: #e6e9f2; border-color: rgba(255,255,255,.22); }
+  #login.inst.ny .login-alert { background: rgba(12,17,40,.92) !important; border: 1px solid rgba(255,255,255,.14) !important; color: #e6e9f2; }
+  #login.inst.ny .login-alert b { color: #fff; }
+  #login.inst.ny .login-alert span:not(.nf-dots):not(.nf-prog):not(.nf-foot) { color: #9aa3bf; }
+  #login.inst.ny .nf-bell { background: rgba(255,255,255,.07); }
+  #login.inst.ny .nf-badge { box-shadow: 0 0 0 2px #0c1128; }
+  #login.inst.ny .nf-prog { background: rgba(255,255,255,.12); }
+  #login.inst.ny .nf-prog i, #login.inst.ny .nf-dots i.on { background: #e9cf7c; }
+  #login.inst.ny .fuel { background: rgba(12,17,40,.92); border-color: rgba(233,207,124,.3); }
+  @media (min-width: 480px) { #login.inst.ny .login-top { border-radius: 0; } }
 </style>
 </head>
 <body>
@@ -4189,6 +4250,7 @@
 <!-- LOGIN -->
 <div id="login" class="inst">
   <div class="login-bg" aria-hidden="true"></div>
+  <div class="ny-sky" aria-hidden="true"><div class="ny-b" style="left:6%;top:7%;--d:0s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#f2c14e" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#fff3c4" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#fff3c4" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#fff3c4" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#fff3c4" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#fff3c4" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#fff3c4" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#fff3c4" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#fff3c4" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#fff3c4" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#fff3c4" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#fff3c4" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#fff3c4" stroke="none"/></g></svg></div><div class="ny-b" style="left:72%;top:3%;--d:-1.4s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#ffd0d0" stroke="none"/></g></svg></div><div class="ny-b" style="left:80%;top:27%;--d:-2.6s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#8fb7ff" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#e3edff" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#e3edff" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#e3edff" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#e3edff" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#e3edff" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#e3edff" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#e3edff" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#e3edff" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#e3edff" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#e3edff" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#e3edff" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#e3edff" stroke="none"/></g></svg></div><div class="ny-b" style="left:3%;top:31%;--d:-3.3s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#ffd76e" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#fff" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#fff" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#fff" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#fff" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#fff" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#fff" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#fff" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#fff" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#fff" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#fff" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#fff" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#fff" stroke="none"/></g></svg></div><div class="ny-b" style="left:86%;top:60%;--d:-0.7s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#ff9ad5" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#ffe1f2" stroke="none"/></g></svg></div><svg class="ny-city" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice"><path d="M0 200L0 120L70 120L70 105L110 105L110 140L200 140L200 140L290 140L290 140L345 140L345 70L415 70L415 140L485 140L485 50L575 50L575 120L645 120L645 70L685 70L685 70L755 70L755 120L845 120L845 30L885 30L885 140L975 140L975 140L1015 140L1015 140L1085 140L1085 140L1175 140L1175 90L1230 90L1230 70L1320 70L1320 105L1410 105L1410 50L1465 50L1465 105L1520 105L1520 70L1590 70L1590 90L1630 90L1600 200Z" fill="#06081a"/><g fill="#f2c14e" opacity=".75"><rect x="49" y="135" width="6" height="7"/><rect x="12" y="166" width="6" height="7"/><rect x="79" y="149" width="6" height="7"/><rect x="84" y="119" width="6" height="7"/><rect x="80" y="144" width="6" height="7"/><rect x="129" y="169" width="6" height="7"/><rect x="223" y="159" width="6" height="7"/><rect x="215" y="170" width="6" height="7"/><rect x="258" y="153" width="6" height="7"/><rect x="306" y="161" width="6" height="7"/><rect x="324" y="156" width="6" height="7"/><rect x="332" y="155" width="6" height="7"/><rect x="364" y="95" width="6" height="7"/><rect x="390" y="155" width="6" height="7"/><rect x="393" y="106" width="6" height="7"/><rect x="468" y="154" width="6" height="7"/><rect x="459" y="153" width="6" height="7"/><rect x="462" y="158" width="6" height="7"/><rect x="547" y="161" width="6" height="7"/><rect x="533" y="121" width="6" height="7"/><rect x="551" y="108" width="6" height="7"/><rect x="627" y="147" width="6" height="7"/><rect x="669" y="145" width="6" height="7"/><rect x="663" y="139" width="6" height="7"/><rect x="700" y="147" width="6" height="7"/><rect x="782" y="163" width="6" height="7"/><rect x="816" y="134" width="6" height="7"/><rect x="871" y="122" width="6" height="7"/><rect x="863" y="131" width="6" height="7"/><rect x="872" y="169" width="6" height="7"/><rect x="927" y="167" width="6" height="7"/><rect x="992" y="172" width="6" height="7"/><rect x="1001" y="166" width="6" height="7"/><rect x="992" y="164" width="6" height="7"/><rect x="1045" y="157" width="6" height="7"/><rect x="1062" y="155" width="6" height="7"/><rect x="1129" y="156" width="6" height="7"/><rect x="1214" y="112" width="6" height="7"/><rect x="1193" y="159" width="6" height="7"/><rect x="1255" y="137" width="6" height="7"/><rect x="1308" y="117" width="6" height="7"/><rect x="1376" y="131" width="6" height="7"/><rect x="1347" y="122" width="6" height="7"/><rect x="1350" y="126" width="6" height="7"/><rect x="1418" y="124" width="6" height="7"/><rect x="1473" y="126" width="6" height="7"/><rect x="1499" y="151" width="6" height="7"/><rect x="1548" y="98" width="6" height="7"/><rect x="1572" y="147" width="6" height="7"/><rect x="1567" y="165" width="6" height="7"/><rect x="1615" y="152" width="6" height="7"/><rect x="1610" y="153" width="6" height="7"/><rect x="1610" y="115" width="6" height="7"/></g></svg></div>
   <div class="login-card">
     <div class="login-top">
       <div class="garland" id="garland" aria-hidden="true" hidden></div>
@@ -4218,6 +4280,7 @@
       </div>
       <div class="li-kicker">DIPOL · URIP III LA PAZ</div>
       <h1>Control de Abastecimiento</h1>
+      <div class="ny-year" aria-live="polite"><b id="nyYearNum">2027</b><span id="nyYearSub">Feliz Año Nuevo</span></div>
     </div>
     <div class="login-body">
       <div class="li-banner" id="liBanner">
@@ -7149,13 +7212,23 @@ function saludoNavidadLogin(){
   if(!n){ try{ n=localStorage.getItem('urip_ultimo_nombre')||''; }catch(_){} }
   el.textContent=saludoHora()+(n?', '+n:'');
   const bt=$('#liBannerTxt');
-  if(bt){ const d=diasParaNavidad(); bt.textContent='';
+  const L=$('#login'), hoy=new Date(), mes=hoy.getMonth(), dia=hoy.getDate();
+  const ny=(mes===11)||(mes===0 && dia<=15); if(L) L.classList.toggle('ny',ny);
+  if(bt && ny){ const anio=mes===11?hoy.getFullYear()+1:hoy.getFullYear();
+    const h0=new Date(hoy); h0.setHours(0,0,0,0); const faltan=Math.round((new Date(anio,0,1)-h0)/86400000);
+    bt.textContent=''; const b=document.createElement('b');
+    b.textContent = mes===0 ? '¡Feliz Año Nuevo '+anio+'!' : faltan===1 ? 'Hoy despedimos el '+(anio-1)+'. ¡Feliz Año Nuevo!' : 'Faltan '+faltan+' días para el '+anio+'.';
+    bt.appendChild(b);
+    const yn=$('#nyYearNum'); if(yn) yn.textContent=String(anio);
+    const ys=$('#nyYearSub'); if(ys) ys.textContent=mes===0?'Feliz Año Nuevo':'Feliz Navidad y próspero Año Nuevo'; }
+  else if(bt){ const d=diasParaNavidad(); bt.textContent='';
     const b=document.createElement('b');
     b.textContent=d===0?'Hoy es Navidad.':('Faltan '+d+(d===1?' día':' días')+' para Navidad.');
     bt.appendChild(b); }
   const y=$('#xmYear'); if(y){ const h=new Date(); y.textContent=String(h.getMonth()===0&&h.getDate()<15?h.getFullYear():h.getFullYear()+1); }
 }
 saludoNavidadLogin();
+document.addEventListener('visibilitychange',()=>{ const L=$('#login'); if(L) L.classList.toggle('paused',document.hidden); });
 ['input','change'].forEach(ev=>$('#u').addEventListener(ev,saludoNavidadLogin));
 setTimeout(saludoNavidadLogin,600);
 setInterval(saludoNavidadLogin,60000);
