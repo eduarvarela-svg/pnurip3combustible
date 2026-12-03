@@ -9,7 +9,7 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o+uIL/eIMPiP1WFPBSbL9Jx05DQWsKvjnk9iCVjnNMY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OxrmqhNpSItvTxx+dSaOGZvXgXHuo7auy5zM9B7s6Pw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Control de Abastecimiento de vehiculos URIP III</title>
@@ -5050,11 +5050,16 @@
 
 <!-- MODAL: reportes mensuales en Excel (gasto de combustible / operatividad) -->
 <div class="modal" id="rxModal">
-  <div class="modal-box rx-box">
+  <div class="modal-box" style="max-width:560px">
     <div class="mh"><h4 id="rxTitle">Gasto de combustible</h4><button class="x" type="button" aria-label="Cerrar" id="rxClose">Cerrar</button></div>
     <div class="mb">
-      <div class="mant-box" id="rxInfo" style="margin-bottom:14px"></div>
-      <div id="rxList"></div>
+      <p class="crud-note" id="rxNote">Elija el rango de fechas y descargue el Excel con el formato oficial.</p>
+      <div class="seg gal-quick" id="rxQuick"><button data-q="mes" type="button">Este mes</button><button data-q="mesant" type="button">Mes anterior</button><button data-q="semana" type="button">Esta semana</button><button data-q="hoy" type="button">Hoy</button></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="field"><label for="rxDesde">Desde</label><input id="rxDesde" type="date"></div>
+        <div class="field"><label for="rxHasta">Hasta</label><input id="rxHasta" type="date"></div>
+      </div>
+      <div class="mant-box" id="rxInfo"></div>
       <div class="err" id="rxErr"></div>
       <div class="share-btns"><button class="btn" id="rxDownload" type="button"><span>Descargar Excel</span></button><button class="btn ghost" id="rxCancel" type="button">Cancelar</button></div>
     </div>
@@ -8113,8 +8118,7 @@ function rxObsMant(v,m){
   if(m.conductor) t+='. Conductor: '+m.conductor;
   return t+'.';
 }
-async function rxRecolectar(){
-  const {start,end}=rangeFor(period,$('#refDate').value);
+async function rxRecolectar(start,end){
   const all=await loadAll();
   let mants=[];
   try{ const r=await sb.from('mantenimientos').select('*').gte('fecha',start.toISOString()).lte('fecha',end.toISOString()).order('fecha',{ascending:true});
@@ -8133,7 +8137,10 @@ async function rxRecolectar(){
     const kms=recs.filter(r=>new Date(r.fecha)<=end).map(r=>Number(r.kilometraje||0)).concat(ms.map(m=>Number(m.kilometraje||0)));
     const base=kmBaseRoster(v); if(base!=null) kms.push(base);
     const km=kms.length?Math.max.apply(null,kms):'';
-    const diasTaller=new Set(ms.map(m=>toDateStr(new Date(m.fecha)))).size;
+    const diasSet=new Set(ms.map(m=>toDateStr(new Date(m.fecha))));
+    const tl=tallerDe(v); if(tl.on && tl.desde){ const d=new Date(Math.max(+new Date(tl.desde),+start)); d.setHours(12,0,0,0);
+      const fin=Math.min(+end,Date.now()); while(+d<=fin){ diasSet.add(toDateStr(d)); d.setDate(d.getDate()+1); } }
+    const diasTaller=diasSet.size;
     return { id:v.id, v, org, n:enP.length, litros, lps, km,
       comb: pick('comb',v.id, grupoDe(v)==='moto'?'GASOLINA':'DIESEL'),
       obs: ms.length ? ms.map(m=>rxObsMant(v,m)).join('\n') : 'SIN NOVEDAD',
@@ -8142,65 +8149,54 @@ async function rxRecolectar(){
       diasTaller: String(diasTaller),
       comodin: pick('com',v.id,'N/A'),
       arr: pick('arr',v.id, org?REP_ARR_ORG:REP_ARR_RENT),
-      cond: pick('cond',v.id,(memM.cond && memM.cond[v.id])||'') };
+      cond: ([...ms].reverse().map(m=>String(m.conductor||'').trim()).find(Boolean)) || pick('cond',v.id,(memM.cond && memM.cond[v.id])||'') };
   });
   return { start, end, dias, filas, periodo:rxPeriodoTxt(start,end) };
 }
 
 /* ---------- Ventana para revisar y completar antes de descargar ---------- */
-async function abrirRX(tipo){
+/* Ventana: solo rango de fechas → descarga directa (los demás datos se llenan solos) */
+function rxRango(){ const a=$('#rxDesde').value, b=$('#rxHasta').value; if(!a||!b) return null;
+  const s=new Date(a+'T00:00:00'), e=new Date(b+'T23:59:59.999'); return (isNaN(s)||isNaN(e)||s>e)?null:{s,e}; }
+async function rxResumen(){
+  const r=rxRango(), info=$('#rxInfo'); $('#rxErr').textContent='';
+  if(!r){ info.innerHTML='Elija un rango válido: "Desde" no puede ser mayor que "Hasta".'; return; }
+  const all=await loadAll(); const recs=all.filter(x=>{ const d=new Date(x.fecha); return d>=r.s && d<=r.e; });
+  const tL=recs.reduce((a,x)=>a+Number(x.litros||0),0), tP=recs.reduce((a,x)=>a+Number(x.lempiras||0),0);
+  info.innerHTML='Período: <b>'+escH(rxPeriodoTxt(r.s,r.e))+'</b><br>'+recs.length+(recs.length===1?' abastecimiento':' abastecimientos')+
+    ' · <b>'+fmtNum(tL)+'</b> litros · <b>'+fmtGal(tL)+'</b> galones · <b>'+fmtLps(tP)+'</b>';
+}
+function rxQuick(q){ const h=new Date(); let a=new Date(h), b=new Date(h);
+  if(q==='semana') a.setDate(h.getDate()-((h.getDay()+6)%7));
+  else if(q==='mes'){ a=new Date(h.getFullYear(),h.getMonth(),1); b=new Date(h.getFullYear(),h.getMonth()+1,0); }
+  else if(q==='mesant'){ a=new Date(h.getFullYear(),h.getMonth()-1,1); b=new Date(h.getFullYear(),h.getMonth(),0); }
+  $('#rxDesde').value=toDateStr(a); $('#rxHasta').value=toDateStr(b);
+  [...$('#rxQuick').children].forEach(x=>x.classList.toggle('active',x.dataset.q===q)); rxResumen(); }
+function abrirRX(tipo){
   if(!currentUser || currentUser.rol!=='admin') return;
   rxTipo=tipo; $('#rxErr').textContent='';
   $('#rxTitle').textContent=tipo==='gasto'?'Gasto de combustible (Excel)':'Operatividad de vehículos (Excel)';
-  $('#rxList').innerHTML='<div class="mant-box">Calculando con los abastecimientos y mantenimientos…</div>';
   $('#rxModal').classList.add('show');
-  try{ rxData=await rxRecolectar(); }catch(e){ $('#rxList').innerHTML=''; $('#rxErr').textContent='No se pudieron leer los datos: '+((e&&e.message)||'sin conexión'); return; }
-  const tL=rxData.filas.reduce((s,f)=>s+f.litros,0), tP=rxData.filas.reduce((s,f)=>s+f.lps,0);
-  $('#rxInfo').innerHTML='Período: <b>'+escH(rxData.periodo)+'</b> ('+rxData.dias+(rxData.dias===1?' día':' días')+'). '+
-    (tipo==='gasto' ? 'Consumo total: <b>'+fmtNum(tL)+'</b> litros · <b>'+fmtGal(tL)+'</b> galones · <b>'+fmtLps(tP)+'</b>. ' : '')+
-    'Para otro mes, cambie el período arriba (Mensual + fecha de referencia). Revise los campos y pulse <b>Descargar Excel</b>.';
-  const inp=(i,k,lbl,val,cls,type)=>'<div class="field '+(cls||'')+'"><label>'+lbl+'</label>'+
-    (type==='area' ? '<textarea data-i="'+i+'" data-k="'+k+'" maxlength="2000" rows="3">'+escH(val)+'</textarea>'
-     : type==='comb' ? '<select data-i="'+i+'" data-k="'+k+'"><option value="GASOLINA"'+(val==='GASOLINA'?' selected':'')+'>Gasolina</option><option value="DIESEL"'+(val==='DIESEL'?' selected':'')+'>Diésel</option></select>'
-     : '<input data-i="'+i+'" data-k="'+k+'" maxlength="'+(k==='cond'?200:60)+'" value="'+escH(val)+'"'+(type==='num'?' inputmode="numeric"':'')+'>')+'</div>';
-  const card=(f,i)=>{ const v=f.v;
-    const res = tipo==='gasto'
-      ? (f.n ? f.n+(f.n===1?' abastecimiento':' abastecimientos')+' · '+fmtNum(f.litros)+' L · '+fmtGal(f.litros,3)+' gal · '+fmtLps(f.lps) : 'Sin abastecimientos en el período (N/A)')
-      : 'Km actual: '+(f.km!==''?fmtKm(f.km):'—');
-    const campos = tipo==='gasto'
-      ? inp(i,'comb','Tipo de combustible',f.comb,'','comb')+inp(i,'obs','Observaciones',f.obs,'w4','area')
-      : inp(i,'asig','Asignación',f.asig,'w2')+inp(i,'diasOp','Días operativos',f.diasOp)+inp(i,'diasTaller','Días en taller',f.diasTaller,'','num')+
-        inp(i,'comodin','Comodín',f.comodin)+inp(i,'arr','Arrendadora',f.arr)+inp(i,'km','Kilometraje actual',f.km,'','num')+
-        inp(i,'cond','Conductores',f.cond,'w4')+inp(i,'obs','Observación',f.obs,'w4','area');
-    return '<div class="rx-card"><div class="rx-head"><b>'+escH(v.placa+' · '+v.marca+' '+v.modelo)+'</b><span>'+escH(res)+'</span></div><div class="rx-grid">'+campos+'</div></div>'; };
-  const ren=rxData.filas.map((f,i)=>f.org?'':card(f,i)).join(''), org=rxData.filas.map((f,i)=>f.org?card(f,i):'').join('');
-  $('#rxList').innerHTML=(ren?'<div class="rx-grp">Vehículos rentados</div>'+ren:'')+(org?'<div class="rx-grp">Vehículos orgánicos</div>'+org:'')||
-    '<div class="mant-box">No hay vehículos registrados.</div>';
-}
-function rxLeerCampos(){
-  $('#rxList').querySelectorAll('[data-i]').forEach(el=>{ const f=rxData.filas[+el.dataset.i]; if(!f) return;
-    const k=el.dataset.k; let val=el.tagName==='TEXTAREA' ? String(el.value||'').replace(/\r/g,'').trim().slice(0,2000) : limpiarTxt(el.value,k==='cond'?200:60);
-    if(k==='km'){ const n=numRango(String(val).replace(/[^\d.]/g,''),0,KM_MAX); val=isNaN(n)?'':n; }
-    f[k]=val; });
-  const mem=rxMem(); ['comb','asig','com','arr','cond'].forEach(k=>{ mem[k]=mem[k]||{}; });
-  rxData.filas.forEach(f=>{ mem.comb[f.id]=f.comb; mem.asig[f.id]=f.asig; mem.com[f.id]=f.comodin; mem.arr[f.id]=f.arr; if(f.cond) mem.cond[f.id]=f.cond; });
-  rxMemSet(mem);
+  if($('#rxDesde').value && $('#rxHasta').value){ [...$('#rxQuick').children].forEach(x=>x.classList.remove('active')); rxResumen(); }
+  else rxQuick('mes');
 }
 const cerrarRX=()=>$('#rxModal').classList.remove('show');
 $('#rxClose').addEventListener('click',cerrarRX); $('#rxCancel').addEventListener('click',cerrarRX);
 $('#rxGastoBtn').addEventListener('click',()=>abrirRX('gasto'));
 $('#rxOperBtn').addEventListener('click',()=>abrirRX('oper'));
+$('#rxQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) rxQuick(b.dataset.q); });
+['#rxDesde','#rxHasta'].forEach(id=>$(id).addEventListener('change',()=>{ [...$('#rxQuick').children].forEach(x=>x.classList.remove('active')); rxResumen(); }));
 $('#rxDownload').addEventListener('click',async()=>{
-  if(!rxData) return; const btn=$('#rxDownload'); $('#rxErr').textContent='';
-  btn.disabled=true; btn.querySelector('span').textContent='Generando…';
+  const r=rxRango(); if(!r){ $('#rxErr').textContent='Elija las fechas Desde y Hasta (Desde no puede ser mayor que Hasta).'; return; }
+  if(typeof ExcelJS==='undefined'){ $('#rxErr').textContent='No se cargó el generador de Excel. Revise la conexión a internet y recargue la página.'; return; }
+  const btn=$('#rxDownload'); $('#rxErr').textContent=''; btn.disabled=true; btn.querySelector('span').textContent='Generando…';
   try{
-    rxLeerCampos();
+    rxData=await rxRecolectar(r.s,r.e);
     const wb = rxTipo==='gasto' ? rxExcelGasto(rxData) : rxExcelOper(rxData);
     const buf=await wb.xlsx.writeBuffer();
-    const e=rxData.end, sfx=e.getFullYear()+'-'+pad(e.getMonth()+1);
     descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
-      (rxTipo==='gasto'?'GASTO_COMBUSTIBLE_URIP_III_':'OPERATIVIDAD_VEHICULOS_URIP_III_')+sfx+'.xlsx');
-    auditar('exportar_excel',{seccion:rxTipo==='gasto'?'Gasto de combustible':'Operatividad de vehículos',periodo:period});
+      (rxTipo==='gasto'?'GASTO_COMBUSTIBLE_URIP_III_':'OPERATIVIDAD_VEHICULOS_URIP_III_')+toDateStr(r.s)+'_al_'+toDateStr(r.e)+'.xlsx');
+    auditar('exportar_excel',{seccion:rxTipo==='gasto'?'Gasto de combustible':'Operatividad de vehículos',desde:toDateStr(r.s),hasta:toDateStr(r.e)});
     toast('Excel descargado'); cerrarRX();
   }catch(e){ $('#rxErr').textContent='No se pudo generar el Excel: '+((e&&e.message)||'error'); }
   finally{ btn.disabled=false; btn.querySelector('span').textContent='Descargar Excel'; }
