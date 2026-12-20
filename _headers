@@ -1,0 +1,10 @@
+# Cabeceras de seguridad (solo si publica en Netlify o Cloudflare Pages; GitHub Pages las ignora sin problema)
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(), microphone=(), payment=()
+/sw.js
+  Cache-Control: no-cache

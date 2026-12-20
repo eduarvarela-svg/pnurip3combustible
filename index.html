@@ -9,9 +9,15 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CgCPvO5qh9zQgiOCLLmDT0SL1Q5mWaS/usPHevgYlx4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1UcyPo1BF/VCEk7L3CcMJOG8gS+CrJ1gyyx58BAMUJI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1f3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="URIP III">
 <title>Control de Abastecimiento de vehiculos URIP III</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -491,23 +497,6 @@
     background: #fff;
     border: 1px solid #e2e6ec;
   }
-  .login-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .login-bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 44px 44px;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
-    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
-  }
   .login-card {
     width: 100%;
     overflow: hidden;
@@ -520,71 +509,6 @@
       0 30px 80px rgba(0, 0, 0, 0.45),
       0 0 0 1px rgba(255, 255, 255, 0.18);
     animation: cardIn 0.8s var(--ease) both;
-  }
-  .login-top {
-    color: #fff;
-    border-bottom: 3px solid var(--gold);
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: 30px 28px 24px;
-    background: linear-gradient(135deg, #0a2450 0%, #0b2e63 55%, #124f9a 100%);
-  }
-  .login-top::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -60%;
-    width: 40%;
-    height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-    transform: skewX(-18deg);
-    animation: shine 5.5s ease-in-out infinite 1.2s;
-  }
-  .login-top h1 {
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 700;
-    line-height: 1.05;
-    margin: 0;
-    font-size: 27px;
-    letter-spacing: 0.05em;
-  }
-  .login-top p {
-    margin: 6px 0 0;
-    color: #a9bedc;
-    font-size: 13px;
-  }
-  .login-pump {
-    display: block;
-    margin: 14px auto 10px;
-    width: 112px;
-    height: 112px;
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
-    animation: pumpIn 0.9s var(--ease) both 0.2s;
-    overflow: visible;
-  }
-  .lp-drop {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: lpDrop 1.5s cubic-bezier(0.55, 0, 1, 0.45) infinite;
-  }
-  .lp-drop.d2 {
-    animation-delay: 0.5s;
-  }
-  .lp-drop.d3 {
-    animation-delay: 1s;
-  }
-  .lp-stream {
-    transform-box: fill-box;
-    transform-origin: top;
-    animation: lpStream 1.5s ease-in-out infinite;
-  }
-  .lp-splash {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: lpSplash 0.5s ease-out infinite;
   }
   .login-body {
     padding: 24px 28px 24px;
@@ -768,17 +692,6 @@
   @media (max-width: 380px) {
     .mode-tg button {
       font-size: 12px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lp-drop,
-    .lp-stream,
-    .lp-splash {
-      animation: none;
-    }
-    .lp-drop.d1 {
-      opacity: 1;
-      transform: translateY(12px);
     }
   }
   /*  ===== PRECIOS DEL COMBUSTIBLE =====  */
@@ -1434,9 +1347,6 @@
   .wl-alert .led-bar {
     margin-top: 3px;
   }
-  .wl-alert .wl-li {
-    display: block;
-  }
   @media (prefers-reduced-motion: reduce) {
     .led-dot.red,
     .led-dot.blue {
@@ -2027,178 +1937,71 @@
     }
   }
 
-  /*  ===== NAVIDAD: GORRO Y SALUDO DEL LOGIN =====  */
-  .lp-hat { transform-box: view-box; transform-origin: 56px 27px; animation: hatIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.7s, hatSway 4s ease-in-out infinite 1.6s; }
-  .lp-pom { transform-box: fill-box; transform-origin: center; animation: pomBob 2s ease-in-out infinite 1.6s; }
-  @keyframes hatSway { 0%, 100% { rotate: 0deg; } 50% { rotate: -4deg; } }
-  @keyframes pomBob { 0%, 100% { scale: 1; } 50% { scale: 1.12; } }
-  @keyframes hatIn { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
-  .login-welcome.xmas { position: relative; padding: 14px 10px 12px; margin-top: -4px; border-radius: 16px;
-    background: radial-gradient(120% 140% at 50% 0%, #fff4f4 0%, #fff 60%); border: 1px solid #f3d6d8; }
-  .xm-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .xm-holly { width: 34px; height: 24px; flex: 0 0 auto; animation: hollyWiggle 3s ease-in-out infinite; transform-origin: 50% 60%; }
-  .xm-holly.r { animation-delay: 1.5s; }
-  @keyframes hollyWiggle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-  .login-welcome.xmas b { font-size: 27px; line-height: 1.1; letter-spacing: 0.02em;
-    background: linear-gradient(90deg, #b3121f 0%, #e63946 25%, #c9a227 45%, #e63946 65%, #b3121f 100%);
-    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: xmShine 4s linear infinite; }
-  .login-welcome.xmas b .xn { font-size: inherit; display: inline; color: transparent; }
-  @keyframes xmShine { from { background-position: 0% 0; } to { background-position: 220% 0; } }
-  .xm-wish { display: block; margin: 4px 0 6px; font-style: normal; font-size: 12.5px; font-weight: 600; color: #1f7a4a; letter-spacing: 0.02em; }
-  .login-welcome.xmas > span { display: block; }
-  @media (max-width: 440px) { .login-welcome.xmas b { font-size: 23px; } .xm-holly { width: 28px; height: 20px; } }
-
-  /*  ===== TEMA NAVIDEÑO DEL LOGIN (verde, dorado y rojo) =====  */
-  #login.xmas { background: radial-gradient(120% 80% at 50% 0%, #14432f 0%, #0b2a1e 45%, #06170f 100%); }
-  #login.xmas .login-bg { opacity: 0.5; }
-  #login.xmas .login-card { background: linear-gradient(180deg, rgba(20, 62, 43, 0.96) 0%, rgba(12, 42, 29, 0.97) 100%);
-    border: 1px solid rgba(217, 180, 74, 0.28); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    color: #e9f1ec; overflow: visible; margin-top: 34px; }
-  #login.xmas .login-top { background: transparent; border-bottom: 0; padding: 0 26px 6px; overflow: visible; display: flow-root; }
-  #login.xmas .login-top::after { display: none; }
-  #login.xmas .garland { top: 4px; left: 10px; right: 10px; overflow: hidden; border-radius: 22px 22px 0 0; height: 34px; }
-  #login.xmas .login-pump { width: 104px; height: 104px; margin: -52px auto 6px; padding: 6px; border-radius: 50%;
-    background: radial-gradient(circle at 50% 40%, #1d5a3e, #0e3324); border: 1px solid rgba(217, 180, 74, 0.45);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(12, 42, 29, 0.9); position: relative; z-index: 3; }
-  #login.xmas .login-top h1 { font-family: "Playfair Display", Georgia, serif; font-size: 18px; letter-spacing: 0.12em; font-weight: 700;
-    color: #e6c65a; line-height: 1.25; }
-  #login.xmas .login-top p { color: #9fbcae; font-size: 12px; margin-top: 2px; }
-  #login.xmas .login-body { padding: 14px 24px 22px; }
-  #login.xmas .mode-tg { background: rgba(4, 22, 14, 0.55); border-color: rgba(255, 255, 255, 0.08); }
-  #login.xmas .mode-tg .tg-ind { background: linear-gradient(135deg, #d4213d, #9b0f24); box-shadow: 0 4px 14px rgba(180, 20, 40, 0.45); }
-  #login.xmas .mode-tg button { color: #9fbcae; }
-  #login.xmas .mode-tg button.active { color: #fff; }
-  #login.xmas .login-welcome.xmas { background: none; border: 0; padding: 4px 0 2px; margin: 0 0 16px; }
-  #login.xmas .login-welcome.xmas b { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: 31px; letter-spacing: 0.01em;
-    background: linear-gradient(90deg, #ffffff 0%, #ffffff 35%, #f6e6a8 48%, #ffffff 61%, #ffffff 100%); background-size: 220% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-  #login.xmas .xm-wish { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; color: #e6c65a; font-size: 14px; margin: 2px 0 4px; }
-  #login.xmas .login-welcome.xmas > span { color: #c9d6cf; font-size: 13.5px; }
-  #login.xmas .xm-wish span { color: inherit; font-size: inherit; display: inline; }
-  #login.xmas .login-alert { margin-bottom: 8px; }
-  #login.xmas .field label { color: #e6c65a; text-transform: uppercase; letter-spacing: 0.09em; font-size: 12px; font-weight: 700; }
-  #login.xmas .inp-ico { position: relative; }
-  #login.xmas .inp-ico::before { content: ""; position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b44a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; z-index: 1; }
-  #login.xmas .inp-ico.pw::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b44a'%3E%3Cpath d='M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z'/%3E%3C/svg%3E"); }
-  #login.xmas .inp-ico input { background: rgba(4, 22, 14, 0.6) !important; border: 1.5px solid rgba(255, 255, 255, 0.1); color: #fff;
-    padding: 14px 14px 14px 44px; border-radius: 12px; font-size: 15px; transition: border-color 0.2s, box-shadow 0.2s; }
-  #login.xmas .inp-ico.pw input { padding-right: 52px; }
-  #login.xmas .inp-ico input::placeholder { color: #7f9a8c; }
-  #login.xmas .inp-ico input:focus { outline: none; border-color: #d9b44a; box-shadow: 0 0 0 3px rgba(217, 180, 74, 0.22); }
-  #login.xmas .inp-ico input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #0a2519 inset; -webkit-text-fill-color: #fff; caret-color: #fff; }
-  #login.xmas .pw-toggle { width: 40px; height: 34px; padding: 0; font-size: 0; color: transparent; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d6cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / 20px no-repeat; }
-  #login.xmas .pw-toggle:hover { background-color: rgba(255, 255, 255, 0.06); }
-  #login.xmas .inp-ico input[type="text"] + .pw-toggle { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6c65a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E"); }
-  #login.xmas #loginBtn { background: linear-gradient(135deg, #e0283f 0%, #b3132a 55%, #8a0c1e 100%); color: #fff; border-radius: 12px;
-    padding: 15px; font-size: 15.5px; font-weight: 700; box-shadow: 0 10px 24px -8px rgba(210, 30, 50, 0.6); margin-top: 6px; }
-  #login.xmas #loginBtn::after { content: " \2192"; display: inline-block; margin-left: 6px; transition: transform 0.25s; }
-  #login.xmas #loginBtn:hover::after { transform: translateX(4px); }
-  #login.xmas .err { color: #ff8a8a; }
-  #login.xmas .login-hint { background: rgba(4, 22, 14, 0.45); border-color: rgba(255, 255, 255, 0.08); color: #a9c1b4; }
-  #login.xmas .login-hint b { color: #fff; }
-  #login.xmas .login-footer { border-top-color: rgba(255, 255, 255, 0.1); color: #8fa99b; }
-  #login.xmas .login-footer .link-priv:hover { color: #e6c65a; }
-  #login.xmas .ord-intro h3 { font-family: "Playfair Display", Georgia, serif; color: #fff; }
-  #login.xmas .ord-intro p, #login.xmas .ord-steps { color: #c9d6cf; }
-  #login.xmas .ord-steps li b { background: #b3132a; }
-  #login.xmas .saved-h { color: #e6c65a; }
-  #login.xmas .ord-divider { color: #9fbcae; }
-  #login.xmas .ord-divider::before, #login.xmas .ord-divider::after { background: rgba(255, 255, 255, 0.12); }
-  #login.xmas .btn.ghost { background: rgba(4, 22, 14, 0.5); color: #e9f1ec; border-color: rgba(255, 255, 255, 0.14); }
-  #login.xmas .btn.ghost:hover { background: rgba(255, 255, 255, 0.06); }
-  #login.xmas .fuel { background: rgba(4, 22, 14, 0.6); border-color: rgba(217, 180, 74, 0.2); }
-  #login.xmas .login-alert.dyn.t-mant, #login.xmas .login-alert.dyn.t-fuel { background: linear-gradient(135deg, rgba(14, 50, 34, 0.95), rgba(22, 80, 55, 0.9)); border-color: rgba(217, 180, 74, 0.35); }
-  @media (max-width: 440px) { #login.xmas .login-welcome.xmas b { font-size: 26px; } #login.xmas .login-body { padding: 12px 18px 20px; } }
-
-  /*  ===== INICIO DE SESIÓN · DISEÑO INSTITUCIONAL DE TEMPORADA =====  */
-  #login.inst { background: #e9edf2; justify-content: flex-start; padding: 0 0 28px; gap: 14px; color: #1b2733; }
-  #login.inst .login-bg { display: none; }
-  #login.inst .garland { display: none !important; }
-  #login.inst .login-card { max-width: 440px; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; animation: none; }
-  #login.inst .login-top { background: #142d4e; border-bottom: 3px solid #b69a42; padding: 34px 24px 56px; overflow: hidden; text-align: center; animation: none; }
-  #login.inst .login-top::before, #login.inst .login-top::after { display: none !important; }
-  #login.inst .li-orn { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  #login.inst .li-emblem { position: relative; width: 74px; height: 74px; margin: 0 auto 12px; border: 1px solid #b69a42; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
-  #login.inst .li-emblem svg { width: 60px; height: 60px; overflow: visible; }
-  #login.inst .li-kicker { position: relative; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #d8c27a; }
-  #login.inst .login-top h1 { position: relative; margin: 4px 0 0; font-family: "Inter", sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 0; line-height: 1.3; color: #fff; text-shadow: none; }
-  #login.inst .login-body { position: relative; z-index: 2; margin: -30px 16px 0; background: #fff; border: 1px solid #d3dae3; border-radius: 4px; padding: 20px 20px 16px; }
-  #login.inst .li-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 14px; background: #fbf7ea; border: 1px solid #e6d8a6; border-radius: 3px; font-size: 12.5px; color: #4f430f; }
-  #login.inst .li-banner svg { width: 18px; height: 18px; flex: none; color: #7a6528; }
-  #login.inst .li-banner b { color: #4f430f; }
-  #login.inst .login-welcome.inst { text-align: left; margin: 0 0 14px; }
-  #login.inst .login-welcome.inst b { display: block; font-family: "Inter", sans-serif; font-size: 22px; font-weight: 600; color: #142d4e; letter-spacing: -0.01em; }
-  #login.inst .login-welcome.inst span { display: block; margin-top: 3px; font-size: 13px; color: #55657a; }
-  #login.inst .mode-tg { border-radius: 3px; background: #fff; border: 1px solid #b9c4d2; padding: 0; margin-bottom: 16px; overflow: hidden; }
-  #login.inst .mode-tg .tg-ind { top: 0; bottom: 0; left: 0; width: 50%; border-radius: 0; background: #142d4e; box-shadow: none; }
-  #login.inst .mode-tg button { border-radius: 0; min-height: 44px; font-weight: 500; color: #55657a; }
-  #login.inst .mode-tg button.active { color: #fff; font-weight: 600; }
-  #login.inst .field label { font-size: 12.5px; font-weight: 600; color: #263746; text-transform: none; letter-spacing: 0; }
-  #login.inst .inp-ico input { background: #fff !important; border: 1px solid #b9c4d2 !important; border-radius: 3px !important; box-shadow: none !important; min-height: 44px; padding: 0 12px; font-size: 14px; color: #1b2733; }
-  #login.inst .inp-ico.pw input { padding-right: 70px; }
-  #login.inst .inp-ico input::placeholder { color: #8a97a8; }
-  #login.inst .inp-ico input:focus { outline: none; border-color: #1d3d64 !important; box-shadow: 0 0 0 2px rgba(29, 61, 100, 0.18) !important; }
-  #login.inst .pw-toggle { color: #1d3d64; font-weight: 600; background: transparent; border-radius: 3px; }
-  #login.inst .pw-toggle:hover { background: #f1f4f8; }
-  #login.inst #loginBtn { background: #142d4e !important; background-image: none !important; color: #fff; border: 0; border-radius: 3px !important; box-shadow: none !important; min-height: 46px; font-size: 15px; font-weight: 600; transform: none !important; }
-  #login.inst #loginBtn:hover { background: #1d3d64 !important; }
-  #login.inst #loginBtn::before, #login.inst #loginBtn::after { box-shadow: none; }
-  #login.inst .err { color: #b42318; }
-  #login.inst .login-hint { border-radius: 3px; background: #f5f7fa; border: 1px solid #e4e9ef; color: #55657a; }
-  #login.inst .login-footer { color: #55657a; border-top-color: #e4e9ef; }
-  #login.inst .login-footer .link-priv { color: #1d3d64; }
-  #login.inst .ord-intro h3 { color: #142d4e; font-family: "Inter", sans-serif; font-weight: 600; font-size: 20px; }
-  #login.inst .btn { border-radius: 3px; box-shadow: none; background-image: none; }
-  #login.inst .btn.gold { background: #b69a42; color: #1f1a08; }
-  #login.inst .btn.ghost { background: #fff; color: #142d4e; border: 1px solid #b9c4d2; }
-  #login.inst .ord-steps li b { background: #142d4e; border-radius: 2px; }
-  /* Avisos de mantenimiento debajo del formulario */
-  #login.inst .login-alert { width: calc(100% - 32px); max-width: 408px; box-sizing: border-box; margin: 0; background: #fff !important; color: #1b2733;
-    border: 1px solid #d3dae3 !important; border-left: 3px solid #b4690e !important; border-radius: 4px; box-shadow: none !important; backdrop-filter: none; animation: none; }
-  #login.inst .login-alert.t-mant-v { border-left-color: #b42318 !important; }
-  #login.inst .login-alert.t-fuel { border-left-color: #1d3d64 !important; }
-  #login.inst .login-alert.t-saludo { border-left-color: #25845a !important; }
-  #login.inst .login-alert b { color: #1b2733; }
-  #login.inst .login-alert span:not(.nf-dots):not(.nf-prog):not(.nf-foot) { color: #55657a; }
-  #login.inst .nf-bell { background: #f1f4f8; color: #b4690e; border-radius: 3px; }
-  #login.inst .login-alert.t-mant-v .nf-bell { color: #b42318; }
-  #login.inst .login-alert.t-fuel .nf-bell { color: #1d3d64; }
-  #login.inst .login-alert.t-saludo .nf-bell { color: #25845a; }
-  #login.inst .nf-bell svg { width: 18px; height: 18px; }
-  #login.inst .nf-bell.ring { animation: none; }
-  #login.inst .nf-badge { background: #b42318; box-shadow: 0 0 0 2px #fff; border-radius: 2px; }
-  #login.inst .nf-dots i { background: #c9d2dd; }
-  #login.inst .nf-dots i.on { background: #142d4e; }
-  #login.inst .nf-prog { background: #e4e9ef; }
-  #login.inst .nf-prog i { background: #142d4e; }
-  #login.inst .fuel { width: calc(100% - 32px); max-width: 408px; box-sizing: border-box; background: #142d4e; border: 1px solid #142d4e; border-radius: 4px; }
-  @media (min-width: 480px) {
-    #login.inst { padding-top: 32px; }
-    #login.inst .login-top { border-radius: 4px 4px 0 0; }
+  /*  ===== INICIO DE SESIÓN (v3): panel de marca + formulario =====  */
+  #login.lg2 { display: grid; grid-template-columns: 1fr; grid-template-areas: "brand" "main" "side"; align-content: start; justify-items: center;
+    gap: 0; padding: 0 0 28px; min-height: 100dvh; color: #1b2733;
+    background: radial-gradient(130% 55% at 50% -8%, #1c4176 0%, #0a1f3d 62%, #071731 100%); }
+  #login.lg2 .lg-brand { display: contents; }
+  #login.lg2 .lg-brand-in { grid-area: brand; width: 100%; max-width: 560px; text-align: center; padding: 30px 22px 66px; color: #fff; position: relative; }
+  #login.lg2 .lg-logo { width: 84px; height: 84px; margin: 0 auto 12px; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4)); animation: lgPop 0.7s var(--ease) both; }
+  #login.lg2 .lg-logo svg { width: 100%; height: 100%; display: block; }
+  #login.lg2 .lg-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d9bf6c; }
+  #login.lg2 .lg-brand h1 { margin: 4px 0 0; font-family: "Barlow Condensed", sans-serif; font-size: 31px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05; color: #fff; }
+  #login.lg2 .lg-tag { margin: 8px auto 0; max-width: 340px; font-size: 13.5px; line-height: 1.45; color: #a9bbd6; }
+  #login.lg2 .lg-feats { display: none; }
+  #login.lg2 .lg-main { grid-area: main; width: 100%; display: flex; justify-content: center; padding: 0 14px; margin-top: -46px; position: relative; z-index: 2; }
+  #login.lg2 .login-card { max-width: 430px; border-radius: 16px; background: #fff; overflow: visible; border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(10, 31, 61, 0.08); }
+  #login.lg2 .login-body { padding: 22px 22px 16px; }
+  #login.lg2 .lg-side { grid-area: side; width: 100%; max-width: 458px; padding: 16px 14px 0; display: flex; flex-direction: column; gap: 12px; }
+  #login.lg2 .lg-side .login-alert, #login.lg2 .lg-side .fuel { max-width: none; }
+  #login.lg2 .li-banner { display: flex; align-items: center; gap: 9px; padding: 9px 12px; margin-bottom: 16px; border-radius: 10px;
+    background: #f5f7fa; border: 1px solid #e1e7ef; font-size: 12.5px; color: #3c4a5c; }
+  #login.lg2 .li-banner svg { width: 17px; height: 17px; flex: none; color: #b69a42; }
+  #login.lg2 .login-welcome.lg-w { text-align: left; margin: 0 0 16px; }
+  #login.lg2 .login-welcome.lg-w b { display: block; font-family: "Inter", sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -0.01em; color: #0a1f3d; }
+  #login.lg2 .login-welcome.lg-w span { display: block; margin-top: 3px; font-size: 13px; color: #5b6b80; }
+  #login.lg2 .mode-tg { border-radius: 12px; background: #eef2f7; border: 1px solid #dfe5ee; }
+  #login.lg2 .mode-tg .tg-ind { border-radius: 9px; background: #0a1f3d; box-shadow: 0 4px 12px -4px rgba(10, 31, 61, 0.6); }
+  #login.lg2 .mode-tg button { min-height: 42px; font-weight: 600; color: #55657a; }
+  #login.lg2 .mode-tg button.active { color: #fff; }
+  #login.lg2 .field label { font-size: 12.5px; font-weight: 600; color: #263746; }
+  #login.lg2 .inp-ico input { min-height: 46px; border-radius: 10px !important; font-size: 15px; border: 1px solid #c9d3df !important; }
+  #login.lg2 .inp-ico input:focus { border-color: #1c4176 !important; box-shadow: 0 0 0 3px rgba(28, 65, 118, 0.16) !important; outline: none; }
+  #login.lg2 .pw-toggle { color: #1c4176; }
+  #login.lg2 #loginBtn { min-height: 48px; border-radius: 10px; font-size: 15px; font-weight: 600; color: #fff;
+    background: linear-gradient(135deg, #1c4176 0%, #0a1f3d 100%); box-shadow: 0 12px 24px -12px rgba(10, 31, 61, 0.8); }
+  #login.lg2 #loginBtn:hover { filter: brightness(1.12); }
+  #login.lg2 .btn.gold { border-radius: 10px; }
+  #login.lg2 .login-hint { border-radius: 10px; }
+  #login.lg2 .login-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; }
+  #login.lg2 .login-footer .link-priv { color: #1c4176; }
+  .lg-install { display: inline-flex; align-items: center; gap: 6px; width: 100%; justify-content: center; margin-bottom: 10px; padding: 10px 12px;
+    border: 1px dashed #b69a42; border-radius: 10px; background: #fbf7ea; color: #5c4b12; font: 600 13px "Inter", sans-serif; cursor: pointer; }
+  .lg-install:hover { background: #f6eed2; }
+  .lg-install svg { width: 16px; height: 16px; }
+  @keyframes lgPop { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
+  @media (min-width: 960px) {
+    #login.lg2 { grid-template-columns: 46% 54%; grid-template-rows: auto 1fr; grid-template-areas: "brand main" "side main"; padding: 0;
+      background: linear-gradient(90deg, transparent 46%, #eef2f6 46%), radial-gradient(90% 70% at 10% 0%, #1c4176 0%, #0a1f3d 60%, #071731 100%); }
+    #login.lg2 .lg-brand-in { align-self: end; text-align: left; padding: 64px 56px 22px; }
+    #login.lg2 .lg-logo { width: 96px; height: 96px; margin: 0 0 20px; }
+    #login.lg2 .lg-brand h1 { font-size: 46px; }
+    #login.lg2 .lg-tag { margin: 12px 0 0; max-width: 420px; font-size: 15px; }
+    #login.lg2 .lg-feats { display: grid; gap: 11px; margin: 26px 0 0; padding: 0; list-style: none; }
+    #login.lg2 .lg-feats li { display: flex; align-items: center; gap: 11px; font-size: 14px; color: #cdd8e8; }
+    #login.lg2 .lg-feats svg { width: 30px; height: 30px; flex: none; padding: 6px; border-radius: 8px; background: rgba(217, 191, 108, 0.12); color: #e3c972; }
+    #login.lg2 .lg-side { align-self: start; justify-self: center; max-width: 560px; padding: 10px 56px 48px; }
+    #login.lg2 .lg-main { grid-area: main; align-self: center; margin: 0; padding: 48px 40px; }
+    #login.lg2 .login-card { border: 1px solid #dde3ec; box-shadow: 0 24px 60px -30px rgba(10, 31, 61, 0.45); }
+    #login.lg2 .login-body { padding: 30px 30px 20px; }
   }
-  /*  ===== GUIRNALDA DE LUCES =====  */
-  .garland { position: absolute; top: -2px; left: 0; right: 0; height: 30px; z-index: 2; pointer-events: none; }
-  .garland svg { display: block; width: 100%; height: 30px; overflow: visible; }
-  .gl-b { transform-box: fill-box; transform-origin: 50% 0; animation: glTw 1.6s ease-in-out infinite; }
-  .gl-b.c0 { fill: #ff3b4e; color: #ff3b4e; } .gl-b.c1 { fill: #ffd34d; color: #ffd34d; }
-  .gl-b.c2 { fill: #3ddc84; color: #3ddc84; } .gl-b.c3 { fill: #4fb3ff; color: #4fb3ff; }
-  .gl-b.c4 { fill: #ff8ad8; color: #ff8ad8; }
-  @keyframes glTw { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 2px currentColor); }
-    50% { opacity: 0.28; filter: none; } }
-  .garland.m1 .gl-b { animation-name: glChase; animation-duration: 1.2s; }
-  @keyframes glChase { 0%, 60%, 100% { opacity: 0.25; filter: none; } 20% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); } }
-  .garland.m2 .gl-b { animation-name: glAll; animation-duration: 0.9s; animation-delay: 0s !important; }
-  @keyframes glAll { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); } 50% { opacity: 0.35; filter: none; } }
-  /*  ===== NIEVE INTERACTIVA =====  */
-  #snowFx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { #login.lg2 .lg-logo { animation: none; } }
   /*  ===== NOTIFICACIONES DINÁMICAS (LOGIN) =====  */
   .login-alert.dyn { align-items: center; overflow: hidden; min-height: 58px; cursor: pointer; user-select: none;
     background: linear-gradient(135deg, rgba(11, 46, 99, 0.94), rgba(18, 72, 154, 0.9)); backdrop-filter: blur(6px);
     box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6); animation: nfIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .login-alert.dyn.t-mant-v { background: linear-gradient(135deg, rgba(110, 16, 16, 0.95), rgba(160, 30, 30, 0.9)); border-color: #c24141; }
-  .login-alert.dyn.t-xmas { background: linear-gradient(135deg, rgba(120, 14, 26, 0.94), rgba(22, 92, 58, 0.92)); border-color: #c9a227; }
   .login-alert.dyn.t-fuel { background: linear-gradient(135deg, rgba(8, 70, 98, 0.95), rgba(18, 126, 152, 0.9)); border-color: #2aa8c4; }
   @keyframes nfIn { from { opacity: 0; transform: translateY(-16px) scale(0.97); } to { opacity: 1; transform: none; } }
   .nf-bell { position: relative; flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
@@ -2225,10 +2028,8 @@
   .login-alert.dyn:hover .nf-prog i.run { animation-play-state: paused; }
   @keyframes nfProg { to { transform: scaleX(1); } }
   @media (prefers-reduced-motion: reduce) {
-    .xm-holly, .login-welcome.xmas b, .gl-b, .lp-pom, .nf-bell.ring { animation: none !important; }
-    .lp-hat { animation: none; }
+    .nf-bell.ring { animation: none !important; }
   }
-  @media (prefers-reduced-motion: reduce) { .lp-hat { animation: none; } }
   /*  ===== GESTIONAR / ENTRADA / SALIDA DE MANTENIMIENTO =====  */
   .mini.navy { background: linear-gradient(135deg, #1d4f9c 0%, #0b2e63 100%); color: #fff; border-color: #0b2e63; }
   .mini.navy:hover { filter: brightness(1.1); background: linear-gradient(135deg, #1d4f9c, #0b2e63); }
@@ -2348,12 +2149,6 @@
     flex-direction: column;
     gap: 10px;
     margin-top: 16px;
-  }
-  .share-photo-note {
-    font-size: 12.5px;
-    color: var(--ink-2);
-    margin-top: 6px;
-    text-align: center;
   }
   .modal {
     position: fixed;
@@ -3573,64 +3368,6 @@
       transform: none;
     }
   }
-  @keyframes shine {
-    0% {
-      left: -60%;
-    }
-    35%,
-    100% {
-      left: 130%;
-    }
-  }
-  @keyframes lpDrop {
-    0% {
-      opacity: 0;
-      transform: translateY(0) scale(0.5);
-    }
-    12% {
-      opacity: 1;
-      transform: translateY(2px) scale(1);
-    }
-    85% {
-      opacity: 1;
-      transform: translateY(38px) scale(0.9, 1.15);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(42px) scale(0.6);
-    }
-  }
-  @keyframes lpStream {
-    0%,
-    100% {
-      opacity: 0.35;
-      transform: scaleY(0.4);
-    }
-    50% {
-      opacity: 0.95;
-      transform: scaleY(1);
-    }
-  }
-  @keyframes lpSplash {
-    0% {
-      opacity: 0.8;
-      transform: scale(0.3);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.5);
-    }
-  }
-  @keyframes pumpIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.9);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
   @keyframes spin {
     to {
       transform: rotate(360deg);
@@ -4090,27 +3827,13 @@
   #crudTable td.acts { text-align: right; }
   #crudModal .modal-box { max-width: 620px; }
   .crud-note { font-size: 12px; color: var(--ink-2); margin: -4px 0 12px; }
-  .crud-veh-ro { padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px; background: #f5f7fa; font-size: 13.5px; }
 
   /* ---------- Reportes mensuales en Excel (gasto de combustible y operatividad) ---------- */
-  #rxModal .modal-box.rx-box { max-width: 920px; }
   .gal-quick { display: flex; flex-wrap: wrap; }
   .gal-quick button { flex: 1 1 auto; }
   .gal-prev { margin: 4px 0 8px; }
   .gal-prev .stat { padding: 10px 12px; }
   .gal-prev .stat .v { font-size: 18px; }
-  .rx-grp { margin: 16px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-  .rx-card { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
-  .rx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
-  .rx-head b { font-size: 14px; color: #142d4e; }
-  .rx-head span { font-size: 12.5px; color: var(--ink-2); }
-  .rx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
-  .rx-grid .field { margin: 0; }
-  .rx-grid .field.w2 { grid-column: span 2; }
-  .rx-grid .field.w4 { grid-column: 1 / -1; }
-  .rx-grid label { font-size: 12px; }
-  .rx-grid textarea { min-height: 64px; }
-  @media (max-width: 700px) { .rx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rx-grid .field.w2 { grid-column: 1 / -1; } }
   /* =====================================================================
      v3 · Alertas compactas, estado "En taller", descargas ordenadas, teléfono
      ===================================================================== */
@@ -4179,115 +3902,99 @@
     #app .crud-sec .filters .btn { flex: 1 1 45%; }
     #app .odo-acts { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; }
     #app .odo-acts .btn { width: 100%; }
-    .rx-grid { grid-template-columns: 1fr 1fr; }
   }
-  /*  ===== INICIO DE SESIÓN · AÑO NUEVO (1 dic – 15 ene) =====
-      Cielo con estrellas (CSS), 5 fuegos artificiales (SVG, solo transform/opacity) y ciudad.
-      Se pausa con la pestaña oculta y respeta "reducir movimiento".  */
-  .ny-sky, .ny-year { display: none; }
-  #login.inst.ny { background: linear-gradient(180deg, #03050c 0%, #0a0f27 55%, #161b41 100%); color: #e6e9f2; }
-  #login.ny .ny-sky { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-    background-image: radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.4px), radial-gradient(circle, rgba(255,255,255,.28) .8px, transparent 1.2px);
-    background-size: 97px 89px, 53px 61px; background-position: 11px 7px, 31px 40px; }
-  #login.ny .ny-b { position: absolute; width: clamp(88px, 17vw, 170px); aspect-ratio: 1; }
-  #login.ny .ny-b svg { width: 100%; height: 100%; display: block; }
-  .ny-fw { transform-box: fill-box; transform-origin: center; opacity: 0; animation: nyBoom 4.2s ease-out infinite; animation-delay: var(--d, 0s); will-change: transform, opacity; }
-  @keyframes nyBoom { 0% { transform: scale(.12); opacity: 0; } 12% { opacity: 1; } 62% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.06) translateY(8px); opacity: 0; } }
-  #login.ny.paused .ny-fw { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { .ny-fw { animation: none; opacity: .75; } }
-  #login.ny .ny-city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(110px, 20vh, 190px); }
-  #login.ny .login-card, #login.ny .login-alert, #login.ny .fuel { position: relative; z-index: 1; }
-  #login.inst.ny .login-top { background: transparent; border-bottom: 0; padding: 30px 24px 22px; }
-  #login.ny .li-orn { display: none; }
-  #login.ny .li-emblem { border-color: rgba(201,169,78,.7); background: rgba(10,15,39,.55); }
-  #login.ny .li-emblem svg g[transform] { display: none; }
-  #login.ny .ny-year { display: block; position: relative; margin-top: 10px; }
-  #login.ny .ny-year b { display: block; font-family: "Inter", sans-serif; font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #fff; }
-  #login.ny .ny-year span { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #e9cf7c; text-transform: uppercase; }
-  #login.inst.ny .login-body { margin: 0 16px; background: rgba(12,17,40,.9); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; }
-  #login.inst.ny .li-banner { background: rgba(201,169,78,.12); border-color: rgba(201,169,78,.38); color: #f1dc9a; }
-  #login.inst.ny .li-banner svg { color: #e9cf7c; }
-  #login.inst.ny .li-banner b { color: #f6e3a6; }
-  #login.inst.ny .login-welcome.inst b { color: #fff; }
-  #login.inst.ny .login-welcome.inst span { color: #9aa3bf; }
-  #login.inst.ny .mode-tg { background: transparent; border-color: rgba(255,255,255,.2); }
-  #login.inst.ny .mode-tg .tg-ind { background: #e9cf7c; }
-  #login.inst.ny .mode-tg button { color: #aab2cc; }
-  #login.inst.ny .mode-tg button.active { color: #14110a; }
-  #login.inst.ny .field label { color: #b8c0d8; }
-  #login.inst.ny .inp-ico input { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #fff; }
-  #login.inst.ny .inp-ico input::placeholder { color: #6f7894; }
-  #login.inst.ny .inp-ico input:focus { border-color: #e9cf7c !important; box-shadow: 0 0 0 2px rgba(233,207,124,.25) !important; }
-  #login.inst.ny .inp-ico input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #141a36 inset !important; -webkit-text-fill-color: #fff; caret-color: #fff; }
-  #login.inst.ny .pw-toggle { color: #e9cf7c; }
-  #login.inst.ny .pw-toggle:hover { background: rgba(255,255,255,.07); }
-  #login.inst.ny #loginBtn { background: #fff !important; color: #0a0f27; }
-  #login.inst.ny #loginBtn:hover { background: #f3e7bf !important; }
-  #login.inst.ny .err { color: #ff9a9a; }
-  #login.inst.ny .login-hint { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); color: #9aa3bf; }
-  #login.inst.ny .login-hint b { color: #fff; }
-  #login.inst.ny .login-footer { color: #8790ad; border-top-color: rgba(255,255,255,.1); }
-  #login.inst.ny .login-footer .link-priv { color: #e9cf7c; }
-  #login.inst.ny .ord-intro h3 { color: #fff; }
-  #login.inst.ny .ord-intro p, #login.inst.ny .ord-steps { color: #b5bdd4; }
-  #login.inst.ny .ord-steps li b { background: #e9cf7c; color: #14110a; }
-  #login.inst.ny .saved-h, #login.inst.ny .ord-divider { color: #b5bdd4; }
-  #login.inst.ny .btn.ghost { background: transparent; color: #e6e9f2; border-color: rgba(255,255,255,.22); }
-  #login.inst.ny .login-alert { background: rgba(12,17,40,.92) !important; border: 1px solid rgba(255,255,255,.14) !important; color: #e6e9f2; }
-  #login.inst.ny .login-alert b { color: #fff; }
-  #login.inst.ny .login-alert span:not(.nf-dots):not(.nf-prog):not(.nf-foot) { color: #9aa3bf; }
-  #login.inst.ny .nf-bell { background: rgba(255,255,255,.07); }
-  #login.inst.ny .nf-badge { box-shadow: 0 0 0 2px #0c1128; }
-  #login.inst.ny .nf-prog { background: rgba(255,255,255,.12); }
-  #login.inst.ny .nf-prog i, #login.inst.ny .nf-dots i.on { background: #e9cf7c; }
-  #login.inst.ny .fuel { background: rgba(12,17,40,.92); border-color: rgba(233,207,124,.3); }
-  @media (min-width: 480px) { #login.inst.ny .login-top { border-radius: 0; } }
+  /*  ===== LOGO EN LA BARRA SUPERIOR =====  */
+  header.top .brand .mark.mark-logo { padding: 0; border: 0; width: 38px; height: 38px; }
+  header.top .brand .mark.mark-logo svg { width: 100%; height: 100%; display: block; }
+  /*  ===== REPORTE DE TALLER: MOTIVO Y PROPIETARIO =====  */
+  .mr-motivo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mr-motivo button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px;
+    border: 1.5px solid #d3dae3; background: #fff; color: #263746; font: 600 13.5px "Inter", sans-serif; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .mr-motivo button small { font-weight: 500; font-size: 11.5px; color: #66768a; }
+  .mr-motivo button.on { border-color: #142d4e; background: #f1f5fa; box-shadow: inset 0 0 0 1px #142d4e; }
+  .mr-motivo button[data-m="reparacion"].on { border-color: #a4501a; background: #fdf5ef; box-shadow: inset 0 0 0 1px #a4501a; }
+  .mr-motivo button[data-m="reparacion"].on small { color: #8a4a1f; }
+  @media (max-width: 420px) { .mr-motivo { grid-template-columns: 1fr; } }
+  /*  ===== DESCARGAS: RANGO QUE SE VA A DESCARGAR =====  */
+  .dl-range { flex-basis: 100%; font-size: 12px; color: #55657a; margin-top: 2px; }
+  .dl-range b { color: #142d4e; }
+  .dl-btn.loading { opacity: 0.7; pointer-events: none; }
+  /*  ===== DIAGNÓSTICO DE FALLAS =====  */
+  .dg-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 1000px) { .dg-grid { grid-template-columns: 1fr 1fr; } }
+  .dg-card { background: #fff; border: 1px solid #e1e7ef; border-radius: 6px; padding: 14px; }
+  .dg-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .dg-acts .btn { width: auto; }
+  .dg-log small { color: #66768a; }
+  .dg-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: auto; border-radius: 9px; background: #b42318; color: #fff; font: 700 10.5px "Inter", sans-serif; }
+  .dg-checks { list-style: none; margin: 0; padding: 0; border: 1px solid #e1e7ef; border-radius: 10px; overflow: hidden; }
+  .dg-checks li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-top: 1px solid #eef2f6; font-size: 13px; }
+  .dg-checks li:first-child { border-top: 0; }
+  .dg-checks .dg-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
+  .dg-checks .ok .dg-ic { background: #25845a; } .dg-checks .bad .dg-ic { background: #b42318; } .dg-checks .warn .dg-ic { background: #b4690e; } .dg-checks .wait .dg-ic { background: #8a97a8; }
+  .dg-checks b { display: block; color: #1b2733; font-weight: 600; }
+  .dg-checks span { color: #55657a; font-size: 12px; word-break: break-word; }
+  .dg-log { max-height: 240px; overflow: auto; border: 1px solid #e1e7ef; border-radius: 10px; background: #fafbfd; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .dg-log div { padding: 7px 10px; border-top: 1px solid #eef2f6; color: #263746; white-space: pre-wrap; word-break: break-word; }
+  .dg-log div:first-child { border-top: 0; }
+  .dg-log time { color: #8a97a8; margin-right: 6px; }
+  .dg-log .t { font-weight: 700; color: #b42318; margin-right: 6px; }
+  .dg-log .t.w { color: #b4690e; }
+  .dg-empty { padding: 14px; text-align: center; color: #55657a; font-family: "Inter", sans-serif; }
+  .dg-h { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #142d4e; letter-spacing: 0.02em; }
+  /*  ===== NOVEDADES / ACTUALIZACIÓN / INSTALAR =====  */
+  .nv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .nv-head svg { width: 56px; height: 56px; flex: none; }
+  .nv-head b { display: block; font-size: 18px; color: #0a1f3d; }
+  .nv-head span { font-size: 12.5px; color: #55657a; }
+  .nv-list { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: #263746; line-height: 1.5; }
+  .nv-list li { margin: 3px 0; }
+  .nv-ios { font-size: 12.5px; color: #55657a; background: #f5f7fa; border: 1px solid #e1e7ef; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  #updBar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 9995; display: flex; align-items: center; gap: 12px;
+    max-width: calc(100% - 24px); padding: 10px 10px 10px 16px; border-radius: 12px; background: #0a1f3d; color: #fff; font: 500 13px "Inter", sans-serif;
+    box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55); border: 1px solid rgba(217, 191, 108, 0.4); }
+  #updBar button { border: 0; border-radius: 8px; padding: 8px 12px; font: 600 12.5px "Inter", sans-serif; cursor: pointer; background: #d9bf6c; color: #1f1a08; white-space: nowrap; }
+  #updBar button.ghost { background: transparent; color: #cdd8e8; }
 </style>
 </head>
 <body>
 <div id="bootFail" role="alert">La aplicación no pudo iniciar. Revise su conexión a internet y recargue la página. Si el problema continúa, avise al administrador del sistema.</div>
 
 <!-- LOGIN -->
-<div id="login" class="inst">
-  <div class="login-bg" aria-hidden="true"></div>
-  <div class="ny-sky" aria-hidden="true"><div class="ny-b" style="left:6%;top:7%;--d:0s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#f2c14e" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#fff3c4" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#fff3c4" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#fff3c4" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#fff3c4" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#fff3c4" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#fff3c4" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#fff3c4" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#fff3c4" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#fff3c4" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#fff3c4" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#fff3c4" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#fff3c4" stroke="none"/></g></svg></div><div class="ny-b" style="left:72%;top:3%;--d:-1.4s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#ffd0d0" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#ffd0d0" stroke="none"/></g></svg></div><div class="ny-b" style="left:80%;top:27%;--d:-2.6s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#8fb7ff" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#e3edff" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#e3edff" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#e3edff" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#e3edff" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#e3edff" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#e3edff" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#e3edff" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#e3edff" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#e3edff" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#e3edff" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#e3edff" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#e3edff" stroke="none"/></g></svg></div><div class="ny-b" style="left:3%;top:31%;--d:-3.3s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#ffd76e" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#fff" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#fff" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#fff" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#fff" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#fff" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#fff" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#fff" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#fff" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#fff" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#fff" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#fff" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#fff" stroke="none"/></g></svg></div><div class="ny-b" style="left:86%;top:60%;--d:-0.7s"><svg viewBox="0 0 120 120"><g class="ny-fw" fill="none" stroke="#ff9ad5" stroke-width="2.2" stroke-linecap="round"><path d="M72.0 60.0L104.0 60.0"/><circle cx="110.3" cy="73.4" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M70.4 66.0L98.1 82.0"/><circle cx="96.8" cy="96.7" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M66.0 70.4L82.0 98.1"/><circle cx="73.5" cy="110.2" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M60.0 72.0L60.0 104.0"/><circle cx="46.6" cy="110.3" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M54.0 70.4L38.0 98.1"/><circle cx="23.3" cy="96.8" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M49.6 66.0L21.9 82.0"/><circle cx="9.8" cy="73.5" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M48.0 60.0L16.0 60.0"/><circle cx="9.7" cy="46.6" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M49.6 54.0L21.9 38.0"/><circle cx="23.2" cy="23.3" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M54.0 49.6L38.0 21.9"/><circle cx="46.5" cy="9.8" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M60.0 48.0L60.0 16.0"/><circle cx="73.4" cy="9.7" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M66.0 49.6L82.0 21.9"/><circle cx="96.7" cy="23.2" r="1.8" fill="#ffe1f2" stroke="none"/><path d="M70.4 54.0L98.1 38.0"/><circle cx="110.2" cy="46.5" r="1.8" fill="#ffe1f2" stroke="none"/></g></svg></div><svg class="ny-city" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice"><path d="M0 200L0 120L70 120L70 105L110 105L110 140L200 140L200 140L290 140L290 140L345 140L345 70L415 70L415 140L485 140L485 50L575 50L575 120L645 120L645 70L685 70L685 70L755 70L755 120L845 120L845 30L885 30L885 140L975 140L975 140L1015 140L1015 140L1085 140L1085 140L1175 140L1175 90L1230 90L1230 70L1320 70L1320 105L1410 105L1410 50L1465 50L1465 105L1520 105L1520 70L1590 70L1590 90L1630 90L1600 200Z" fill="#06081a"/><g fill="#f2c14e" opacity=".75"><rect x="49" y="135" width="6" height="7"/><rect x="12" y="166" width="6" height="7"/><rect x="79" y="149" width="6" height="7"/><rect x="84" y="119" width="6" height="7"/><rect x="80" y="144" width="6" height="7"/><rect x="129" y="169" width="6" height="7"/><rect x="223" y="159" width="6" height="7"/><rect x="215" y="170" width="6" height="7"/><rect x="258" y="153" width="6" height="7"/><rect x="306" y="161" width="6" height="7"/><rect x="324" y="156" width="6" height="7"/><rect x="332" y="155" width="6" height="7"/><rect x="364" y="95" width="6" height="7"/><rect x="390" y="155" width="6" height="7"/><rect x="393" y="106" width="6" height="7"/><rect x="468" y="154" width="6" height="7"/><rect x="459" y="153" width="6" height="7"/><rect x="462" y="158" width="6" height="7"/><rect x="547" y="161" width="6" height="7"/><rect x="533" y="121" width="6" height="7"/><rect x="551" y="108" width="6" height="7"/><rect x="627" y="147" width="6" height="7"/><rect x="669" y="145" width="6" height="7"/><rect x="663" y="139" width="6" height="7"/><rect x="700" y="147" width="6" height="7"/><rect x="782" y="163" width="6" height="7"/><rect x="816" y="134" width="6" height="7"/><rect x="871" y="122" width="6" height="7"/><rect x="863" y="131" width="6" height="7"/><rect x="872" y="169" width="6" height="7"/><rect x="927" y="167" width="6" height="7"/><rect x="992" y="172" width="6" height="7"/><rect x="1001" y="166" width="6" height="7"/><rect x="992" y="164" width="6" height="7"/><rect x="1045" y="157" width="6" height="7"/><rect x="1062" y="155" width="6" height="7"/><rect x="1129" y="156" width="6" height="7"/><rect x="1214" y="112" width="6" height="7"/><rect x="1193" y="159" width="6" height="7"/><rect x="1255" y="137" width="6" height="7"/><rect x="1308" y="117" width="6" height="7"/><rect x="1376" y="131" width="6" height="7"/><rect x="1347" y="122" width="6" height="7"/><rect x="1350" y="126" width="6" height="7"/><rect x="1418" y="124" width="6" height="7"/><rect x="1473" y="126" width="6" height="7"/><rect x="1499" y="151" width="6" height="7"/><rect x="1548" y="98" width="6" height="7"/><rect x="1572" y="147" width="6" height="7"/><rect x="1567" y="165" width="6" height="7"/><rect x="1615" y="152" width="6" height="7"/><rect x="1610" y="153" width="6" height="7"/><rect x="1610" y="115" width="6" height="7"/></g></svg></div>
-  <div class="login-card">
-    <div class="login-top">
-      <div class="garland" id="garland" aria-hidden="true" hidden></div>
-      <svg class="li-orn" aria-hidden="true" viewBox="0 0 390 220" preserveAspectRatio="xMidYMin slice">
-        <g fill="none" stroke="#B69A42" stroke-width="1.2" stroke-opacity="0.45">
-          <path d="M40 0v58M34 58h12"/><circle cx="40" cy="70" r="12"/>
-          <path d="M92 0v28"/><circle cx="92" cy="38" r="9"/>
-          <path d="M306 0v40M300 40h12"/><circle cx="306" cy="52" r="11"/>
-          <path d="M352 0v76"/><circle cx="352" cy="86" r="9"/>
-        </g>
-        <g stroke="#B69A42" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round">
-          <path d="M60 190v8M56 194h8M330 196v8M326 200h8"/>
-        </g>
-      </svg>
-      <div class="li-emblem">
-        <svg viewBox="0 0 120 120" role="img" aria-label="Bomba de combustible">
-          <rect x="28" y="98" width="54" height="8" rx="2" fill="#B69A42"/>
-          <rect x="34" y="32" width="42" height="68" rx="3" fill="none" stroke="#FFFFFF" stroke-width="5"/>
-          <rect x="43" y="42" width="24" height="14" rx="1" fill="#FFFFFF"/>
-          <path d="M76 46h7a6 6 0 0 1 6 6v28a5 5 0 0 0 10 0V50l-6-8" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <g transform="rotate(-12 56 30)">
-            <path d="M31 34C33 20 45 9 61 8C75 7 87 14 95 25C88 21 81 21 76 25C78 28 79 31 79 34Z" fill="#B42318"/>
-            <rect x="27" y="29" width="56" height="10" rx="2" fill="#FFFFFF"/>
-            <circle cx="97" cy="26" r="6.5" fill="#FFFFFF"/>
-          </g>
-        </svg>
-      </div>
-      <div class="li-kicker">DIPOL · URIP III LA PAZ</div>
+<div id="login" class="lg2">
+  <aside class="lg-brand">
+    <div class="lg-brand-in">
+      <div class="lg-logo"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lgAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="lgAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="lgAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="lgAH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#lgAR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#lgAS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#lgAH)"/><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#lgAG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#lgAG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#lgAG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#lgAG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#lgAG)"/><path d="M11 82.5 20 80v20l-9-2.5 3.5-7.5Z" fill="#9b7b29"/><path d="M117 82.5 108 80v20l9-2.5-3.5-7.5Z" fill="#9b7b29"/><rect x="18" y="79" width="92" height="22" rx="2" fill="url(#lgAR)"/><rect x="20" y="81" width="88" height="18" rx="1.2" fill="#0a1f3d"/><path d="M30.47 82.95L36.83 82.95Q38.89 82.95 40.40 83.69Q41.90 84.44 42.71 85.81Q43.53 87.19 43.53 89.08Q43.53 90.97 42.71 92.34Q41.90 93.71 40.40 94.46Q38.89 95.20 36.83 95.20L30.47 95.20L30.47 95.03L30.70 95.03Q31.16 95.03 31.48 94.70Q31.80 94.38 31.82 93.92L31.82 84.23Q31.82 83.77 31.49 83.45Q31.16 83.13 30.70 83.13L30.49 83.13L30.47 82.95M36.62 83.69L34.45 83.69L34.45 94.47L36.62 94.47Q37.88 94.47 38.79 93.81Q39.70 93.15 40.19 91.95Q40.68 90.74 40.68 89.08Q40.68 87.41 40.19 86.20Q39.70 85 38.79 84.34Q37.88 83.69 36.62 83.69M48.71 93.92L48.71 84.23Q48.69 83.77 48.37 83.45Q48.05 83.13 47.59 83.13L47.36 83.13L47.36 82.95L52.68 82.95L52.68 83.13L52.46 83.13Q52 83.13 51.68 83.45Q51.35 83.77 51.34 84.23L51.34 93.92Q51.35 94.38 51.68 94.70Q52 95.03 52.46 95.03L52.68 95.03L52.68 95.20L47.36 95.20L47.36 95.03L47.59 95.03Q48.05 95.03 48.37 94.70Q48.69 94.38 48.71 93.92M57.94 93.92L57.94 84.23Q57.94 83.77 57.60 83.45Q57.27 83.13 56.82 83.13L56.61 83.13L56.59 82.95L62.43 82.95Q63.94 82.95 64.88 83.39Q65.81 83.83 66.27 84.59Q66.74 85.35 66.77 86.31Q66.81 87.20 66.48 87.94Q66.14 88.67 65.57 89.16Q64.99 89.65 64.25 89.87Q63.50 90.09 62.70 89.98Q61.91 89.86 61.16 89.37L61.16 89.20L61.38 89.20Q61.59 89.20 61.93 89.13Q62.28 89.06 62.65 88.87Q63.03 88.67 63.36 88.27Q63.69 87.87 63.87 87.20Q63.94 86.97 63.96 86.69Q63.99 86.40 63.97 86.15Q63.96 85.03 63.37 84.36Q62.78 83.69 61.72 83.69L60.56 83.69L60.56 93.92Q60.58 94.38 60.90 94.70Q61.23 95.03 61.68 95.03L61.91 95.03L61.91 95.20L56.59 95.20L56.59 95.03L56.82 95.03Q57.27 95.03 57.59 94.70Q57.92 94.38 57.94 93.92M77.42 82.70Q79.52 82.70 81.06 83.48Q82.61 84.26 83.46 85.68Q84.31 87.10 84.31 89.08Q84.31 91.03 83.46 92.46Q82.61 93.89 81.06 94.67Q79.52 95.45 77.42 95.45Q75.32 95.45 73.77 94.67Q72.22 93.89 71.38 92.47Q70.54 91.05 70.54 89.08Q70.54 87.12 71.38 85.69Q72.22 84.26 73.77 83.48Q75.32 82.70 77.42 82.70M77.42 94.71Q78.66 94.71 79.55 94.02Q80.44 93.33 80.93 92.07Q81.42 90.81 81.42 89.08Q81.42 87.34 80.93 86.08Q80.44 84.82 79.55 84.13Q78.66 83.44 77.42 83.44Q76.19 83.44 75.29 84.13Q74.39 84.82 73.90 86.08Q73.41 87.34 73.41 89.08Q73.41 90.81 73.90 92.07Q74.39 93.33 75.29 94.02Q76.19 94.71 77.42 94.71M97.89 91.61L98.07 91.61L97.26 95.20L88.20 95.20L88.20 95.03L88.43 95.03Q88.88 95.03 89.20 94.70Q89.53 94.38 89.55 93.92L89.55 84.23Q89.53 83.77 89.20 83.45Q88.88 83.13 88.43 83.13L88.20 83.13L88.20 82.95L93.52 82.95L93.52 83.13L93.29 83.13Q92.84 83.13 92.51 83.45Q92.19 83.77 92.17 84.23L92.17 94.45L94.46 94.45Q95.34 94.45 96 94.11Q96.67 93.77 97.14 93.13Q97.61 92.49 97.89 91.61" transform="translate(0 0.2)" fill="url(#lgAG)"/><path d="M45.24 105.46L47.32 105.46L47.32 105.53L47.20 105.53Q47.04 105.53 46.93 105.63Q46.82 105.73 46.82 105.89L46.82 108.63Q46.82 109.14 46.99 109.51Q47.16 109.89 47.47 110.09Q47.79 110.29 48.22 110.29Q48.66 110.29 48.98 110.10Q49.30 109.91 49.47 109.56Q49.64 109.20 49.64 108.72L49.64 105.89Q49.64 105.73 49.53 105.63Q49.42 105.53 49.26 105.53L49.15 105.53L49.15 105.46L50.66 105.46L50.66 105.53L50.54 105.53Q50.39 105.53 50.27 105.63Q50.16 105.73 50.16 105.89L50.16 108.68Q50.16 109.27 49.91 109.70Q49.67 110.13 49.20 110.37Q48.74 110.60 48.08 110.60Q47.32 110.60 46.79 110.37Q46.27 110.13 46 109.70Q45.74 109.28 45.74 108.69L45.74 105.89Q45.74 105.73 45.63 105.63Q45.52 105.53 45.36 105.53L45.24 105.53M53.06 109.97L53.06 105.99Q53.05 105.80 52.92 105.67Q52.79 105.53 52.60 105.53L52.51 105.53L52.51 105.46L54.98 105.46Q55.30 105.46 55.61 105.53Q55.92 105.60 56.16 105.76Q56.40 105.92 56.55 106.18Q56.69 106.44 56.69 106.82Q56.69 107.12 56.56 107.42Q56.44 107.72 56.18 107.93Q55.92 108.15 55.51 108.19Q55.74 108.26 55.93 108.45Q56.12 108.64 56.24 108.82Q56.25 108.84 56.33 108.95Q56.40 109.07 56.51 109.24Q56.62 109.41 56.75 109.58Q56.87 109.75 56.97 109.88Q57.13 110.08 57.26 110.19Q57.39 110.31 57.53 110.37Q57.68 110.42 57.86 110.43L57.86 110.50L57.16 110.50Q56.77 110.50 56.45 110.43Q56.13 110.36 55.89 110.20Q55.65 110.03 55.47 109.75Q55.41 109.66 55.34 109.53Q55.27 109.40 55.20 109.25Q55.13 109.10 55.06 108.96Q54.99 108.82 54.94 108.70Q54.89 108.58 54.87 108.52Q54.77 108.29 54.65 108.17Q54.52 108.06 54.38 108.04L54.38 107.97L54.60 107.97Q54.80 107.97 54.98 107.89Q55.16 107.81 55.31 107.63Q55.45 107.45 55.51 107.13Q55.52 107.07 55.53 106.98Q55.54 106.89 55.54 106.78Q55.52 106.27 55.28 106.03Q55.04 105.78 54.69 105.78Q54.59 105.77 54.47 105.77Q54.35 105.78 54.26 105.78L54.14 105.78L54.14 109.97Q54.14 110.16 54.28 110.29Q54.41 110.43 54.60 110.43L54.69 110.43L54.69 110.50L52.51 110.50L52.51 110.43L52.60 110.43Q52.79 110.43 52.92 110.29Q53.05 110.16 53.06 109.97M59.72 109.97L59.72 105.99Q59.71 105.80 59.58 105.67Q59.44 105.53 59.26 105.53L59.16 105.53L59.16 105.46L61.35 105.46L61.35 105.53L61.26 105.53Q61.07 105.53 60.94 105.67Q60.80 105.80 60.80 105.99L60.80 109.97Q60.80 110.16 60.94 110.29Q61.07 110.43 61.26 110.43L61.35 110.43L61.35 110.50L59.16 110.50L59.16 110.43L59.26 110.43Q59.44 110.43 59.58 110.29Q59.71 110.16 59.72 109.97M63.83 109.97L63.83 105.99Q63.83 105.80 63.69 105.67Q63.55 105.53 63.36 105.53L63.28 105.53L63.27 105.46L65.68 105.46Q66.29 105.46 66.68 105.64Q67.07 105.82 67.26 106.13Q67.45 106.45 67.46 106.84Q67.48 107.21 67.34 107.51Q67.20 107.81 66.96 108.02Q66.73 108.22 66.42 108.31Q66.11 108.40 65.79 108.35Q65.46 108.30 65.15 108.10L65.15 108.03L65.24 108.03Q65.33 108.03 65.47 108Q65.61 107.97 65.77 107.89Q65.92 107.81 66.06 107.65Q66.19 107.48 66.27 107.21Q66.29 107.12 66.31 107Q66.32 106.88 66.31 106.78Q66.30 106.32 66.06 106.04Q65.82 105.76 65.38 105.76L64.91 105.76L64.91 109.97Q64.91 110.16 65.05 110.29Q65.18 110.43 65.37 110.43L65.46 110.43L65.46 110.50L63.27 110.50L63.27 110.43L63.36 110.43Q63.55 110.43 63.68 110.29Q63.82 110.16 63.83 109.97M72.93 109.97L72.93 105.99Q72.92 105.80 72.79 105.67Q72.65 105.53 72.47 105.53L72.37 105.53L72.37 105.46L74.56 105.46L74.56 105.53L74.47 105.53Q74.28 105.53 74.15 105.67Q74.01 105.80 74.01 105.99L74.01 109.97Q74.01 110.16 74.15 110.29Q74.28 110.43 74.47 110.43L74.56 110.43L74.56 110.50L72.37 110.50L72.37 110.43L72.47 110.43Q72.65 110.43 72.79 110.29Q72.92 110.16 72.93 109.97M77.01 109.97L77.01 105.99Q77.01 105.80 76.87 105.67Q76.74 105.53 76.55 105.53L76.46 105.53L76.46 105.46L78.65 105.46L78.65 105.53L78.55 105.53Q78.37 105.53 78.23 105.67Q78.10 105.80 78.09 105.99L78.09 109.97Q78.10 110.16 78.23 110.29Q78.37 110.43 78.55 110.43L78.65 110.43L78.65 110.50L76.46 110.50L76.46 110.43L76.55 110.43Q76.74 110.43 76.87 110.29Q77.01 110.16 77.01 109.97M81.10 109.97L81.10 105.99Q81.09 105.80 80.96 105.67Q80.83 105.53 80.64 105.53L80.55 105.53L80.55 105.46L82.73 105.46L82.73 105.53L82.64 105.53Q82.45 105.53 82.32 105.67Q82.19 105.80 82.18 105.99L82.18 109.97Q82.19 110.16 82.32 110.29Q82.45 110.43 82.64 110.43L82.73 110.43L82.73 110.50L80.55 110.50L80.55 110.43L80.64 110.43Q80.83 110.43 80.96 110.29Q81.09 110.16 81.10 109.97" fill="#d6b45c" fill-opacity=".9"/></svg></div>
+      <div class="lg-kicker">DIPOL · URIP III LA PAZ</div>
       <h1>Control de Abastecimiento</h1>
-      <div class="ny-year" aria-live="polite"><b id="nyYearNum">2027</b><span id="nyYearSub">Feliz Año Nuevo</span></div>
+      <p class="lg-tag">Combustible, kilometraje y mantenimiento de la flota en un solo lugar.</p>
+      <ul class="lg-feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></svg>Registro de abastecimientos con foto de la factura</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>Alertas de mantenimiento, entradas y salidas de taller</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Reportes oficiales en Excel y PDF por rango de fechas</li>
+      </ul>
     </div>
+    <div class="lg-side">
+      <div class="login-alert hidden" id="loginAlert" role="status" aria-live="polite"></div>
+    <!-- PRECIOS DEL COMBUSTIBLE (se actualizan solos desde precios.json) -->
+  <section class="fuel" id="fuelBox" aria-labelledby="fuelTitle">
+    <div class="fuel-h">
+      <h2 id="fuelTitle">Combustible <span>L por galón</span></h2>
+      <div class="fuel-seg" id="fuelSeg" role="tablist"></div>
+    </div>
+    <ul class="fuel-list" id="fuelList"></ul>
+    <p class="fuel-f"><span id="fuelSub"></span> <span class="upd" id="fuelUpd"></span><span class="src" id="fuelSrc"></span></p>
+  </section>
+    </div>
+  </aside>
+  <div class="lg-main">
+  <div class="login-card">
     <div class="login-body">
       <div class="li-banner" id="liBanner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>
-        <span id="liBannerTxt">Faltan días para Navidad.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span id="liBannerTxt"></span>
       </div>
-      <div class="login-welcome inst">
+      <div class="login-welcome lg-w">
         <b id="loginHello">Buenos días</b>
         <span>Inicie sesión para continuar.</span>
       </div>
@@ -4334,22 +4041,14 @@
       </div>
       </div><!-- /loginPane -->
       <div class="login-footer">
+        <button type="button" class="lg-install hidden" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span>Descargar la app web</span></button>
         <span class="flag-mini"><span class="b"></span><span class="w"></span><span class="b"></span></span>
-        &copy; Todos los derechos  Eduar Varela 2026·
+        &copy; 2026 Eduar Varela ·
         <button type="button" class="link-priv" data-open-privacy>Política de privacidad</button>
       </div>
     </div>
   </div>
-  <div class="login-alert hidden" id="loginAlert" role="status" aria-live="polite"></div>
-  <!-- PRECIOS DEL COMBUSTIBLE (se actualizan solos desde precios.json) -->
-  <section class="fuel" id="fuelBox" aria-labelledby="fuelTitle">
-    <div class="fuel-h">
-      <h2 id="fuelTitle">Combustible <span>L por galón</span></h2>
-      <div class="fuel-seg" id="fuelSeg" role="tablist"></div>
-    </div>
-    <ul class="fuel-list" id="fuelList"></ul>
-    <p class="fuel-f"><span id="fuelSub"></span> <span class="upd" id="fuelUpd"></span><span class="src" id="fuelSrc"></span></p>
-  </section>
+  </div>
 </div>
 
 <!-- TRANSICIÓN AL INICIAR SESIÓN: DIPOL -->
@@ -4426,7 +4125,7 @@
     <p>Los precios del combustible se obtienen de publicaciones oficiales y no contienen datos personales.</p>
 
     <h2>6. Información guardada en su dispositivo</h2>
-    <p>Para funcionar, la aplicación guarda en el navegador la sesión iniciada, el control de intentos fallidos de acceso, los vehículos guardados del abastecimiento con orden y los talleres usados recientemente. Puede borrarlos cerrando sesión y limpiando los datos del sitio en su navegador.</p>
+    <p>Para funcionar, la aplicación guarda en el navegador la sesión iniciada, el control de intentos fallidos de acceso, los vehículos guardados del abastecimiento con orden, los talleres y propietarios usados recientemente y un registro técnico de errores (diagnóstico) que solo se comparte si usted lo envía. Puede borrarlos cerrando sesión y limpiando los datos del sitio en su navegador.</p>
 
     <h2>7. Quién puede ver la información</h2>
     <ul>
@@ -4466,7 +4165,7 @@
 <div id="orderView" class="hidden">
   <header class="top">
     <div class="nav-row">
-      <div class="brand"><div class="mark" aria-hidden="true">DIPOL</div><div class="brand-txt"><h2><span class="t-full">Abastecimiento con orden</span><span class="t-short">Con orden</span></h2><small>URIP III · Vehículos externos</small></div></div>
+      <div class="brand"><div class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="hdAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="hdAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="hdAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="hdAH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#hdAR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#hdAS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#hdAH)"/><g transform="translate(0 10)"><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#hdAG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#hdAG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#hdAG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#hdAG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#hdAG)"/></g></svg></div><div class="brand-txt"><h2><span class="t-full">Abastecimiento con orden</span><span class="t-short">Con orden</span></h2><small>URIP III · Vehículos externos</small></div></div>
       <div class="who"><div class="avatar" aria-hidden="true">EX</div><button class="logout" id="ordExit"><span>Salir</span></button></div>
     </div>
   </header>
@@ -4543,7 +4242,7 @@
 <div id="app" class="hidden">
   <header class="top">
     <div class="nav-row">
-      <div class="brand"><div class="mark" aria-hidden="true">DIPOL</div><div class="brand-txt"><h2><span class="t-full">Control de Abastecimiento</span><span class="t-short">Abastecimiento</span></h2><small>URIP III · La Paz</small></div></div>
+      <div class="brand"><div class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="hdBR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="hdBS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="hdBG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="hdBH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#hdBR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#hdBS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#hdBH)"/><g transform="translate(0 10)"><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#hdBG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#hdBG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#hdBG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#hdBG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#hdBG)"/></g></svg></div><div class="brand-txt"><h2><span class="t-full">Control de Abastecimiento</span><span class="t-short">Abastecimiento</span></h2><small>URIP III · La Paz</small></div></div>
       <div class="who">
         <button class="who-id" type="button" id="whoBtn" aria-haspopup="true" aria-expanded="false" title="Ver rol y permisos">
           <div class="avatar" id="uAvatar" aria-hidden="true">U</div>
@@ -4565,6 +4264,7 @@
         <span class="nav-grp hidden" id="navGrpAdm">Administración</span>
         <button data-v="usr" class="hidden super-only" id="usrTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Usuarios</span></button>
         <button data-v="cfg" class="hidden super-only" id="cfgTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Configuración</span></button>
+        <button data-v="diag" class="hidden super-only" id="diagTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Diagnóstico<span class="dg-n hidden">0</span></button>
         <button data-v="audit" class="hidden super-only" id="auditTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Auditoría</span></button>
       </div>
       <!-- Barra de navegación del usuario normal (sin estadísticas: solo administradores) -->
@@ -4774,12 +4474,14 @@
           <div class="grow"></div>
           <div class="dl-groups">
             <div class="dl-group"><span class="dl-lbl">Reporte oficial</span>
-              <button class="btn dl-btn sm" id="downloadBtn">Descargar Excel</button>
-              <button class="btn dl-btn sm" id="downloadPdfBtn">Descargar PDF</button>
-              <button class="btn dl-btn sm" id="galExcelBtn" type="button">Excel con galones</button></div>
+              <button class="btn dl-btn sm" id="downloadBtn" type="button"><span>Descargar Excel</span></button>
+              <button class="btn dl-btn sm" id="downloadPdfBtn" type="button"><span>Descargar PDF</span></button>
+              <button class="btn dl-btn sm" id="galExcelBtn" type="button"><span>Excel con galones</span></button>
+              <button class="link-btn" id="galMoreBtn" type="button">Galones por vehículo…</button></div>
             <div class="dl-group"><span class="dl-lbl">Reportes mensuales</span>
-              <button class="btn dl-btn sm rx-btn" id="rxGastoBtn" type="button">Gasto de combustible</button>
-              <button class="btn dl-btn sm rx-btn" id="rxOperBtn" type="button">Operatividad de vehículos</button></div>
+              <button class="btn dl-btn sm rx-btn" id="rxGastoBtn" type="button"><span>Gasto de combustible</span></button>
+              <button class="btn dl-btn sm rx-btn" id="rxOperBtn" type="button"><span>Operatividad de vehículos</span></button></div>
+            <div class="dl-range" id="dlRange"></div>
           </div>
         </div>
         <div class="stat-row s4">
@@ -4931,6 +4633,24 @@
         </div>
       </div>
 
+      <!-- Diagnóstico (solo super usuarios) -->
+      <div id="admDiag" class="hidden">
+        <div class="section-h"><h3>Diagnóstico de la app <span class="au-badge">Solo super usuarios</span></h3>
+          <p>Qué necesita la app para funcionar, cómo está su seguridad y qué errores ocurrieron en este y en los demás dispositivos.</p></div>
+        <div class="dg-acts">
+          <button class="btn sm" id="dgRecheck" type="button">Volver a revisar</button>
+          <button class="btn sm wa" id="dgWa" type="button">Enviar informe por WhatsApp</button>
+          <button class="btn sm ghost" id="dgCopy" type="button">Copiar informe</button>
+          <button class="btn sm ghost" id="dgClear" type="button">Borrar registro de este dispositivo</button>
+        </div>
+        <div class="dg-grid">
+          <div class="dg-card"><p class="dg-h">Funcionamiento</p><ul class="dg-checks" id="dgChecks"></ul></div>
+          <div class="dg-card"><p class="dg-h">Seguridad</p><ul class="dg-checks" id="dgSec"></ul></div>
+          <div class="dg-card"><p class="dg-h">Errores en este dispositivo</p><div class="dg-log" id="dgLog"></div></div>
+          <div class="dg-card"><p class="dg-h">Errores reportados por otros dispositivos (14 días)</p><div class="dg-log" id="dgRemote"></div></div>
+        </div>
+      </div>
+
       <!-- Auditoría (solo super usuarios) -->
       <div id="admAuditoria" class="hidden">
         <div class="section-h"><h3>Auditoría del sistema <span class="au-badge">Solo super usuarios</span></h3>
@@ -4966,7 +4686,7 @@
         </div>
       </div>
     </div>
-      <footer class="app-foot">&copy; 2026 Eduar Varela · Versión 2.2 · <button type="button" class="link-priv" data-open-privacy>Política de privacidad</button></footer>
+      <footer class="app-foot">&copy; 2026 Eduar Varela · Versión 3.0 · <button type="button" class="link-priv" data-open-privacy>Política de privacidad</button> <button type="button" class="link-priv hidden" data-install>· Descargar la app web</button></footer>
   </main>
 </div>
 
@@ -5007,12 +4727,20 @@
     <div class="mh"><h4 id="mrTitle">Reportar salida de mantenimiento</h4><button class="x" type="button" aria-label="Cerrar" id="mrClose">Cerrar</button></div>
     <div class="mb">
       <div class="mr-veh"><div class="plate" id="mrPlate"></div><div><div class="mk" id="mrMk"></div><div class="sub" id="mrSub"></div></div></div>
+      <div class="field"><label id="mrMotivoLbl">Motivo del ingreso al taller <span class="req" style="color:var(--red)">*</span></label>
+        <div class="mr-motivo" id="mrMotivo" role="radiogroup" aria-labelledby="mrMotivoLbl">
+          <button type="button" data-m="mantenimiento" role="radio">Mantenimiento preventivo<small>Servicio programado por kilometraje</small></button>
+          <button type="button" data-m="reparacion" role="radio">Reparación<small>Falla, daño o avería del vehículo</small></button>
+        </div></div>
       <div class="grid2">
         <div class="field"><label for="mrKm"><span id="mrKmLbl">Kilometraje del mantenimiento</span> <span class="req" style="color:var(--red)">*</span></label>
           <div class="with-suffix"><input id="mrKm" type="number" max="2000000" inputmode="numeric" min="0"><span class="sfx">km</span></div></div>
         <div class="field"><label for="mrTaller">Taller / lugar <span class="req" style="color:var(--red)">*</span></label>
           <input id="mrTaller" maxlength="60" list="mrTalleres"><datalist id="mrTalleres"></datalist></div>
       </div>
+      <div class="field"><label for="mrProp">Propietario del vehículo <span class="req" style="color:var(--red)">*</span></label>
+        <input id="mrProp" maxlength="80" list="mrProps" placeholder="¿De quién es propiedad el vehículo?"><datalist id="mrProps"></datalist>
+        <div class="field-hint">Ejemplo: INGLOSA, HERTZ o Secretaría de Seguridad. Aparece en el reporte.</div></div>
       <div class="field hidden" id="mrTipoWrap"><label for="mrTipo">Tipo de mantenimiento realizado</label>
         <select id="mrTipo"><option value="preventivo">Preventivo</option><option value="frenos">Frenos</option><option value="ambos">Preventivo y frenos</option></select></div>
       <div class="field"><label for="mrCond">Conductor (opcional)</label>
@@ -5111,24 +4839,6 @@
   </div>
 </div>
 
-<!-- MODAL: reportes mensuales en Excel (gasto de combustible / operatividad) -->
-<div class="modal" id="rxModal">
-  <div class="modal-box" style="max-width:560px">
-    <div class="mh"><h4 id="rxTitle">Gasto de combustible</h4><button class="x" type="button" aria-label="Cerrar" id="rxClose">Cerrar</button></div>
-    <div class="mb">
-      <p class="crud-note" id="rxNote">Elija el rango de fechas y descargue el Excel con el formato oficial.</p>
-      <div class="seg gal-quick" id="rxQuick"><button data-q="mes" type="button">Este mes</button><button data-q="mesant" type="button">Mes anterior</button><button data-q="semana" type="button">Esta semana</button><button data-q="hoy" type="button">Hoy</button></div>
-      <div class="grid2" style="margin-top:12px">
-        <div class="field"><label for="rxDesde">Desde</label><input id="rxDesde" type="date"></div>
-        <div class="field"><label for="rxHasta">Hasta</label><input id="rxHasta" type="date"></div>
-      </div>
-      <div class="mant-box" id="rxInfo"></div>
-      <div class="err" id="rxErr"></div>
-      <div class="share-btns"><button class="btn" id="rxDownload" type="button"><span>Descargar Excel</span></button><button class="btn ghost" id="rxCancel" type="button">Cancelar</button></div>
-    </div>
-  </div>
-</div>
-
 <!-- MODAL: cambiar contraseña de un usuario -->
 <div class="modal" id="pwdModal">
   <div class="modal-box">
@@ -5186,6 +4896,32 @@
 <div id="pageBar" aria-hidden="true"></div>
 <div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
 
+<!-- NOVEDADES DE LA VERSIÓN + DESCARGAR LA APP WEB -->
+<div class="modal" id="nvModal">
+  <div class="modal-box" style="max-width:520px">
+    <div class="mh"><h4>Actualización 3.0</h4><button class="x" type="button" aria-label="Cerrar" id="nvClose">Cerrar</button></div>
+    <div class="mb">
+      <div class="nv-head"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="nvAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="nvAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="nvAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="nvAH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#nvAR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#nvAS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#nvAH)"/><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#nvAG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#nvAG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#nvAG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#nvAG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#nvAG)"/><path d="M11 82.5 20 80v20l-9-2.5 3.5-7.5Z" fill="#9b7b29"/><path d="M117 82.5 108 80v20l9-2.5-3.5-7.5Z" fill="#9b7b29"/><rect x="18" y="79" width="92" height="22" rx="2" fill="url(#nvAR)"/><rect x="20" y="81" width="88" height="18" rx="1.2" fill="#0a1f3d"/><path d="M30.47 82.95L36.83 82.95Q38.89 82.95 40.40 83.69Q41.90 84.44 42.71 85.81Q43.53 87.19 43.53 89.08Q43.53 90.97 42.71 92.34Q41.90 93.71 40.40 94.46Q38.89 95.20 36.83 95.20L30.47 95.20L30.47 95.03L30.70 95.03Q31.16 95.03 31.48 94.70Q31.80 94.38 31.82 93.92L31.82 84.23Q31.82 83.77 31.49 83.45Q31.16 83.13 30.70 83.13L30.49 83.13L30.47 82.95M36.62 83.69L34.45 83.69L34.45 94.47L36.62 94.47Q37.88 94.47 38.79 93.81Q39.70 93.15 40.19 91.95Q40.68 90.74 40.68 89.08Q40.68 87.41 40.19 86.20Q39.70 85 38.79 84.34Q37.88 83.69 36.62 83.69M48.71 93.92L48.71 84.23Q48.69 83.77 48.37 83.45Q48.05 83.13 47.59 83.13L47.36 83.13L47.36 82.95L52.68 82.95L52.68 83.13L52.46 83.13Q52 83.13 51.68 83.45Q51.35 83.77 51.34 84.23L51.34 93.92Q51.35 94.38 51.68 94.70Q52 95.03 52.46 95.03L52.68 95.03L52.68 95.20L47.36 95.20L47.36 95.03L47.59 95.03Q48.05 95.03 48.37 94.70Q48.69 94.38 48.71 93.92M57.94 93.92L57.94 84.23Q57.94 83.77 57.60 83.45Q57.27 83.13 56.82 83.13L56.61 83.13L56.59 82.95L62.43 82.95Q63.94 82.95 64.88 83.39Q65.81 83.83 66.27 84.59Q66.74 85.35 66.77 86.31Q66.81 87.20 66.48 87.94Q66.14 88.67 65.57 89.16Q64.99 89.65 64.25 89.87Q63.50 90.09 62.70 89.98Q61.91 89.86 61.16 89.37L61.16 89.20L61.38 89.20Q61.59 89.20 61.93 89.13Q62.28 89.06 62.65 88.87Q63.03 88.67 63.36 88.27Q63.69 87.87 63.87 87.20Q63.94 86.97 63.96 86.69Q63.99 86.40 63.97 86.15Q63.96 85.03 63.37 84.36Q62.78 83.69 61.72 83.69L60.56 83.69L60.56 93.92Q60.58 94.38 60.90 94.70Q61.23 95.03 61.68 95.03L61.91 95.03L61.91 95.20L56.59 95.20L56.59 95.03L56.82 95.03Q57.27 95.03 57.59 94.70Q57.92 94.38 57.94 93.92M77.42 82.70Q79.52 82.70 81.06 83.48Q82.61 84.26 83.46 85.68Q84.31 87.10 84.31 89.08Q84.31 91.03 83.46 92.46Q82.61 93.89 81.06 94.67Q79.52 95.45 77.42 95.45Q75.32 95.45 73.77 94.67Q72.22 93.89 71.38 92.47Q70.54 91.05 70.54 89.08Q70.54 87.12 71.38 85.69Q72.22 84.26 73.77 83.48Q75.32 82.70 77.42 82.70M77.42 94.71Q78.66 94.71 79.55 94.02Q80.44 93.33 80.93 92.07Q81.42 90.81 81.42 89.08Q81.42 87.34 80.93 86.08Q80.44 84.82 79.55 84.13Q78.66 83.44 77.42 83.44Q76.19 83.44 75.29 84.13Q74.39 84.82 73.90 86.08Q73.41 87.34 73.41 89.08Q73.41 90.81 73.90 92.07Q74.39 93.33 75.29 94.02Q76.19 94.71 77.42 94.71M97.89 91.61L98.07 91.61L97.26 95.20L88.20 95.20L88.20 95.03L88.43 95.03Q88.88 95.03 89.20 94.70Q89.53 94.38 89.55 93.92L89.55 84.23Q89.53 83.77 89.20 83.45Q88.88 83.13 88.43 83.13L88.20 83.13L88.20 82.95L93.52 82.95L93.52 83.13L93.29 83.13Q92.84 83.13 92.51 83.45Q92.19 83.77 92.17 84.23L92.17 94.45L94.46 94.45Q95.34 94.45 96 94.11Q96.67 93.77 97.14 93.13Q97.61 92.49 97.89 91.61" transform="translate(0 0.2)" fill="url(#nvAG)"/><path d="M45.24 105.46L47.32 105.46L47.32 105.53L47.20 105.53Q47.04 105.53 46.93 105.63Q46.82 105.73 46.82 105.89L46.82 108.63Q46.82 109.14 46.99 109.51Q47.16 109.89 47.47 110.09Q47.79 110.29 48.22 110.29Q48.66 110.29 48.98 110.10Q49.30 109.91 49.47 109.56Q49.64 109.20 49.64 108.72L49.64 105.89Q49.64 105.73 49.53 105.63Q49.42 105.53 49.26 105.53L49.15 105.53L49.15 105.46L50.66 105.46L50.66 105.53L50.54 105.53Q50.39 105.53 50.27 105.63Q50.16 105.73 50.16 105.89L50.16 108.68Q50.16 109.27 49.91 109.70Q49.67 110.13 49.20 110.37Q48.74 110.60 48.08 110.60Q47.32 110.60 46.79 110.37Q46.27 110.13 46 109.70Q45.74 109.28 45.74 108.69L45.74 105.89Q45.74 105.73 45.63 105.63Q45.52 105.53 45.36 105.53L45.24 105.53M53.06 109.97L53.06 105.99Q53.05 105.80 52.92 105.67Q52.79 105.53 52.60 105.53L52.51 105.53L52.51 105.46L54.98 105.46Q55.30 105.46 55.61 105.53Q55.92 105.60 56.16 105.76Q56.40 105.92 56.55 106.18Q56.69 106.44 56.69 106.82Q56.69 107.12 56.56 107.42Q56.44 107.72 56.18 107.93Q55.92 108.15 55.51 108.19Q55.74 108.26 55.93 108.45Q56.12 108.64 56.24 108.82Q56.25 108.84 56.33 108.95Q56.40 109.07 56.51 109.24Q56.62 109.41 56.75 109.58Q56.87 109.75 56.97 109.88Q57.13 110.08 57.26 110.19Q57.39 110.31 57.53 110.37Q57.68 110.42 57.86 110.43L57.86 110.50L57.16 110.50Q56.77 110.50 56.45 110.43Q56.13 110.36 55.89 110.20Q55.65 110.03 55.47 109.75Q55.41 109.66 55.34 109.53Q55.27 109.40 55.20 109.25Q55.13 109.10 55.06 108.96Q54.99 108.82 54.94 108.70Q54.89 108.58 54.87 108.52Q54.77 108.29 54.65 108.17Q54.52 108.06 54.38 108.04L54.38 107.97L54.60 107.97Q54.80 107.97 54.98 107.89Q55.16 107.81 55.31 107.63Q55.45 107.45 55.51 107.13Q55.52 107.07 55.53 106.98Q55.54 106.89 55.54 106.78Q55.52 106.27 55.28 106.03Q55.04 105.78 54.69 105.78Q54.59 105.77 54.47 105.77Q54.35 105.78 54.26 105.78L54.14 105.78L54.14 109.97Q54.14 110.16 54.28 110.29Q54.41 110.43 54.60 110.43L54.69 110.43L54.69 110.50L52.51 110.50L52.51 110.43L52.60 110.43Q52.79 110.43 52.92 110.29Q53.05 110.16 53.06 109.97M59.72 109.97L59.72 105.99Q59.71 105.80 59.58 105.67Q59.44 105.53 59.26 105.53L59.16 105.53L59.16 105.46L61.35 105.46L61.35 105.53L61.26 105.53Q61.07 105.53 60.94 105.67Q60.80 105.80 60.80 105.99L60.80 109.97Q60.80 110.16 60.94 110.29Q61.07 110.43 61.26 110.43L61.35 110.43L61.35 110.50L59.16 110.50L59.16 110.43L59.26 110.43Q59.44 110.43 59.58 110.29Q59.71 110.16 59.72 109.97M63.83 109.97L63.83 105.99Q63.83 105.80 63.69 105.67Q63.55 105.53 63.36 105.53L63.28 105.53L63.27 105.46L65.68 105.46Q66.29 105.46 66.68 105.64Q67.07 105.82 67.26 106.13Q67.45 106.45 67.46 106.84Q67.48 107.21 67.34 107.51Q67.20 107.81 66.96 108.02Q66.73 108.22 66.42 108.31Q66.11 108.40 65.79 108.35Q65.46 108.30 65.15 108.10L65.15 108.03L65.24 108.03Q65.33 108.03 65.47 108Q65.61 107.97 65.77 107.89Q65.92 107.81 66.06 107.65Q66.19 107.48 66.27 107.21Q66.29 107.12 66.31 107Q66.32 106.88 66.31 106.78Q66.30 106.32 66.06 106.04Q65.82 105.76 65.38 105.76L64.91 105.76L64.91 109.97Q64.91 110.16 65.05 110.29Q65.18 110.43 65.37 110.43L65.46 110.43L65.46 110.50L63.27 110.50L63.27 110.43L63.36 110.43Q63.55 110.43 63.68 110.29Q63.82 110.16 63.83 109.97M72.93 109.97L72.93 105.99Q72.92 105.80 72.79 105.67Q72.65 105.53 72.47 105.53L72.37 105.53L72.37 105.46L74.56 105.46L74.56 105.53L74.47 105.53Q74.28 105.53 74.15 105.67Q74.01 105.80 74.01 105.99L74.01 109.97Q74.01 110.16 74.15 110.29Q74.28 110.43 74.47 110.43L74.56 110.43L74.56 110.50L72.37 110.50L72.37 110.43L72.47 110.43Q72.65 110.43 72.79 110.29Q72.92 110.16 72.93 109.97M77.01 109.97L77.01 105.99Q77.01 105.80 76.87 105.67Q76.74 105.53 76.55 105.53L76.46 105.53L76.46 105.46L78.65 105.46L78.65 105.53L78.55 105.53Q78.37 105.53 78.23 105.67Q78.10 105.80 78.09 105.99L78.09 109.97Q78.10 110.16 78.23 110.29Q78.37 110.43 78.55 110.43L78.65 110.43L78.65 110.50L76.46 110.50L76.46 110.43L76.55 110.43Q76.74 110.43 76.87 110.29Q77.01 110.16 77.01 109.97M81.10 109.97L81.10 105.99Q81.09 105.80 80.96 105.67Q80.83 105.53 80.64 105.53L80.55 105.53L80.55 105.46L82.73 105.46L82.73 105.53L82.64 105.53Q82.45 105.53 82.32 105.67Q82.19 105.80 82.18 105.99L82.18 109.97Q82.19 110.16 82.32 110.29Q82.45 110.43 82.64 110.43L82.73 110.43L82.73 110.50L80.55 110.50L80.55 110.43L80.64 110.43Q80.83 110.43 80.96 110.29Q81.09 110.16 81.10 109.97" fill="#d6b45c" fill-opacity=".9"/></svg><div><b>Control de Abastecimiento</b><span>DIPOL · URIP III La Paz · versión 3.0</span></div></div>
+      <ul class="nv-list">
+        <li>Nuevo inicio de sesión y nuevo logo.</li>
+        <li>Reporte de taller: elija <b>Mantenimiento preventivo</b> o <b>Reparación</b> e indique el <b>propietario del vehículo</b>.</li>
+        <li>Todos los botones de Reportes descargan según el período o rango de fechas elegido.</li>
+        <li>Sección <b>Diagnóstico</b> (super usuario): funcionamiento, seguridad y errores de todos los dispositivos.</li>
+        <li>Más seguridad: los errores se guardan sin correos ni claves y la app solo acepta código autorizado.</li>
+        <li>Ahora puede <b>descargar la app web</b> en su celular o computadora.</li>
+      </ul>
+      <div class="nv-ios hidden" id="nvIos">En iPhone o iPad: toque <b>Compartir</b> (cuadro con flecha) y luego <b>"Agregar a pantalla de inicio"</b>.</div>
+      <div class="share-btns">
+        <button class="btn gold" id="nvInstall" type="button"><span>Descargar la app web</span></button>
+        <button class="btn ghost" id="nvLater" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AVISO: HAY UNA VERSIÓN NUEVA -->
+<div id="updBar" class="hidden" role="status"><span>Hay una nueva versión de la app.</span><button type="button" id="updGo">Actualizar</button><button type="button" class="ghost" id="updLater">Luego</button></div>
+
 <script>
 /* Anti-clickjacking: la app no funciona dentro del marco (iframe) de otra página */
 if(window.self!==window.top){
@@ -5194,6 +4930,51 @@ if(window.self!==window.top){
   throw new Error('La aplicación no puede abrirse dentro de otra página.');
 }
 { const bf=document.getElementById('bootFail'); if(bf) bf.remove(); }
+/* =====================================================================
+   DIAGNÓSTICO: registra los errores de la app para verlos en el botón "Diagnóstico".
+   Se guarda solo en este dispositivo (últimos 60 eventos) y no se envía a ningún lado.
+   ===================================================================== */
+/* Quita del texto correos, tokens, claves largas y parámetros de direcciones antes de guardarlo */
+function diagLimpiar(t){ return String(t||'')
+  .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[correo]')
+  .replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g,'[token]')
+  .replace(/(https?:\/\/[^\s?#]+)[?#][^\s]*/g,'$1')
+  .replace(/\b(?:sb_|sk_|pk_)?[A-Za-z0-9_\-]{32,}\b/g,'[dato]'); }
+const DIAG={ log:[], KEY:'urip_diag_v1', MAX:60, enviados:0, vistos:{},
+  /* Los errores graves se registran también en la auditoría para que el super usuario los vea de todos los dispositivos */
+  reportar(e){ try{ if(!/^(Error|Promesa|Seguridad|Descarga)/.test(e.tipo) || this.enviados>=15 || this.vistos[e.msg]) return;
+    if(!currentUser || typeof auditar!=='function') return;
+    this.vistos[e.msg]=1; this.enviados++;
+    auditar('error_app',{tipo:e.tipo,msg:e.msg.slice(0,300),lugar:e.x||undefined,dispositivo:diagDispositivo(),version:typeof APP_VERSION!=='undefined'?APP_VERSION:''});
+  }catch(_){} },
+  add(tipo,msg,extra){ try{
+    const e={t:new Date().toISOString(),tipo:tipo,msg:diagLimpiar(msg).slice(0,400),x:extra?diagLimpiar(extra).slice(0,300):''};
+    const u=this.log[this.log.length-1]; if(u && u.msg===e.msg && u.tipo===e.tipo){ u.n=(u.n||1)+1; u.t=e.t; } else this.log.push(e);
+    if(this.log.length>this.MAX) this.log.splice(0,this.log.length-this.MAX);
+    localStorage.setItem(this.KEY,JSON.stringify(this.log)); if(typeof diagPintarFab==='function') diagPintarFab();
+    this.reportar(e);
+  }catch(_){} } };
+function diagDispositivo(){ const u=navigator.userAgent;
+  const so=/android/i.test(u)?'Android':/iphone|ipad|ipod/i.test(u)?'iPhone/iPad':/windows/i.test(u)?'Windows':/mac os/i.test(u)?'Mac':/linux/i.test(u)?'Linux':'Otro';
+  const nav=/edg\//i.test(u)?'Edge':/opr\//i.test(u)?'Opera':/samsungbrowser/i.test(u)?'Samsung Internet':/chrome|crios/i.test(u)?'Chrome':/firefox|fxios/i.test(u)?'Firefox':/safari/i.test(u)?'Safari':'Navegador';
+  return so+' · '+nav; }
+try{ DIAG.log=JSON.parse(localStorage.getItem(DIAG.KEY)||'[]')||[]; }catch(_){ DIAG.log=[]; }
+window.addEventListener('error',ev=>{
+  if(ev.target && ev.target!==window && (ev.target.src||ev.target.href)){ DIAG.add('Recurso','No se pudo cargar: '+String(ev.target.src||ev.target.href).split('?')[0]); return; }
+  DIAG.add('Error',ev.message||'Error de JavaScript',(ev.filename?String(ev.filename).split('/').pop():'')+(ev.lineno?':'+ev.lineno:''));
+},true);
+window.addEventListener('unhandledrejection',ev=>{ const r=ev.reason; DIAG.add('Promesa',(r&&(r.message||r.error_description))||String(r)); });
+document.addEventListener('securitypolicyviolation',ev=>{ DIAG.add('Seguridad (CSP)','Bloqueado: '+(ev.blockedURI||'código')+' por '+ev.violatedDirective); });
+window.addEventListener('offline',()=>DIAG.add('Red','Se perdió la conexión a internet'));
+(function(){ const ce=console.error.bind(console);
+  console.error=function(){ try{ DIAG.add('Consola',[].map.call(arguments,a=>a&&a.message?a.message:(typeof a==='object'?JSON.stringify(a):String(a))).join(' ')); }catch(_){} return ce.apply(null,arguments); };
+  if(window.fetch){ const f0=window.fetch.bind(window);
+    window.fetch=function(input,init){ const url=String((input&&input.url)||input||'');
+      const corto=url.replace(/^https?:\/\/[^/]+/,'').split('?')[0].slice(0,120);
+      return f0(input,init).then(r=>{ if(r && r.status>=400 && r.status!==406) DIAG.add(r.status===404?'Aviso':'Servidor','HTTP '+r.status+' en '+corto); return r; },
+        e=>{ DIAG.add('Red','Sin respuesta de '+corto+' ('+((e&&e.message)||'error de red')+')'); throw e; }); };
+  }
+})();
 /* =====================================================================
    CONFIGURACIÓN DE SUPABASE  — pega aquí los datos de tu proyecto
    ===================================================================== */
@@ -5362,15 +5143,18 @@ function limiteMant(v){ const l=(v.limiteMantenimiento!=null?Number(v.limiteMant
   if(grupoDe(v)==='moto' && (l==null || l===MANT_INTERVALO || l===5000)) return MANT_INTERVALO_MOTO;
   return l!=null?l:MANT_INTERVALO; }
 function mantOf(id){ const v=vehById(id); return { limite:limiteMant(v), kmBase:Math.max(Number(v.kmBaseMantenimiento)||0, kmBaseRoster(v)||0) }; }
-async function saveMant(id,obj){ const upd={}; if(obj.limite!=null)upd.limite_mantenimiento=obj.limite; if(obj.kmBase!=null)upd.km_base_mantenimiento=obj.kmBase;
-  const { error }=await sb.from('vehiculos').update(upd).eq('id',id); if(error){toast('No se pudo guardar',true);return;} await loadVehiculos(); }
 /* ---------- Estado "En taller" (columna en_taller; si aún no existe, se guarda en este dispositivo) ---------- */
 const LS_TALLER='urip_taller_v1';
 function tallerLocal(){ try{ return JSON.parse(localStorage.getItem(LS_TALLER)||'{}'); }catch(_){ return {}; } }
-function tallerDe(v){ if(!v || !v.id) return {on:false};
+function tallerDe0(v){ if(!v || !v.id) return {on:false};
   if(v.enTaller!==undefined) return {on:!!v.enTaller, desde:v.tallerDesde, taller:v.tallerNombre};
   const l=tallerLocal()[v.id]; return l?{on:true,desde:l.desde,taller:l.taller,local:true}:{on:false}; }
-const noExisteFn=e=>/PGRST202|could not find|does not exist|schema cache/i.test(((e&&e.message)||'')+' '+((e&&e.code)||''));
+/* El motivo del ingreso (reparación o mantenimiento) viaja en el nombre del taller: "REPARACIÓN · Taller X" */
+const TALLER_REP='REPARACIÓN · ';
+function tallerDe(v){ const r=tallerDe0(v); r.motivo='mantenimiento';
+  if(r.on && /^REPARACI[ÓO]N · /i.test(r.taller||'')){ r.motivo='reparacion'; r.taller=String(r.taller).replace(/^REPARACI[ÓO]N · /i,''); }
+  return r; }
+const tlTxt=t=>t&&t.motivo==='reparacion'?'En reparación':'En mantenimiento';
 async function marcarTaller(v,on,taller){
   const r=await sb.rpc('marcar_taller',{p_vehiculo:String(v.id),p_en_taller:!!on,p_taller:taller||null});
   if(r.error){
@@ -5572,7 +5356,7 @@ function pintarVehiculos(){
     card.innerHTML='<div class="plate">'+plateHTML(v.placa)+'</div>'+
       '<div class="veh-meta"><div class="mk">'+escH(v.marca+' '+v.modelo)+'</div>'+
         '<div class="sub">'+escH(v.tipo+' · '+v.color+' · Año '+(v.anio||'—'))+'</div></div>'+
-      ((mb||v.numeroEquipo||tl.on)?'<div class="veh-spec">'+(tl.on?'<span class="badge-taller">En taller'+(tl.desde?' desde '+fechaLabel(tl.desde):'')+'</span>':'')+mb+(v.numeroEquipo?'<span class="badge-eq">Equipo '+escH(v.numeroEquipo)+'</span>':'')+'</div>':'')+
+      ((mb||v.numeroEquipo||tl.on)?'<div class="veh-spec">'+(tl.on?'<span class="badge-taller">'+tlTxt(tl)+(tl.desde?' desde '+fechaLabel(tl.desde):'')+'</span>':'')+mb+(v.numeroEquipo?'<span class="badge-eq">Equipo '+escH(v.numeroEquipo)+'</span>':'')+'</div>':'')+
       (led?'<div class="veh-spec">'+led+'</div>':'')+
       ((led||tl.on)?'<div class="veh-spec mant-acts">'+botonesMant(v.id,true)+'</div>':'')+
       '<div class="row-actions"><button class="btn sm" data-abast="1"'+(bloq?' disabled title="Vehículo en taller"':'')+'>'+(bloq?'En taller · no disponible':'Abastecer este vehículo')+'</button>'+
@@ -5727,11 +5511,11 @@ function switchAdmin(v){
   if(v==='abast'){ $('#adminView').classList.add('hidden'); renderSelect(); }
   else if(v==='graf'){ $('#adminView').classList.add('hidden'); showStats(); }
   else{ $('#statsSec').classList.add('hidden'); $('#opSelect').classList.add('hidden'); $('#opForm').classList.add('hidden'); $('#adminView').classList.remove('hidden');
-    if(['audit','usr','cfg'].includes(v) && !currentUser.super){ v='rep'; }
+    if(['audit','usr','cfg','diag'].includes(v) && !currentUser.super){ v='rep'; }
     $('#admReportes').classList.toggle('hidden',v!=='rep'); $('#admVehiculos').classList.toggle('hidden',v!=='veh'); $('#admOrden').classList.toggle('hidden',v!=='orden');
-    $('#admAuditoria').classList.toggle('hidden',v!=='audit'); $('#admUsuarios').classList.toggle('hidden',v!=='usr'); $('#admConfig').classList.toggle('hidden',v!=='cfg');
+    $('#admAuditoria').classList.toggle('hidden',v!=='audit'); $('#admUsuarios').classList.toggle('hidden',v!=='usr'); $('#admConfig').classList.toggle('hidden',v!=='cfg'); $('#admDiag').classList.toggle('hidden',v!=='diag');
     if(v==='rep')refreshAdmin(); else if(v==='orden')refreshOrdenes(); else if(v==='audit') cargarAuditoria();
-    else if(v==='usr') cargarUsuarios(); else if(v==='cfg') abrirConfig(); else renderAdmVehGrid(); }
+    else if(v==='diag') diagRevisar(); else if(v==='usr') cargarUsuarios(); else if(v==='cfg') abrirConfig(); else renderAdmVehGrid(); }
   actualizarMigas();
 }
 $('#periodSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;period=b.dataset.p;
@@ -5741,20 +5525,12 @@ $('#periodSeg').addEventListener('click',e=>{const b=e.target.closest('button');
   $('#fromWrap').classList.toggle('hidden',!rango);
   $('#toWrap').classList.toggle('hidden',!rango);
   if(rango){ const t=toDateStr(new Date()); if(!$('#toDate').value)$('#toDate').value=t; if(!$('#fromDate').value)$('#fromDate').value=t; }
-  updatePdfBtnLabel();refreshAdmin();});
+  refreshAdmin();});
 $('#fromDate').addEventListener('change',refreshAdmin);
 $('#toDate').addEventListener('change',refreshAdmin);
-function updatePdfBtnLabel(){
-  const btn=$('#dailyPdfBtn'); if(!btn)return;
-  const t = period==='dia' ? 'Compartir reporte del día (Excel)'
-          : period==='semana' ? 'Compartir reporte semanal (Excel)'
-          : period==='rango' ? 'Compartir reporte del rango (Excel)'
-          : 'Compartir reporte mensual (Excel)';
-  btn.textContent=t;
-}
 $('#refDate').addEventListener('change',refreshAdmin);
-$('#downloadBtn').addEventListener('click',downloadExcel);
-$('#downloadPdfBtn').addEventListener('click',downloadPDF);
+$('#downloadBtn').addEventListener('click',e=>conBoton(e.currentTarget,downloadExcel));
+$('#downloadPdfBtn').addEventListener('click',e=>conBoton(e.currentTarget,downloadPDF));
 
 function rangeFor(period,refStr){
   const ref=refStr?new Date(refStr+'T12:00:00'):new Date(); let start,end,label,fname;
@@ -5779,6 +5555,7 @@ function rangeFor(period,refStr){
 async function filteredRecords(){ const {start,end}=rangeFor(period,$('#refDate').value); const all=await loadAll();
   return all.filter(r=>{const d=new Date(r.fecha);return d>=start&&d<=end;}); }
 async function refreshAdmin(){
+  pintarDlRange();
   const recs=await filteredRecords(); const body=$('#admBody'); body.innerHTML=''; let tLps=0,tLts=0;
   recs.forEach(r=>{ tLps+=Number(r.lempiras||0); tLts+=Number(r.litros||0); const c=vehChars(r);
     const tr=document.createElement('tr');
@@ -6714,7 +6491,7 @@ async function renderAdmVehGrid(){
         'Último mantenimiento: <b>'+fmtKm(st.kmBase)+' km</b> · Próximo: <b>'+fmtKm(st.proximo)+' km</b><br>'+
         'Alerta a los '+fmtKm(Math.max(0,st.proximo-MANT_AVISO))+' km · Intervalo: '+fmtKm(st.limite)+' km'+
         (fr?'<br>Frenos: último <b>'+fmtKm(fr.kmBase)+' km</b> · próximo <b>'+fmtKm(fr.proximo)+' km</b> · '+(fr.restante>=0?'faltan '+fmtKm(fr.restante):'vencido por '+fmtKm(Math.abs(fr.restante)))+' km':'')+
-        (tl.on?'<br><span class="badge-taller">En taller'+(tl.desde?' desde '+fechaLabel(tl.desde):'')+(tl.taller?' · '+escH(tl.taller):'')+'</span>':'')+
+        (tl.on?'<br><span class="badge-taller">'+tlTxt(tl)+(tl.desde?' desde '+fechaLabel(tl.desde):'')+(tl.taller?' · '+escH(tl.taller):'')+'</span>':'')+
         '<div class="mant-ctrls">'+
           '<label class="mc-l">Preventivo cada<select data-lim="'+escH(v.id)+'">'+opcionesKm(MANT_OPCIONES,st.limite)+'</select></label>'+
           '<label class="mc-l">Frenos cada<select data-fren="'+escH(v.id)+'"><option value="0"'+(fr?'':' selected')+'>No aplica</option>'+opcionesKm([FRENOS_INTERVALO,2000,3000,4000,5000],fr?fr.limite:null)+'</select></label>'+
@@ -6809,7 +6586,7 @@ function renderMantAlerts(kmMap){
   const nAl=items.reduce((s,x)=>s+x.tipos.length,0), nVenc=items.reduce((s,x)=>s+x.tipos.filter(t=>t[1].estado==='vencido').length,0), nTal=items.filter(x=>x.t.on).length;
   box.innerHTML=items.map(x=>{ const v=x.v;
     const chips=x.tipos.map(([n,st])=>ledMantHTML(st,n)).join('')+
-      (x.t.on?'<span class="badge-taller">En taller'+(x.t.desde?' desde '+fechaLabel(x.t.desde):'')+'</span>':'');
+      (x.t.on?'<span class="badge-taller">'+tlTxt(x.t)+(x.t.desde?' desde '+fechaLabel(x.t.desde):'')+'</span>':'');
     return '<div class="ma-item '+(x.venc?'vencido':(x.t.on&&!x.tipos.length?'taller':'proximo'))+'">'+
       '<div class="ma-txt"><b>'+escH(v.marca+' '+v.modelo)+' · '+escH(v.placa)+'</b>'+
       '<span>Km actual '+fmtKm(x.p.cur)+(x.t.on&&x.t.taller?' · '+escH(x.t.taller):'')+'</span></div>'+
@@ -6855,7 +6632,7 @@ function renderOdo(){
   el.innerHTML='<div class="odo-top"><span class="odo-lbl">Odómetro · kilometraje actual</span>'+ledMantHTML(st)+'</div>'+
     '<div class="odo-read"><span class="odo-digits">'+digits.map((d,i)=>'<span'+(i===digits.length-1?' class="last"':'')+'>'+d+'</span>').join('')+'</span><span class="odo-unit">KM</span>'+
       '<span class="odo-acts"><button class="btn sm teal odo-rep" type="button" id="odoCita">Gestionar cita</button>'+
-      '<button class="btn sm gold odo-rep" type="button" id="odoRep">'+(tallerDe(selectedVeh).on?'Reportar salida de mantenimiento':'Reportar entrada a mantenimiento')+'</button></span></div>'+
+      '<button class="btn sm gold odo-rep" type="button" id="odoRep">'+(tallerDe(selectedVeh).on?(tallerDe(selectedVeh).motivo==='reparacion'?'Reportar salida de reparación':'Reportar salida de mantenimiento'):'Reportar entrada a taller')+'</button></span></div>'+
     '<div class="odo-src">'+(useTyped?'Según el kilometraje que está escribiendo':(base!=null?(kmBaseRoster(selectedVeh)===base?'Kilometraje registrado de la unidad':'Según el último abastecimiento registrado'):'Sin abastecimientos registrados'))+'</div>'+
     '<div class="odo-grid"><div class="odo-cell"><small>Próximo mantenimiento</small><b>'+fmtKm(st.proximo)+' km</b></div>'+
     '<div class="odo-cell"><small>'+(st.restante>=0?'Faltan':'Vencido por')+'</small><b class="odo-count" id="odoCount">'+fmtKm(Math.abs(odoShown==null?st.restante:odoShown))+' km</b></div>'+
@@ -6875,93 +6652,137 @@ function animarCuenta(target){
   odoRaf=requestAnimationFrame(step);
 }
 
-/* ---------- Reporte de mantenimiento preventivo ---------- */
-let mrVeh=null, mrSt=null, mrFr=null, mrModo='salida';
-const mrTipo=()=>(mrModo==='salida' && mrFr)?$('#mrTipo').value:'preventivo';
+/* ---------- Reporte de taller: entrada / salida de MANTENIMIENTO o de REPARACIÓN ----------
+   Mantenimiento preventivo: servicio programado por kilometraje; la salida reinicia el conteo.
+   Reparación: falla, daño o avería; la salida NO cambia el conteo del mantenimiento. */
+let mrVeh=null, mrSt=null, mrFr=null, mrModo='salida', mrMotivo='mantenimiento';
+const mrTipo=()=>(mrModo==='salida' && mrMotivo==='mantenimiento' && mrFr)?$('#mrTipo').value:'preventivo';
 const TIPO_TXT={preventivo:'preventivo',frenos:'de frenos',ambos:'preventivo y de frenos'};
 const LS_MANT='urip_mant_v1';
 function lsGet(){ try{ return JSON.parse(localStorage.getItem(LS_MANT)||'{}'); }catch(_){ return {}; } }
 function lsSet(o){ try{ localStorage.setItem(LS_MANT, JSON.stringify(o)); }catch(_){} }
+/* Propietario sugerido: el último usado para el vehículo; si no, orgánico → Secretaría de Seguridad, rentado → propietario configurado */
+function mrPropDefault(v){ const mem=lsGet(); if(mem.prop && mem.prop[v.id]) return mem.prop[v.id];
+  try{ return rxEsOrganico(v)?REP_ARR_ORG:MANT_PROPIETARIO; }catch(_){ return MANT_PROPIETARIO; } }
+function mrPropOpciones(){ const mem=lsGet(), set=[];
+  [].concat(mem.props||[],[MANT_PROPIETARIO,REP_ARR_RENT,REP_ARR_ORG,'INGLOSA']).forEach(x=>{ x=String(x||'').trim(); if(x && set.indexOf(x)<0) set.push(x); });
+  return set; }
+function mrBtnTxt(){ return mrModo==='entrada'?'Compartir entrada por WhatsApp':'Guardar y compartir por WhatsApp'; }
+function mrAplicarModo(){
+  const ent=mrModo==='entrada', rep=mrMotivo==='reparacion';
+  [...$('#mrMotivo').children].forEach(b=>{ const on=b.dataset.m===mrMotivo; b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false'); });
+  $('#mrTitle').textContent=(ent?'Reportar entrada a ':'Reportar salida de ')+(rep?'reparación':'mantenimiento');
+  $('#mrKmLbl').textContent=ent?'Kilometraje de entrada al taller':(rep?'Kilometraje de salida del taller':'Kilometraje del mantenimiento');
+  $('#mrDescLbl').textContent=ent?(rep?'Falla o daño que presenta el vehículo':'Trabajos solicitados / motivo de ingreso (opcional)'):(rep?'Reparaciones realizadas':'Descripción de cambios en el mantenimiento');
+  $('#mrDescReq').classList.toggle('hidden',ent && !rep);
+  $('#mrNext').classList.toggle('hidden',ent);
+  $('#mrTipoWrap').classList.toggle('hidden',ent || rep || !mrFr);
+  $('#mrSend').querySelector('span').textContent=mrBtnTxt();
+  mrPreview();
+}
 async function openMantReport(id,modo){
   const v=vehById(id); if(!v || !v.id) return; mrVeh=v;
-  mrModo = modo==='entrada'?'entrada':(modo==='salida'?'salida':(tallerDe(v).on?'salida':'entrada'));
-  const ent=mrModo==='entrada';
-  $('#mrTitle').textContent=ent?'Reportar entrada a mantenimiento':'Reportar salida de mantenimiento';
-  $('#mrKmLbl').textContent=ent?'Kilometraje de entrada al taller':'Kilometraje del mantenimiento';
-  $('#mrDescLbl').textContent=ent?'Trabajos solicitados / motivo de ingreso (opcional)':'Descripción de cambios en el mantenimiento';
-  $('#mrDescReq').classList.toggle('hidden',ent);
-  $('#mrNext').classList.toggle('hidden',ent);
-  $('#mrSend').querySelector('span').textContent=mrBtnTxt();
+  const tl=tallerDe(v);
+  mrModo = modo==='entrada'?'entrada':(modo==='salida'?'salida':(tl.on?'salida':'entrada'));
+  mrMotivo = mrModo==='salida' ? (tl.motivo||'mantenimiento') : 'mantenimiento';
   let kmMap={}; try{ kmMap=await kmActualMap(); }catch(_){}
   mrSt=mantStatus(id, kmMap[id]); mrFr=frenosStatus(id, kmMap[id]);
-  $('#mrTipoWrap').classList.toggle('hidden', ent || !mrFr);
   $('#mrTipo').value = (mrFr && mrFr.estado!=='ok' && mrSt.estado==='ok') ? 'frenos' : (mrFr && mrFr.estado!=='ok' ? 'ambos' : 'preventivo');
   const mem=lsGet();
   $('#mrPlate').innerHTML=plateHTML(v.placa);
   $('#mrMk').textContent=v.marca+' '+v.modelo;
   $('#mrSub').textContent='Km actual '+fmtKm(mrSt.cur)+' · Último mantenimiento '+fmtKm(mrSt.kmBase)+' km'+(mrFr?' · Últimos frenos '+fmtKm(mrFr.kmBase)+' km':'');
   $('#mrKm').value=Math.round(mrSt.cur)||'';
-  $('#mrTaller').value=(mem.taller&&mem.taller[id])||'';
+  $('#mrTaller').value=(mrModo==='salida' && tl.taller) ? tl.taller : ((mem.taller&&mem.taller[id])||'');
   $('#mrCond').value=(mem.cond&&mem.cond[id])||'';
+  $('#mrProp').value=mrPropDefault(v);
+  $('#mrProps').innerHTML=mrPropOpciones().map(t=>'<option value="'+escH(t)+'">').join('');
   $('#mrDesc').value='';
   $('#mrTalleres').innerHTML=(mem.talleres||[]).map(t=>'<option value="'+escH(t)+'">').join('');
   $('#mrErr').textContent=''; $('#mrOpen').classList.add('hidden'); $('#mrSend').classList.remove('hidden');
-  mrPreview(); $('#mrModal').classList.add('show');
+  mrAplicarModo(); $('#mrModal').classList.add('show');
 }
 function fechaDiaCorta(d){ const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   return dias[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(); }
 function lineasDesc(desc){ return String(desc||'').split(/\r?\n/).map(x=>x.replace(/^[\s\-•*·]+/,'').trim()).filter(Boolean); }
-function msgReporteMant(v,km,taller,cond,limite,desc,tipo,limFr){
-  const d=new Date(); const prox=km+limite; tipo=tipo||'preventivo'; const tt=TIPO_TXT[tipo]||'preventivo';
+/* Partes comunes de los mensajes */
+function mrEncabezado(d){ return ['*República de Honduras*','*Secretaría de Seguridad*','*Dirección General Policía Nacional*','*DIPOL-URIP-III*','','*'+fechaDiaCorta(d)+'*','']; }
+function mrCaract(v,cond){
   const items=[['Marca',v.marca],['Tipo',v.tipo],['Modelo',v.modelo],['Color',v.color],['Año',v.anio],['Placas',v.placa],
     ['Motor',v.motor],['Chasis',v.chasis],['Número de equipo',v.numeroEquipo],['Conductor',cond]]
     .filter(x=>x[1]!=null && String(x[1]).trim()!=='' && String(x[1]).trim()!=='—');
-  return ['*República de Honduras*','*Secretaría de Seguridad*','*Dirección General Policía Nacional*','*DIPOL-URIP-III*','',
-    '*'+fechaDiaCorta(d)+'*','',
+  return items.map((x,i)=>(i+1)+'. '+x[0]+': '+x[1]); }
+const mrPropLinea=prop=>'Dicho vehículo es propiedad de *'+(String(prop||'').trim()||MANT_PROPIETARIO)+'* y está asignado a '+MANT_ASIGNADO+'.';
+const mrCierre=()=>['Sin más que informar','','Respetuosamente','',...MANT_FIRMA.map(x=>'*'+x+'*')];
+const mrHora=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function msgReporteMant(v,km,taller,cond,limite,desc,tipo,limFr,prop){
+  const d=new Date(); const prox=km+limite; tipo=tipo||'preventivo'; const tt=TIPO_TXT[tipo]||'preventivo';
+  return [...mrEncabezado(d),
     '*Mantenimiento '+tt+' de vehículo asignado a la URIP-III*','',
     saludoHora(d)+' señor, con todo respeto le reporto que el día de hoy se le realizó mantenimiento '+tt+' al vehículo con las siguientes características:','',
-    ...items.map((x,i)=>(i+1)+'. '+x[0]+': '+x[1]),'',
-    'Dicho vehículo es propiedad de '+MANT_PROPIETARIO+' y está asignado a '+MANT_ASIGNADO+'.','',
+    ...mrCaract(v,cond),'',
+    mrPropLinea(prop),'',
     'Mantenimiento realizado a los *'+fmtKm(km)+' kilómetros*'+(taller?' en '+taller:'')+'.','',
     ...(lineasDesc(desc).length?['*Descripción de cambios en el mantenimiento:*',...lineasDesc(desc).map(x=>'• '+x),'']:[]),
     '*NOTA:*',
     ...(tipo!=='frenos'?['• El próximo mantenimiento preventivo se le realizará a los *'+fmtKm(prox)+' kilómetros*.']:[]),
     ...(tipo!=='preventivo' && limFr?['• El próximo cambio de frenos se le realizará a los *'+fmtKm(km+limFr)+' kilómetros*.']:[]),'',
-    'Sin más que informar','','Respetuosamente','',
-    ...MANT_FIRMA.map(x=>'*'+x+'*')].join('\n');
+    ...mrCierre()].join('\n');
 }
-function mrBtnTxt(){ return mrModo==='entrada'?'Compartir entrada por WhatsApp':'Guardar y compartir por WhatsApp'; }
-function msgEntradaMant(v,km,taller,cond,desc){
+function msgEntradaTaller(v,km,taller,cond,desc,prop,motivo){
+  const d=new Date(), rep=motivo==='reparacion';
+  return [...mrEncabezado(d),
+    rep?'*Ingreso a reparación de vehículo asignado a la URIP-III*':'*Entrada a mantenimiento preventivo de vehículo asignado a la URIP-III*','',
+    saludoHora(d)+' señor, con todo respeto le reporto que el día de hoy ingresó a '+(rep?'reparación':'mantenimiento preventivo')+' el vehículo con las siguientes características:','',
+    ...mrCaract(v,cond),'',
+    mrPropLinea(prop),'',
+    'Ingresó'+(taller?' a '+taller:' al taller')+' con *'+fmtKm(km)+' kilómetros*, hora '+mrHora(d)+'.','',
+    ...(lineasDesc(desc).length?[rep?'*Falla o daño reportado:*':'*Trabajos solicitados:*',...lineasDesc(desc).map(x=>'• '+x),'']:[]),
+    '*NOTA:*','• Se informará la salida del vehículo al finalizar '+(rep?'la reparación':'el mantenimiento')+'.','',
+    ...mrCierre()].join('\n');
+}
+function msgSalidaRep(v,km,taller,cond,desc,prop){
   const d=new Date();
-  const items=[['Marca',v.marca],['Tipo',v.tipo],['Modelo',v.modelo],['Color',v.color],['Año',v.anio],['Placas',v.placa],
-    ['Motor',v.motor],['Chasis',v.chasis],['Número de equipo',v.numeroEquipo],['Conductor',cond]]
-    .filter(x=>x[1]!=null && String(x[1]).trim()!=='' && String(x[1]).trim()!=='—');
-  return ['*República de Honduras*','*Secretaría de Seguridad*','*Dirección General Policía Nacional*','*DIPOL-URIP-III*','',
-    '*'+fechaDiaCorta(d)+'*','',
-    '*Entrada a mantenimiento preventivo de vehículo asignado a la URIP-III*','',
-    saludoHora(d)+' señor, con todo respeto le reporto que el día de hoy ingresó a mantenimiento preventivo el vehículo con las siguientes características:','',
-    ...items.map((x,i)=>(i+1)+'. '+x[0]+': '+x[1]),'',
-    'Dicho vehículo es propiedad de '+MANT_PROPIETARIO+' y está asignado a '+MANT_ASIGNADO+'.','',
-    'Ingresó'+(taller?' a '+taller:' al taller')+' con *'+fmtKm(km)+' kilómetros*, hora '+pad(d.getHours())+':'+pad(d.getMinutes())+'.','',
-    ...(lineasDesc(desc).length?['*Trabajos solicitados:*',...lineasDesc(desc).map(x=>'• '+x),'']:[]),
-    '*NOTA:*','• Se informará la salida del vehículo al finalizar el mantenimiento.','',
-    'Sin más que informar','','Respetuosamente','',
-    ...MANT_FIRMA.map(x=>'*'+x+'*')].join('\n');
+  return [...mrEncabezado(d),
+    '*Salida de reparación de vehículo asignado a la URIP-III*','',
+    saludoHora(d)+' señor, con todo respeto le reporto que el día de hoy salió de reparación el vehículo con las siguientes características:','',
+    ...mrCaract(v,cond),'',
+    mrPropLinea(prop),'',
+    'Salió'+(taller?' de '+taller:' del taller')+' con *'+fmtKm(km)+' kilómetros*, hora '+mrHora(d)+'.','',
+    ...(lineasDesc(desc).length?['*Reparaciones realizadas:*',...lineasDesc(desc).map(x=>'• '+x),'']:[]),
+    '*NOTA:*','• El vehículo queda nuevamente operativo.',
+    '• El próximo mantenimiento preventivo se mantiene a los *'+fmtKm(mrSt?mrSt.proximo:0)+' kilómetros*.','',
+    ...mrCierre()].join('\n');
 }
 function mrPreview(){
   if(!mrVeh) return; const km=parseFloat($('#mrKm').value); const k=isNaN(km)?0:km;
-  if(mrModo==='entrada'){ $('#mrPrev').textContent=msgEntradaMant(mrVeh,k,$('#mrTaller').value.trim(),$('#mrCond').value.trim(),$('#mrDesc').value); return; }
+  const taller=$('#mrTaller').value.trim(), cond=$('#mrCond').value.trim(), desc=$('#mrDesc').value, prop=$('#mrProp').value.trim();
+  if(mrModo==='entrada'){ $('#mrPrev').textContent=msgEntradaTaller(mrVeh,k,taller,cond,desc,prop,mrMotivo); return; }
+  if(mrMotivo==='reparacion'){
+    $('#mrNext').innerHTML='Esta salida <b>no reinicia</b> el conteo del mantenimiento preventivo. Próximo preventivo: <b>'+fmtKm(mrSt.proximo)+' km</b>.';
+    $('#mrPrev').textContent=msgSalidaRep(mrVeh,k,taller,cond,desc,prop); return; }
   const tp=mrTipo(), nx=[];
   if(tp!=='frenos') nx.push('Próximo preventivo: <b>'+fmtKm(k+mrSt.limite)+' km</b> (alerta a los '+fmtKm(k+mrSt.limite-MANT_AVISO)+' km)');
   if(tp!=='preventivo' && mrFr) nx.push('Próximos frenos: <b>'+fmtKm(k+mrFr.limite)+' km</b>');
   $('#mrNext').innerHTML=nx.join('<br>')+'.';
-  $('#mrPrev').textContent=msgReporteMant(mrVeh,k,$('#mrTaller').value.trim(),$('#mrCond').value.trim(),mrSt.limite,$('#mrDesc').value,tp,mrFr&&mrFr.limite);
+  $('#mrPrev').textContent=msgReporteMant(mrVeh,k,taller,cond,mrSt.limite,desc,tp,mrFr&&mrFr.limite,prop);
 }
-['#mrKm','#mrTaller','#mrCond','#mrDesc','#mrTipo'].forEach(id=>$(id).addEventListener('input',()=>{ $('#mrErr').textContent=''; mrPreview(); }));
+['#mrKm','#mrTaller','#mrCond','#mrDesc','#mrTipo','#mrProp'].forEach(id=>$(id).addEventListener('input',()=>{ $('#mrErr').textContent=''; mrPreview(); }));
 $('#mrTipo').addEventListener('change',()=>{ $('#mrErr').textContent=''; mrPreview(); });
+$('#mrMotivo').addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(!b) return; mrMotivo=b.dataset.m; $('#mrErr').textContent=''; mrAplicarModo(); });
 function cerrarMR(){ $('#mrModal').classList.remove('show'); }
 $('#mrClose').addEventListener('click',cerrarMR); $('#mrCancel').addEventListener('click',cerrarMR);
 $('#mrOpen').addEventListener('click',()=>setTimeout(cerrarMR,300));
+function mrRecordar(taller,cond,prop){
+  const m=lsGet(); m.taller=m.taller||{}; m.cond=m.cond||{}; m.prop=m.prop||{};
+  m.taller[mrVeh.id]=taller; if(cond) m.cond[mrVeh.id]=cond; if(prop){ m.prop[mrVeh.id]=prop; m.props=[prop].concat((m.props||[]).filter(t=>t!==prop)).slice(0,8); }
+  m.talleres=[taller].concat((m.talleres||[]).filter(t=>t!==taller)).slice(0,8); lsSet(m);
+}
+function mrMostrarWA(msg,okTxt){
+  if(abrirWhatsApp(msg)){ if(okTxt) toast(okTxt); cerrarMR(); return; }
+  $('#mrOpen').href='https://wa.me/?text='+encodeURIComponent(msg); $('#mrOpen').classList.remove('hidden'); $('#mrSend').classList.add('hidden');
+  const err=$('#mrErr'); err.style.color='var(--ink-2)'; err.textContent='Datos guardados. Pulse el botón verde para enviar el reporte por WhatsApp.'; setTimeout(()=>err.style.color='',4000);
+}
 
 /* Guarda el km del mantenimiento. Usa la función segura "registrar_mantenimiento" de Supabase
    (permite que cualquier usuario reporte y guarda el historial); si no existe, actualiza directo. */
@@ -6998,35 +6819,56 @@ function refrescarVistasMant(){
 }
 $('#mrSend').addEventListener('click',async()=>{
   const err=$('#mrErr'); err.textContent='';
-  const km=numRango($('#mrKm').value,1,KM_MAX), taller=limpiarTxt($('#mrTaller').value,60), cond=limpiarTxt($('#mrCond').value,60), desc=lineasDesc($('#mrDesc').value).slice(0,30).map(x=>x.slice(0,200)).join('\n');
-  if(isNaN(km)){ err.textContent=mrModo==='entrada'?'Escriba el kilometraje con que el vehículo entra al taller.':'Escriba el kilometraje en que se realizó el mantenimiento.'; $('#mrKm').focus(); return; }
+  const km=numRango($('#mrKm').value,1,KM_MAX), taller=limpiarTxt($('#mrTaller').value,60), cond=limpiarTxt($('#mrCond').value,60),
+        prop=limpiarTxt($('#mrProp').value,80), desc=lineasDesc($('#mrDesc').value).slice(0,30).map(x=>x.slice(0,200)).join('\n');
+  const rep=mrMotivo==='reparacion';
+  if(isNaN(km)){ err.textContent=mrModo==='entrada'?'Escriba el kilometraje con que el vehículo entra al taller.':(rep?'Escriba el kilometraje con que el vehículo sale del taller.':'Escriba el kilometraje en que se realizó el mantenimiento.'); $('#mrKm').focus(); return; }
+  if(!taller){ err.textContent=mrModo==='entrada'?'Escriba el taller o lugar donde ingresa el vehículo.':'Escriba el taller o lugar donde se atendió el vehículo.'; $('#mrTaller').focus(); return; }
+  if(!prop){ err.textContent='Escriba de quién es propiedad el vehículo.'; $('#mrProp').focus(); return; }
+  const btn=$('#mrSend');
+  const ocupado=on=>{ btn.disabled=on; btn.classList.toggle('loading',on); btn.querySelector('span').textContent=on?'Guardando…':mrBtnTxt(); };
+
+  /* ----- ENTRADA (mantenimiento o reparación) ----- */
   if(mrModo==='entrada'){
-    if(!taller){ err.textContent='Escriba el taller o lugar donde ingresa el vehículo.'; $('#mrTaller').focus(); return; }
-    const msgE=msgEntradaMant(mrVeh,km,taller,cond,desc);
-    const memE=lsGet(); memE.taller=memE.taller||{}; memE.cond=memE.cond||{}; memE.taller[mrVeh.id]=taller; if(cond) memE.cond[mrVeh.id]=cond;
-    memE.talleres=[taller].concat((memE.talleres||[]).filter(t=>t!==taller)).slice(0,8); lsSet(memE);
-    const bE=$('#mrSend'); bE.disabled=true; bE.classList.add('loading');
-    let modoT='ok';
-    try{ modoT=await marcarTaller(mrVeh,true,taller); }
+    if(rep && !desc){ err.textContent='Describa la falla o el daño que presenta el vehículo.'; $('#mrDesc').focus(); return; }
+    const msgE=msgEntradaTaller(mrVeh,km,taller,cond,desc,prop,mrMotivo);
+    mrRecordar(taller,cond,prop);
+    let modoT='ok'; ocupado(true);
+    try{ modoT=await marcarTaller(mrVeh,true,(rep?TALLER_REP:'')+taller); }
     catch(e){ err.textContent='No se pudo marcar el vehículo en taller: '+((e&&e.message)||'sin conexión'); return; }
-    finally{ bE.disabled=false; bE.classList.remove('loading'); }
-    auditar('mant_entrada',{vehiculo:mrVeh.placa,km:km,taller:taller});
+    finally{ ocupado(false); }
+    auditar('mant_entrada',{vehiculo:mrVeh.placa,km:km,taller:taller,motivo:rep?'reparacion':'mantenimiento',propietario:prop});
     refrescarVistasMant();
     if(modoT==='local') toast('Marcado "En taller" solo en este dispositivo. Ejecute mantenimiento_frenos_taller.sql para compartirlo con todos.',true);
-    if(abrirWhatsApp(msgE)){ toast('Entrada a mantenimiento lista para enviar'); cerrarMR(); }
-    else { $('#mrOpen').href='https://wa.me/?text='+encodeURIComponent(msgE); $('#mrOpen').classList.remove('hidden'); $('#mrSend').classList.add('hidden'); }
+    mrMostrarWA(msgE, rep?'Ingreso a reparación listo para enviar':'Entrada a mantenimiento lista para enviar');
     return;
   }
+
+  /* ----- SALIDA DE REPARACIÓN: no cambia el conteo del mantenimiento ----- */
+  if(rep){
+    if(!desc){ err.textContent='Escriba las reparaciones realizadas al vehículo.'; $('#mrDesc').focus(); return; }
+    if(!confirm('¿Registrar la salida de reparación de '+mrVeh.placa+' con '+fmtKm(km)+' km?\n\nEl vehículo dejará de estar "En taller". El conteo del mantenimiento preventivo no cambia.')) return;
+    const msgR=msgSalidaRep(mrVeh,km,taller,cond,desc,prop);
+    ocupado(true);
+    try{ await marcarTaller(mrVeh,false); }
+    catch(e){ err.textContent='No se pudo registrar la salida: '+((e&&e.message)||'sin conexión'); return; }
+    finally{ ocupado(false); }
+    mrRecordar(taller,cond,prop);
+    auditar('rep_salida',{vehiculo:mrVeh.placa,km:km,taller:taller,propietario:prop});
+    refrescarVistasMant();
+    mrMostrarWA(msgR,'Salida de reparación registrada');
+    return;
+  }
+
+  /* ----- SALIDA DE MANTENIMIENTO: reinicia el conteo ----- */
   const tp=mrTipo();
   if(tp!=='frenos' && km<mrSt.kmBase){ err.textContent='El kilometraje no puede ser menor que el del último mantenimiento ('+fmtKm(mrSt.kmBase)+' km).'; return; }
   if(tp!=='preventivo' && mrFr && km<mrFr.kmBase){ err.textContent='El kilometraje no puede ser menor que el del último cambio de frenos ('+fmtKm(mrFr.kmBase)+' km).'; return; }
-  if(!taller){ err.textContent='Escriba el taller o lugar donde se realizó el mantenimiento.'; $('#mrTaller').focus(); return; }
   if(!desc){ err.textContent='Escriba la descripción de los cambios realizados en el mantenimiento.'; $('#mrDesc').focus(); return; }
   if(km>mrSt.cur+MANT_INTERVALO && !confirm('El kilometraje '+fmtKm(km)+' es mucho mayor que el actual ('+fmtKm(mrSt.cur)+'). ¿Es correcto?')) return;
   if(!confirm('¿Registrar la salida de mantenimiento '+TIPO_TXT[tp]+' de '+mrVeh.placa+' a los '+fmtKm(km)+' km?\n\nEl conteo del próximo mantenimiento se reiniciará desde ese kilometraje y el vehículo dejará de estar "En taller".')) return;
-  const msg=msgReporteMant(mrVeh,km,taller,cond,mrSt.limite,desc,tp,mrFr&&mrFr.limite);
-  const url='https://wa.me/?text='+encodeURIComponent(msg);
-  const btn=$('#mrSend'); btn.disabled=true; btn.classList.add('loading'); btn.querySelector('span').textContent='Guardando…';
+  const msg=msgReporteMant(mrVeh,km,taller,cond,mrSt.limite,desc,tp,mrFr&&mrFr.limite,prop);
+  ocupado(true);
   try{
     if(tp!=='frenos') await registrarMantenimiento(mrVeh,km,taller,cond,desc);
     if(tp!=='preventivo') await registrarFrenos(mrVeh,km,taller,cond,desc);
@@ -7038,14 +6880,10 @@ $('#mrSend').addEventListener('click',async()=>{
       ? 'Su usuario no tiene permiso para actualizar el mantenimiento. Pida a un administrador que lo registre o que active la función "registrar_mantenimiento" en Supabase.'
       : 'No se pudo guardar el mantenimiento: '+((e&&e.message)||'sin conexión');
     return;
-  }finally{ btn.disabled=false; btn.classList.remove('loading'); btn.querySelector('span').textContent=mrBtnTxt(); }
-  const mem=lsGet(); mem.taller=mem.taller||{}; mem.cond=mem.cond||{}; mem.taller[mrVeh.id]=taller; if(cond) mem.cond[mrVeh.id]=cond;
-  mem.talleres=[taller].concat((mem.talleres||[]).filter(t=>t!==taller)).slice(0,8); lsSet(mem);
+  }finally{ ocupado(false); }
+  mrRecordar(taller,cond,prop);
   toast(tp==='frenos'?'Cambio de frenos registrado. Próximo a los '+fmtKm(km+(mrFr?mrFr.limite:0))+' km':'Mantenimiento registrado. Próximo a los '+fmtKm(km+mrSt.limite)+' km');
-  if(abrirWhatsApp(msg)){ cerrarMR(); }
-  else { $('#mrOpen').href=url; $('#mrOpen').classList.remove('hidden'); $('#mrSend').classList.add('hidden');
-    err.style.color='var(--ink-2)'; err.textContent='Mantenimiento guardado. Pulse el botón verde para enviar el reporte por WhatsApp.'; setTimeout(()=>err.style.color='',4000); }
-  /* Refrescar vistas */
+  mrMostrarWA(msg);
   refrescarVistasMant();
 });
 
@@ -7094,11 +6932,9 @@ cargarPrecios();
 /* Aviso de mantenimiento en la pantalla de inicio de sesión.
    Usa la función pública "alertas_mantenimiento" de Supabase (solo marca/modelo y km, sin placas).
    Si no existe, muestra el último aviso visto en este dispositivo. */
-/* Notificaciones dinámicas del login: rotan solas (mantenimiento, Navidad, combustible); tocar pasa a la siguiente */
+/* Notificaciones dinámicas del login: rotan solas (mantenimiento, combustible, saludo); tocar pasa a la siguiente */
 let nfLista=[], nfIdx=0, nfTimer=null;
 const NF_MS=4500;
-function diasParaNavidad(){ const h=new Date(); h.setHours(0,0,0,0); let n=new Date(h.getFullYear(),11,25);
-  if(h>n) n=new Date(h.getFullYear()+1,11,25); return Math.round((n-h)/864e5); }
 const NF_SVG=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const NF_LLAVE=NF_SVG('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>');
 const NF_GAS=NF_SVG('<path d="M3 22h12M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/>');
@@ -7148,90 +6984,19 @@ async function cargarAlertaLogin(){
   setTimeout(()=>{ const f=$('#fuelSub')&&$('#fuelSub').textContent.trim(); if(f && !nfLista.some(x=>x.t==='t-fuel')){ const i=nfIdx; nfLista=construirNotis(lista); nfIdx=i%nfLista.length; } },3000);
 }
 cargarAlertaLogin();
-/* ---------- Guirnalda de luces animada ---------- */
-let glModo=0;
-function pintarGuirnalda(){
-  const g=$('#garland'); if(!g) return; const W=Math.max(200,g.clientWidth||400);
-  const n=Math.max(6,Math.round(W/34)), step=W/n;
-  let path='M0 3', bulbs='';
-  for(let i=0;i<n;i++){ const x0=i*step, x1=x0+step, cx=x0+step/2;
-    path+=' Q'+cx.toFixed(1)+' 19 '+x1.toFixed(1)+' 3';
-    const cy=11; const c='c'+(i%5);
-    bulbs+='<g><rect x="'+(cx-2.6).toFixed(1)+'" y="'+cy+'" width="5.2" height="4" rx="1" fill="#2c3e2f"/>'+
-      '<path class="gl-b '+c+'" d="M'+cx.toFixed(1)+' '+(cy+3.5)+'c-3.4 0-4.6 3.4-4.6 6.2 0 3 2 5.8 4.6 5.8s4.6-2.8 4.6-5.8c0-2.8-1.2-6.2-4.6-6.2z"/></g>';
-  }
-  g.className='garland m'+glModo;
-  g.innerHTML='<svg viewBox="0 0 '+W+' 30" preserveAspectRatio="none"><path d="'+path+'" fill="none" stroke="#1d3b26" stroke-width="1.6"/>'+bulbs+'</svg>';
-  /* retrasos: alternado, persecución o todas a la vez según el modo */
-  g.querySelectorAll('.gl-b').forEach((b,i)=>{ b.style.animationDelay=(glModo===1?(i%3)*0.4:(i%2?0.8:0))+'s'; });
-}
-pintarGuirnalda();
-window.addEventListener('resize',()=>{ clearTimeout(window.__glT); window.__glT=setTimeout(pintarGuirnalda,200); });
-setInterval(()=>{ if($('#login').classList.contains('hidden')||document.hidden) return; glModo=(glModo+1)%3; pintarGuirnalda(); },8000);
-$('#garland').parentElement.addEventListener('click',e=>{ if(e.target.closest('.login-pump,.garland')||e.target.classList.contains('login-top')){ glModo=(glModo+1)%3; pintarGuirnalda(); } });
-/* ---------- Nieve interactiva: los copos esquivan el dedo o el ratón; tocar crea una ráfaga ---------- */
-(function(){
-  const cv=$('#snowFx'), box=$('#login'); if(!cv||!cv.getContext) return;
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ctx=cv.getContext('2d'); let W=0,H=0,dpr=1, flakes=[], ptr={x:-999,y:-999,on:false}, viento=0, t=0;
-  function size(){ dpr=Math.min(2,window.devicePixelRatio||1); W=box.clientWidth; H=box.clientHeight;
-    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const objetivo=Math.min(240,Math.round(W*H/5500));
-    while(flakes.length<objetivo) flakes.push(nuevo(true)); flakes.length=Math.min(flakes.length,objetivo+80); }
-  function nuevo(cualquierY,x,y){ const r=Math.random()*3+1;
-    return {x:x!=null?x:Math.random()*W, y:y!=null?y:(cualquierY?Math.random()*H:-10), r, vy:0.35+r*0.32, vx:0, ph:Math.random()*6.28, a:0.45+Math.random()*0.5}; }
-  function pos(e){ const b=box.getBoundingClientRect(); const p=e.touches?e.touches[0]:e; return {x:p.clientX-b.left, y:p.clientY-b.top}; }
-  box.addEventListener('pointermove',e=>{ const p=pos(e); viento+=(e.movementX||0)*0.004; ptr.x=p.x; ptr.y=p.y; ptr.on=true; },{passive:true});
-  box.addEventListener('pointerleave',()=>{ ptr.on=false; });
-  box.addEventListener('touchmove',e=>{ const p=pos(e); ptr.x=p.x; ptr.y=p.y; ptr.on=true; },{passive:true});
-  box.addEventListener('touchend',()=>{ ptr.on=false; },{passive:true});
-  box.addEventListener('pointerdown',e=>{ if(e.target.closest('input,button,a,select,textarea,label')) return; const p=pos(e);
-    for(let i=0;i<24;i++){ const f=nuevo(false,p.x,p.y); const an=Math.random()*6.28, sp=1+Math.random()*3.5;
-      f.vx=Math.cos(an)*sp; f.vy0=f.vy; f.vy=Math.sin(an)*sp; f.burst=1; flakes.push(f); } });
-  function tick(){
-    requestAnimationFrame(tick);
-    if(box.classList.contains('hidden')||document.hidden) return;
-    t+=0.016; viento*=0.96; ctx.clearRect(0,0,W,H);
-    for(let i=flakes.length-1;i>=0;i--){ const f=flakes[i];
-      if(ptr.on){ const dx=f.x-ptr.x, dy=f.y-ptr.y, d2=dx*dx+dy*dy;
-        if(d2<9000){ const d=Math.sqrt(d2)||1, fu=(95-d)/95*1.6; f.vx+=dx/d*fu; f.y+=dy/d*fu*0.6; } }
-      if(f.burst){ f.vx*=0.95; f.vy+=(f.vy0-f.vy)*0.05; if(Math.abs(f.vy-f.vy0)<0.05) f.burst=0; }
-      else f.vx*=0.92;
-      f.x+=f.vx+Math.sin(t*1.3+f.ph)*0.35*(f.r/2)+viento*f.r; f.y+=f.vy;
-      if(f.y>H+10 || f.x<-20 || f.x>W+20){ if(flakes.length>Math.min(240,Math.round(W*H/5500))) flakes.splice(i,1); else Object.assign(f,nuevo(false)); continue; }
-      ctx.globalAlpha=f.a; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fillStyle='#fff'; ctx.fill();
-    }
-    ctx.globalAlpha=1;
-  }
-  size(); window.addEventListener('resize',size); new ResizeObserver(size).observe(box); requestAnimationFrame(tick);
-})();
-/* Saludo navideño del login: usa el nombre del último usuario o el del correo que se escribe */
-function saludoNavidadLogin(){
+/* Saludo del login con el nombre del último usuario (o el del correo que se escribe) y la fecha de hoy */
+function saludoLogin(){
   const el=$('#loginHello'); if(!el) return;
   let n=primerNombre(($('#u')&&$('#u').value)||'');
   if(!n){ try{ n=localStorage.getItem('urip_ultimo_nombre')||''; }catch(_){} }
   el.textContent=saludoHora()+(n?', '+n:'');
   const bt=$('#liBannerTxt');
-  const L=$('#login'), hoy=new Date(), mes=hoy.getMonth(), dia=hoy.getDate();
-  const ny=(mes===11)||(mes===0 && dia<=15); if(L) L.classList.toggle('ny',ny);
-  if(bt && ny){ const anio=mes===11?hoy.getFullYear()+1:hoy.getFullYear();
-    const h0=new Date(hoy); h0.setHours(0,0,0,0); const faltan=Math.round((new Date(anio,0,1)-h0)/86400000);
-    bt.textContent=''; const b=document.createElement('b');
-    b.textContent = mes===0 ? '¡Feliz Año Nuevo '+anio+'!' : faltan===1 ? 'Hoy despedimos el '+(anio-1)+'. ¡Feliz Año Nuevo!' : 'Faltan '+faltan+' días para el '+anio+'.';
-    bt.appendChild(b);
-    const yn=$('#nyYearNum'); if(yn) yn.textContent=String(anio);
-    const ys=$('#nyYearSub'); if(ys) ys.textContent=mes===0?'Feliz Año Nuevo':'Feliz Navidad y próspero Año Nuevo'; }
-  else if(bt){ const d=diasParaNavidad(); bt.textContent='';
-    const b=document.createElement('b');
-    b.textContent=d===0?'Hoy es Navidad.':('Faltan '+d+(d===1?' día':' días')+' para Navidad.');
-    bt.appendChild(b); }
-  const y=$('#xmYear'); if(y){ const h=new Date(); y.textContent=String(h.getMonth()===0&&h.getDate()<15?h.getFullYear():h.getFullYear()+1); }
+  if(bt){ const t=new Date().toLocaleDateString('es-HN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); bt.textContent=t.charAt(0).toUpperCase()+t.slice(1); }
 }
-saludoNavidadLogin();
-document.addEventListener('visibilitychange',()=>{ const L=$('#login'); if(L) L.classList.toggle('paused',document.hidden); });
-['input','change'].forEach(ev=>$('#u').addEventListener(ev,saludoNavidadLogin));
-setTimeout(saludoNavidadLogin,600);
-setInterval(saludoNavidadLogin,60000);
+saludoLogin();
+['input','change'].forEach(ev=>$('#u').addEventListener(ev,saludoLogin));
+setTimeout(saludoLogin,600);
+setInterval(saludoLogin,60000);
 
 /* =====================================================================
    DESPEDIDA Y TRANSICIÓN "DIPOL" AL INICIAR SESIÓN
@@ -7300,9 +7065,9 @@ function auditar(accion,detalle){
   try{ return Promise.resolve(sb.rpc('registrar_auditoria',{p_accion:accion,p_detalle:detalle||null})).then(()=>{},()=>{}); }catch(_){ return Promise.resolve(); }
 }
 /* Descargas y envíos de reportes */
-document.addEventListener('click',e=>{ const b=e.target.closest('#downloadBtn,#downloadPdfBtn,#ordExcelBtn,#dailyPdfBtn,#auExcel'); if(!b) return;
+document.addEventListener('click',e=>{ const b=e.target.closest('#downloadBtn,#downloadPdfBtn,#ordExcelBtn,#auExcel'); if(!b) return;
   const m={downloadBtn:['exportar_excel','Reportes'],downloadPdfBtn:['exportar_pdf','Reportes'],ordExcelBtn:['exportar_excel','Con orden'],
-    dailyPdfBtn:['compartir_reporte','Reporte diario'],auExcel:['exportar_excel','Auditoría']}[b.id];
+    auExcel:['exportar_excel','Auditoría']}[b.id];
   auditar(m[0],{seccion:m[1],periodo:(b.id==='ordExcelBtn'||b.id==='auExcel')?undefined:period}); },true);
 
 const AU_TABLAS={abastecimientos:'abastecimiento',vehiculos:'vehículo',abastecimientos_orden:'abastecimiento con orden',
@@ -7322,7 +7087,7 @@ const AU_TIPOS={
   inicio_sesion:{n:'Inicio de sesión',ico:AU_I.llave,c:'#142D4E'}, cierre_sesion:{n:'Cierre de sesión',ico:AU_I.salir,c:'#263746'},
   cierre_inactividad:{n:'Cierre por inactividad',ico:AU_I.reloj,c:'#5A6474'}, exportar_excel:{n:'Descargó Excel',ico:AU_I.descarga,c:'#25845A'},
   exportar_pdf:{n:'Descargó PDF',ico:AU_I.descarga,c:'#8A2D2D'}, compartir_reporte:{n:'Compartió reporte',ico:AU_I.enviar,c:'#1D3D64'},
-  mant_entrada:{n:'Entrada a mantenimiento',ico:AU_I.llaveIng,c:'#B69A42'}, cambio_clave:{n:'Restableció contraseña',ico:AU_I.llave,c:'#8A2D2D'}, inglosa:{n:'Abrió citas INGLOSA',ico:AU_I.externo,c:'#263746'}
+  mant_entrada:{n:'Entrada a taller',ico:AU_I.llaveIng,c:'#B69A42'}, rep_salida:{n:'Salida de reparación',ico:AU_I.llaveIng,c:'#25845A'}, error_app:{n:'Error de la app',ico:AU_I.punto,c:'#B42318'}, cambio_clave:{n:'Restableció contraseña',ico:AU_I.llave,c:'#8A2D2D'}, inglosa:{n:'Abrió citas INGLOSA',ico:AU_I.externo,c:'#263746'}
 };
 const auTipo=a=>AU_TIPOS[a]||{n:String(a||'Otro').replace(/_/g,' '),ico:AU_I.punto,c:'#5A6474'};
 let auDatos=[], auPeriodo='7', auMostrar=60;
@@ -7525,13 +7290,13 @@ tablaPro($('#stTbody').closest('table'),{buscar:false,paginar:false});
    ===================================================================== */
 function actualizarMigas(){
   const bar=$('#adminBar').classList.contains('hidden')?$('#userBar'):$('#adminBar');
-  const b=bar.querySelector('button.active'); $('#crumbCur').textContent=b?b.textContent.trim():'Inicio';
+  const b=bar.querySelector('button.active'), c=b?b.cloneNode(true):null; if(c) c.querySelectorAll('.dg-n').forEach(x=>x.remove()); $('#crumbCur').textContent=c?c.textContent.trim():'Inicio';
   const f=fechaLarga(new Date()); $('#stripDate').textContent=f.charAt(0)+f.slice(1).toLowerCase();
 }
 const PERMISOS=[
   ['usuario','Registrar abastecimientos'],['usuario','Reportar entrada y salida de mantenimiento'],['usuario','Ver alertas de mantenimiento'],
   ['admin','Consultar y exportar reportes'],['admin','Administrar vehículos'],['admin','Abastecimientos con orden'],['admin','Estadísticas'],
-  ['super','Administrar usuarios'],['super','Configuración del sistema'],['super','Auditoría']];
+  ['super','Administrar usuarios'],['super','Configuración del sistema'],['super','Auditoría'],['super','Diagnóstico de la app']];
 function pintarPermisos(){
   if(!currentUser) return;
   const nivel=currentUser.super?3:(currentUser.rol==='admin'?2:1), req={usuario:1,admin:2,super:3};
@@ -7867,54 +7632,10 @@ async function openDailyPrompt(dateObj){
     $('#dailyModal').classList.add('show');
   }catch(e){ toast('No se pudo generar el reporte',true); }
 }
-/* Reporte manual: respeta el período seleccionado (diario / semanal / mensual) */
-async function openReportPrompt(){
-  try{
-    const refStr=$('#refDate').value; const {label,fname}=rangeFor(period,refStr);
-    let recs, mode, subtitle, count, totLps, totLts, fecha, dateStr='';
-    if(period==='dia'){
-      const dateObj=refStr?new Date(refStr+'T12:00:00'):new Date();
-      recs=await recordsOfDay(dateObj); mode='dia'; subtitle='Reporte del día: '+fechaLarga(dateObj); fecha=fechaLarga(dateObj); dateStr=fechaLabel(dateObj.toISOString());
-    } else {
-      recs=await filteredRecords(); mode='periodo'; subtitle=label; fecha=label;
-    }
-    count=recs.length; totLps=recs.reduce((s,r)=>s+Number(r.lempiras||0),0); totLts=recs.reduce((s,r)=>s+Number(r.litros||0),0);
-    dailyBuilt=await buildOfficialXLSX(recs,subtitle,mode,dateStr);
-    dailyPdfDoc=await buildOfficialPDF(recs,subtitle,mode,dateStr);
-    dailyFname=fname.replace('reporte','KILOMETRAJE_URIP_III')+'.xlsx';
-    dailyPdfFname=fname.replace('reporte','KILOMETRAJE_URIP_III')+'.pdf';
-    const dObj0 = period==='dia' ? (refStr?new Date(refStr+'T12:00:00'):new Date()) : new Date();
-    dailyMsg=saludoNocturno(dObj0)+'\nPeríodo: '+fecha+'\nVehículos abastecidos: '+count+' · Total '+fmtLps(totLps)+' · '+fmtNum(totLts)+' litros · '+fmtGal(totLts)+' galones.';
-
-    /* Generar los archivos Excel y PDF */
-    const buf=await dailyBuilt.xlsx.writeBuffer();
-    const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-    const file=new File([blob],dailyFname,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-    const pdfBlob=dailyPdfDoc.output('blob');
-    const pdfFile=new File([pdfBlob],dailyPdfFname,{type:'application/pdf'});
-
-    /* En CELULAR: abrir directo el menú de compartir con ambos archivos adjuntos (ahí eliges WhatsApp) */
-    if(navigator.canShare && navigator.canShare({files:[file,pdfFile]})){
-      try{ await navigator.share({files:[file,pdfFile],text:dailyMsg}); return; }
-      catch(e){ if(e && e.name==='AbortError') return; }
-    }
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file],text:dailyMsg}); return; }
-      catch(e){ if(e && e.name==='AbortError') return; } // el usuario canceló el menú
-    }
-
-    /* En COMPUTADORA (sin compartir archivos): descargar el Excel y ofrecer el PDF */
-    descargarBlob(blob,dailyFname);
-    const perLbl = period==='dia'?'diario':period==='semana'?'semanal':period==='rango'?'del rango':'mensual';
-    $('#dailyInfo').innerHTML='Reporte <b>'+perLbl+'</b> · <b>'+count+'</b> abastecimientos · Total <b>'+fmtLps(totLps)+'</b> · <b>'+fmtNum(totLts)+'</b> litros · <b>'+fmtGal(totLts)+'</b> galones.<br>El Excel se descargó. Descarga también el PDF si lo necesitas.';
-    $('#dailyModal').classList.add('show');
-  }catch(e){ toast('No se pudo generar el Excel',true); }
-}
 $('#dailyDownloadX').addEventListener('click',async()=>{ if(dailyBuilt){ const buf=await dailyBuilt.xlsx.writeBuffer(); descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),dailyFname); } });
 $('#dailyDownloadP').addEventListener('click',()=>{ if(dailyPdfDoc) dailyPdfDoc.save(dailyPdfFname); });
 $('#dailyClose2').addEventListener('click',()=>$('#dailyModal').classList.remove('show'));
 $('#closeDaily').addEventListener('click',()=>$('#dailyModal').classList.remove('show'));
-if($('#dailyPdfBtn')) $('#dailyPdfBtn').addEventListener('click',openReportPrompt);
 
 function startScheduler(){ if(dailyTimer)clearInterval(dailyTimer); dailyTimer=setInterval(checkDaily,60000); checkDaily(); }
 function stopScheduler(){ if(dailyTimer)clearInterval(dailyTimer); dailyTimer=null; }
@@ -8129,27 +7850,45 @@ async function buildOfficialPDF(recs, subtitle, mode, dateStr){
   doc.text(ROSTER_CARGO,xFirma+8,fy);
   return doc;
 }
-async function downloadPDF(){
-  const {label,fname}=rangeFor(period,$('#refDate').value);
+/* ---------- Descargas del panel de Reportes: todas usan el período / rango elegido ---------- */
+function rangoElegido(){
+  if(period==='rango' && (!$('#fromDate').value || !$('#toDate').value)){ toast('Elija las fechas "Desde" y "Hasta" del rango.',true); return null; }
+  return rangeFor(period,$('#refDate').value);
+}
+function pintarDlRange(){ const el=$('#dlRange'); if(!el) return; const r=rangeFor(period,$('#refDate').value);
+  el.innerHTML='Se descargará: <b>'+escH(r.label)+'</b>'; }
+/* Ejecuta una descarga mostrando "Generando…" en el botón y avisando si algo falla */
+async function conBoton(btn,fn){
+  if(!btn || btn.classList.contains('loading')) return;
+  const sp=btn.querySelector('span')||btn, lbl=sp.textContent;
+  btn.classList.add('loading'); btn.disabled=true; sp.textContent='Generando…';
+  try{ await fn(); }
+  catch(e){ DIAG.add('Descarga',(lbl||'')+': '+((e&&e.message)||e)); toast('No se pudo generar "'+lbl+'": '+((e&&e.message)||'error'),true); }
+  finally{ btn.classList.remove('loading'); btn.disabled=false; sp.textContent=lbl; }
+}
+async function datosReporte(){
+  const R=rangoElegido(); if(!R) return null;
   let recs, mode, subtitle, dateStr='';
   if(period==='dia'){ const dObj=$('#refDate').value?new Date($('#refDate').value+'T12:00:00'):new Date();
     recs=await recordsOfDay(dObj); mode='dia'; subtitle='Reporte del día: '+fechaLarga(dObj); dateStr=fechaLabel(dObj.toISOString()); }
-  else{ recs=await filteredRecords(); mode='periodo'; subtitle=label; }
-  const doc=await buildOfficialPDF(recs,subtitle,mode,dateStr);
-  doc.save(fname.replace('reporte','KILOMETRAJE_URIP_III')+'.pdf');
+  else{ recs=await filteredRecords(); mode='periodo'; subtitle=R.label; }
+  return {R,recs,mode,subtitle,dateStr};
+}
+async function downloadPDF(){
+  if(!window.jspdf) throw new Error('No se cargó el generador de PDF. Revise la conexión y recargue la página.');
+  const d=await datosReporte(); if(!d) return;
+  if(d.mode!=='dia' && !d.recs.length) toast('No hay abastecimientos en '+d.R.label+'. El PDF sale sin registros.',true);
+  const doc=await buildOfficialPDF(d.recs,d.subtitle,d.mode,d.dateStr);
+  doc.save(d.R.fname.replace('reporte','KILOMETRAJE_URIP_III')+'.pdf');
   toast('PDF descargado');
 }
-
-/* Descarga directa (botón "Descargar Excel") respetando el período */
 async function downloadExcel(){
-  const {label,fname}=rangeFor(period,$('#refDate').value);
-  let recs, mode, subtitle, dateStr='';
-  if(period==='dia'){ const dObj=$('#refDate').value?new Date($('#refDate').value+'T12:00:00'):new Date();
-    recs=await recordsOfDay(dObj); mode='dia'; subtitle='Reporte del día: '+fechaLarga(dObj); dateStr=fechaLabel(dObj.toISOString()); }
-  else{ recs=await filteredRecords(); mode='periodo'; subtitle=label; }
-  const wb=await buildOfficialXLSX(recs,subtitle,mode,dateStr);
+  if(typeof ExcelJS==='undefined') throw new Error('No se cargó el generador de Excel. Revise la conexión y recargue la página.');
+  const d=await datosReporte(); if(!d) return;
+  if(d.mode!=='dia' && !d.recs.length) toast('No hay abastecimientos en '+d.R.label+'. El Excel sale sin registros.',true);
+  const wb=await buildOfficialXLSX(d.recs,d.subtitle,d.mode,d.dateStr);
   const buf=await wb.xlsx.writeBuffer();
-  descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fname.replace('reporte','KILOMETRAJE_URIP_III')+'.xlsx');
+  descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), d.R.fname.replace('reporte','KILOMETRAJE_URIP_III')+'.xlsx');
   toast('Reporte descargado');
 }
 /* =====================================================================
@@ -8164,9 +7903,8 @@ const RX_LS='urip_repx_v1';
 const RX_MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 const RX_MES_MIN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const RX_DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-let rxTipo='gasto', rxData=null;
+let rxData=null;
 function rxMem(){ try{ return JSON.parse(localStorage.getItem(RX_LS)||'{}'); }catch(_){ return {}; } }
-function rxMemSet(o){ try{ localStorage.setItem(RX_LS,JSON.stringify(o)); }catch(_){} }
 /* "DEL 01 AL 30 DE NOVIEMBRE DEL AÑO 2026" */
 function rxPeriodoTxt(a,b){
   const d1=pad(a.getDate()), d2=pad(b.getDate()), m1=RX_MESES[a.getMonth()], m2=RX_MESES[b.getMonth()];
@@ -8227,53 +7965,20 @@ async function rxRecolectar(start,end){
   return { start, end, dias, filas, periodo:rxPeriodoTxt(start,end) };
 }
 
-/* ---------- Ventana para revisar y completar antes de descargar ---------- */
-/* Ventana: solo rango de fechas → descarga directa (los demás datos se llenan solos) */
-function rxRango(){ const a=$('#rxDesde').value, b=$('#rxHasta').value; if(!a||!b) return null;
-  const s=new Date(a+'T00:00:00'), e=new Date(b+'T23:59:59.999'); return (isNaN(s)||isNaN(e)||s>e)?null:{s,e}; }
-async function rxResumen(){
-  const r=rxRango(), info=$('#rxInfo'); $('#rxErr').textContent='';
-  if(!r){ info.innerHTML='Elija un rango válido: "Desde" no puede ser mayor que "Hasta".'; return; }
-  const all=await loadAll(); const recs=all.filter(x=>{ const d=new Date(x.fecha); return d>=r.s && d<=r.e; });
-  const tL=recs.reduce((a,x)=>a+Number(x.litros||0),0), tP=recs.reduce((a,x)=>a+Number(x.lempiras||0),0);
-  info.innerHTML='Período: <b>'+escH(rxPeriodoTxt(r.s,r.e))+'</b><br>'+recs.length+(recs.length===1?' abastecimiento':' abastecimientos')+
-    ' · <b>'+fmtNum(tL)+'</b> litros · <b>'+fmtGal(tL)+'</b> galones · <b>'+fmtLps(tP)+'</b>';
+/* ---------- Descarga directa con el rango elegido en Reportes ---------- */
+async function rxDescargar(tipo,s,e){
+  if(!currentUser || currentUser.rol!=='admin') throw new Error('Solo un administrador puede descargar este reporte.');
+  if(typeof ExcelJS==='undefined') throw new Error('No se cargó el generador de Excel. Revise la conexión y recargue la página.');
+  rxData=await rxRecolectar(s,e);
+  const wb = tipo==='gasto' ? rxExcelGasto(rxData) : rxExcelOper(rxData);
+  const buf=await wb.xlsx.writeBuffer();
+  descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
+    (tipo==='gasto'?'GASTO_COMBUSTIBLE_URIP_III_':'OPERATIVIDAD_VEHICULOS_URIP_III_')+toDateStr(s)+'_al_'+toDateStr(e)+'.xlsx');
+  auditar('exportar_excel',{seccion:tipo==='gasto'?'Gasto de combustible':'Operatividad de vehículos',desde:toDateStr(s),hasta:toDateStr(e)});
+  toast('Excel descargado');
 }
-function rxQuick(q){ const h=new Date(); let a=new Date(h), b=new Date(h);
-  if(q==='semana') a.setDate(h.getDate()-((h.getDay()+6)%7));
-  else if(q==='mes'){ a=new Date(h.getFullYear(),h.getMonth(),1); b=new Date(h.getFullYear(),h.getMonth()+1,0); }
-  else if(q==='mesant'){ a=new Date(h.getFullYear(),h.getMonth()-1,1); b=new Date(h.getFullYear(),h.getMonth(),0); }
-  $('#rxDesde').value=toDateStr(a); $('#rxHasta').value=toDateStr(b);
-  [...$('#rxQuick').children].forEach(x=>x.classList.toggle('active',x.dataset.q===q)); rxResumen(); }
-function abrirRX(tipo){
-  if(!currentUser || currentUser.rol!=='admin') return;
-  rxTipo=tipo; $('#rxErr').textContent='';
-  $('#rxTitle').textContent=tipo==='gasto'?'Gasto de combustible (Excel)':'Operatividad de vehículos (Excel)';
-  $('#rxModal').classList.add('show');
-  if($('#rxDesde').value && $('#rxHasta').value){ [...$('#rxQuick').children].forEach(x=>x.classList.remove('active')); rxResumen(); }
-  else rxQuick('mes');
-}
-const cerrarRX=()=>$('#rxModal').classList.remove('show');
-$('#rxClose').addEventListener('click',cerrarRX); $('#rxCancel').addEventListener('click',cerrarRX);
-$('#rxGastoBtn').addEventListener('click',()=>abrirRX('gasto'));
-$('#rxOperBtn').addEventListener('click',()=>abrirRX('oper'));
-$('#rxQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) rxQuick(b.dataset.q); });
-['#rxDesde','#rxHasta'].forEach(id=>$(id).addEventListener('change',()=>{ [...$('#rxQuick').children].forEach(x=>x.classList.remove('active')); rxResumen(); }));
-$('#rxDownload').addEventListener('click',async()=>{
-  const r=rxRango(); if(!r){ $('#rxErr').textContent='Elija las fechas Desde y Hasta (Desde no puede ser mayor que Hasta).'; return; }
-  if(typeof ExcelJS==='undefined'){ $('#rxErr').textContent='No se cargó el generador de Excel. Revise la conexión a internet y recargue la página.'; return; }
-  const btn=$('#rxDownload'); $('#rxErr').textContent=''; btn.disabled=true; btn.querySelector('span').textContent='Generando…';
-  try{
-    rxData=await rxRecolectar(r.s,r.e);
-    const wb = rxTipo==='gasto' ? rxExcelGasto(rxData) : rxExcelOper(rxData);
-    const buf=await wb.xlsx.writeBuffer();
-    descargarBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
-      (rxTipo==='gasto'?'GASTO_COMBUSTIBLE_URIP_III_':'OPERATIVIDAD_VEHICULOS_URIP_III_')+toDateStr(r.s)+'_al_'+toDateStr(r.e)+'.xlsx');
-    auditar('exportar_excel',{seccion:rxTipo==='gasto'?'Gasto de combustible':'Operatividad de vehículos',desde:toDateStr(r.s),hasta:toDateStr(r.e)});
-    toast('Excel descargado'); cerrarRX();
-  }catch(e){ $('#rxErr').textContent='No se pudo generar el Excel: '+((e&&e.message)||'error'); }
-  finally{ btn.disabled=false; btn.querySelector('span').textContent='Descargar Excel'; }
-});
+['gasto','oper'].forEach(tipo=>{ const b=$(tipo==='gasto'?'#rxGastoBtn':'#rxOperBtn');
+  b.addEventListener('click',()=>conBoton(b,async()=>{ const R=rangoElegido(); if(R) await rxDescargar(tipo,R.start,R.end); })); });
 
 /* ---------- Utilidades de ExcelJS ---------- */
 const RX_TH={style:'thin'}, RX_BOX={top:RX_TH,left:RX_TH,bottom:RX_TH,right:RX_TH};
@@ -8420,21 +8125,28 @@ function galQuick(q){ const h=new Date(); let a=new Date(h), b=new Date(h);
   else if(q==='mesant'){ a=new Date(h.getFullYear(),h.getMonth()-1,1); b=new Date(h.getFullYear(),h.getMonth(),0); }
   $('#galDesde').value=toDateStr(a); $('#galHasta').value=toDateStr(b);
   [...$('#galQuick').children].forEach(x=>x.classList.toggle('active',x.dataset.q===q)); galCalcular(); }
-$('#galExcelBtn').addEventListener('click',()=>{
+function galAbrir(){
   const {start,end}=rangeFor(period,$('#refDate').value);
   $('#galDesde').value=toDateStr(start); $('#galHasta').value=toDateStr(end);
   [...$('#galQuick').children].forEach(x=>x.classList.remove('active'));
   const vs=[...vehiculos].sort((a,b)=>(a.marca+a.modelo+a.placa).localeCompare(b.marca+b.modelo+b.placa,'es'));
   $('#galVeh').innerHTML='<option value="">Todos los vehículos</option>'+vs.map(v=>'<option value="'+escH(v.id)+'">'+escH(v.placa+' · '+v.marca+' '+v.modelo)+'</option>').join('');
-  $('#galModal').classList.add('show'); galCalcular(); });
+  $('#galModal').classList.add('show'); galCalcular(); }
+$('#galMoreBtn').addEventListener('click',galAbrir);
+$('#galExcelBtn').addEventListener('click',e=>{ const b=e.currentTarget; conBoton(b,async()=>{
+  const R=rangoElegido(); if(!R) return;
+  $('#galDesde').value=toDateStr(R.start); $('#galHasta').value=toDateStr(R.end); $('#galVeh').innerHTML='<option value="">Todos los vehículos</option>';
+  await galDescargar(b);
+  const m=$('#galErr').textContent; if(m) toast(m,true); }); });
 $('#galQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) galQuick(b.dataset.q); });
 ['#galDesde','#galHasta','#galVeh'].forEach(id=>$(id).addEventListener('change',()=>{ [...$('#galQuick').children].forEach(x=>x.classList.remove('active')); galCalcular(); }));
 const cerrarGal=()=>$('#galModal').classList.remove('show');
 $('#galClose').addEventListener('click',cerrarGal); $('#galCancel').addEventListener('click',cerrarGal);
-$('#galDownload').addEventListener('click',async()=>{
+async function galDescargar(btnDirecto){
   await galCalcular(); const r=galRango(); if(!r || r.s>r.e) return;
-  if(!galRecs.length){ $('#galErr').textContent='No hay abastecimientos en ese rango.'; return; }
-  const btn=$('#galDownload'); btn.disabled=true; btn.querySelector('span').textContent='Generando…';
+  if(!galRecs.length){ $('#galErr').textContent='No hay abastecimientos en '+(r?'el rango del '+fechaLabel(r.s)+' al '+fechaLabel(r.e):'ese rango')+'.'; return; }
+  if(typeof ExcelJS==='undefined'){ $('#galErr').textContent='No se cargó el generador de Excel. Revise la conexión y recargue la página.'; return; }
+  const btn=btnDirecto?null:$('#galDownload'); if(btn){ btn.disabled=true; btn.querySelector('span').textContent='Generando…'; }
   try{
     const wb=new ExcelJS.Workbook(); const AZ='FF0B2E63';
     const head=(ws,n)=>{ const h=ws.getRow(n); h.font={bold:true,color:{argb:'FFFFFFFF'}}; h.alignment={vertical:'middle',horizontal:'center',wrapText:true};
@@ -8479,8 +8191,9 @@ $('#galDownload').addEventListener('click',async()=>{
     auditar('exportar_excel',{seccion:'Excel con galones',desde:toDateStr(r.s),hasta:toDateStr(r.e)});
     toast('Excel descargado'); cerrarGal();
   }catch(e){ $('#galErr').textContent='No se pudo generar el Excel: '+((e&&e.message)||'error'); }
-  finally{ btn.disabled=false; btn.querySelector('span').textContent='Descargar Excel'; }
-});
+  finally{ if(btn){ btn.disabled=false; btn.querySelector('span').textContent='Descargar Excel'; } }
+}
+$('#galDownload').addEventListener('click',()=>galDescargar());
 
 function descargarBlob(blob,filename){ const url=URL.createObjectURL(blob); const a=document.createElement('a');
   a.href=url; a.download=filename; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); }
@@ -8492,7 +8205,7 @@ function descargarBlob(blob,filename){ const url=URL.createObjectURL(blob); cons
    ===================================================================== */
 (function screenFX(){
   const TOP=['login','orderView','app'];
-  const IDS=TOP.concat(['statsSec','opSelect','opForm','adminView','admReportes','admOrden','admVehiculos','loginPane','ordStart']);
+  const IDS=TOP.concat(['statsSec','opSelect','opForm','adminView','admReportes','admOrden','admVehiculos','admDiag','loginPane','ordStart']);
   const bar=document.getElementById('pageBar');
   function runBar(){ if(!bar)return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
   const obs=new MutationObserver(ms=>{ let big=false;
@@ -8515,6 +8228,146 @@ document.addEventListener('pointerdown',e=>{
 });
 
 
+/* =====================================================================
+   DIAGNÓSTICO DE LA APP (sección del menú, solo super usuarios)
+   Funcionamiento, seguridad, errores de este dispositivo y errores reportados
+   por los demás dispositivos (guardados en la auditoría como "error_app").
+   ===================================================================== */
+const APP_VERSION='3.0';
+/* Número rojo en el menú: errores de las últimas 24 horas en este dispositivo (los avisos no cuentan) */
+function diagPintarFab(){ const f=document.getElementById('diagTab'); if(!f) return; const lim=Date.now()-864e5;
+  const n=DIAG.log.filter(e=>e.tipo!=='Aviso' && +new Date(e.t)>lim).length;
+  const c=f.querySelector('.dg-n'); if(!c) return; c.textContent=n>99?'99+':String(n); c.classList.toggle('hidden',!n); }
+const dgFila=(est,tit,det)=>'<li class="'+est+'"><span class="dg-ic">'+({ok:'✓',bad:'!',warn:'!',wait:'…'}[est])+'</span><div><b>'+escH(tit)+'</b><span>'+escH(det||'')+'</span></div></li>';
+const dgPintar=(id,L,mas)=>{ $(id).innerHTML=L.map(x=>dgFila(x[0],x[1],x[2])).join('')+(mas?'<li class="wait"><span class="dg-ic">…</span><div><b>Revisando…</b></div></li>':''); };
+let dgUltimo={f:[],s:[]};
+function diagSeguridad(){
+  const L=[], lim=Date.now()-7*864e5;
+  const https=location.protocol==='https:', local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  L.push([https?'ok':(local?'warn':'bad'),'Conexión cifrada (HTTPS)',https?'Los datos viajan cifrados':'La página no usa https. Publíquela solo con https.']);
+  const csp=!!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  const nCsp=DIAG.log.filter(e=>/^Seguridad/.test(e.tipo) && +new Date(e.t)>lim).length;
+  L.push([!csp?'bad':(nCsp?'warn':'ok'),'Política de seguridad de contenido (CSP)',!csp?'No está activa':(nCsp?nCsp+' bloqueo(s) en 7 días. Si cambió el código, actualice la huella sha256 del script.':'Activa · solo se ejecuta el código autorizado')]);
+  const libs=[...document.querySelectorAll('script[src]')], sinSri=libs.filter(x=>!x.integrity).length;
+  L.push([sinSri?'warn':'ok','Librerías verificadas (SRI)',sinSri?sinSri+' librería(s) sin huella de integridad':libs.length+' librerías con huella de integridad']);
+  L.push([window.self===window.top?'ok':'bad','Protección contra marcos (clickjacking)',window.self===window.top?'La app no se puede incrustar en otra página':'La app está dentro de otra página']);
+  L.push(['ok','Cierre de sesión por inactividad','A los '+SEG_INACTIVIDAD_MIN+' minutos sin uso']);
+  L.push(['ok','Bloqueo por intentos fallidos','Después de '+SEG_MAX_INTENTOS+' intentos de inicio de sesión']);
+  let claves=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/pass|clave|contrase|secret/i.test(k)) claves.push(k); } }catch(_){}
+  L.push([claves.length?'bad':'ok','Datos en el navegador',claves.length?'Hay datos sospechosos guardados: '+claves.join(', '):'No se guardan contraseñas en el navegador']);
+  L.push([currentUser&&currentUser.super?'ok':'bad','Acceso a esta sección','Solo super usuarios · la base de datos también lo limita (RLS)']);
+  return L;
+}
+async function diagRevisar(){
+  if(!currentUser || !currentUser.super) return;
+  const L=[], push=(e,t,d)=>{ L.push([e,t,d]); dgPintar('#dgChecks',L,true); };
+  push(navigator.onLine?'ok':'bad','Conexión a internet',navigator.onLine?'Conectado':'Sin conexión. Revise los datos móviles o el wifi.');
+  const libs=[['Supabase (base de datos)',typeof window.supabase!=='undefined'],['ExcelJS (Excel)',typeof ExcelJS!=='undefined'],['jsPDF (PDF)',!!window.jspdf],
+    ['Tablas PDF',!!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable)],['Chart.js (gráficas)',typeof Chart!=='undefined']];
+  const falt=libs.filter(x=>!x[1]).map(x=>x[0]);
+  push(falt.length?'bad':'ok','Librerías',falt.length?'No cargaron: '+falt.join(', ')+'. Recargue la página con buena conexión.':'Todas cargadas');
+  if(!sb){ push('bad','Servidor (Supabase)','La app no pudo conectarse a la base de datos.'); }
+  else{ const t0=performance.now();
+    try{ const r=await Promise.race([sb.from('vehiculos').select('id',{head:true,count:'exact'}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('tardó más de 10 s')),10000))]);
+      const ms=Math.round(performance.now()-t0);
+      if(r.error) push('bad','Servidor (Supabase)','Responde con error: '+(r.error.message||r.error.code));
+      else push(ms>3000?'warn':'ok','Servidor (Supabase)','Responde en '+ms+' ms'+(ms>3000?' (lento)':''));
+    }catch(e){ push('bad','Servidor (Supabase)','Sin respuesta: '+((e&&e.message)||'error')); }
+    try{ const s=await sb.auth.getSession(); const ok=!!(s && s.data && s.data.session);
+      push(ok?'ok':'warn','Sesión',ok?'Iniciada · '+currentUser.nombre:'Sin sesión en el servidor'); }catch(_){ push('warn','Sesión','No se pudo leer'); }
+  }
+  let ls=true; try{ localStorage.setItem('urip_diag_t','1'); localStorage.removeItem('urip_diag_t'); }catch(_){ ls=false; }
+  push(ls?'ok':'bad','Almacenamiento del navegador',ls?'Disponible':'Bloqueado (modo privado o sin espacio).');
+  const sw=('serviceWorker' in navigator)?(navigator.serviceWorker.controller?'modo sin conexión activo':'modo sin conexión sin activar (necesita https)'):'navegador sin modo sin conexión';
+  push(esStandalone()?'ok':'warn','App web',(esStandalone()?'Instalada en este dispositivo':'Abierta en el navegador')+' · '+sw);
+  dgPintar('#dgChecks',L,false);
+  const S2=diagSeguridad(); dgPintar('#dgSec',S2,false);
+  dgUltimo={f:L,s:S2}; diagPintarLog(); diagRemotos();
+}
+function diagPintarLog(){
+  const box=$('#dgLog');
+  if(!DIAG.log.length){ box.innerHTML='<div class="dg-empty">No hay errores registrados en este dispositivo.</div>'; return; }
+  box.innerHTML=DIAG.log.slice().reverse().map(e=>{ const d=new Date(e.t);
+    return '<div><time>'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</time><span class="t'+(/Red|Recurso|Aviso/.test(e.tipo)?' w':'')+'">'+escH(e.tipo)+'</span>'+
+      escH(e.msg)+(e.x?' ('+escH(e.x)+')':'')+(e.n>1?' ×'+e.n:'')+'</div>'; }).join('');
+}
+let dgRemotos=[];
+async function diagRemotos(){
+  const box=$('#dgRemote'); if(!sb || !currentUser || !currentUser.super) return;
+  box.innerHTML='<div class="dg-empty">Cargando…</div>';
+  try{ const d=new Date(Date.now()-14*864e5);
+    const { data, error }=await sb.from('auditoria').select('creado,usuario,detalle').eq('accion','error_app').gte('creado',d.toISOString()).order('creado',{ascending:false}).limit(100);
+    if(error) throw error; dgRemotos=data||[];
+    if(!dgRemotos.length){ box.innerHTML='<div class="dg-empty">Ningún dispositivo reportó errores en los últimos 14 días.</div>'; return; }
+    box.innerHTML=dgRemotos.map(r=>{ const t=new Date(r.creado), dt=r.detalle||{};
+      return '<div><time>'+pad(t.getDate())+'/'+pad(t.getMonth()+1)+' '+pad(t.getHours())+':'+pad(t.getMinutes())+'</time><span class="t">'+escH(dt.tipo||'Error')+'</span>'+
+        escH(dt.msg||'')+'<br><small>'+escH(r.usuario||'Sin usuario')+(dt.dispositivo?' · '+escH(dt.dispositivo):'')+(dt.version?' · v'+escH(dt.version):'')+'</small></div>'; }).join('');
+  }catch(e){ box.innerHTML='<div class="dg-empty">No se pudieron leer los errores de otros dispositivos ('+escH((e&&e.message)||'sin conexión')+').</div>'; }
+}
+function diagInforme(){
+  const ic={ok:'✅',bad:'❌',warn:'⚠️',wait:'…'};
+  return ['*Diagnóstico · Control de Abastecimiento URIP III*','Versión '+APP_VERSION+' · '+new Date().toLocaleString('es-HN'),
+    'Dispositivo: '+diagDispositivo()+' · pantalla '+screen.width+'×'+screen.height+(esStandalone()?' · app instalada':''),'',
+    '*Funcionamiento*',...dgUltimo.f.map(x=>ic[x[0]]+' '+x[1]+': '+(x[2]||'')),'',
+    '*Seguridad*',...dgUltimo.s.map(x=>ic[x[0]]+' '+x[1]+': '+(x[2]||'')),'',
+    '*Errores en este dispositivo ('+DIAG.log.length+'):*',
+    ...(DIAG.log.length?DIAG.log.slice(-20).reverse().map(e=>'• ['+new Date(e.t).toLocaleString('es-HN')+'] '+e.tipo+': '+e.msg+(e.n>1?' ×'+e.n:'')):['Ninguno']),'',
+    '*Errores de otros dispositivos ('+dgRemotos.length+'):*',
+    ...(dgRemotos.length?dgRemotos.slice(0,20).map(r=>'• ['+new Date(r.creado).toLocaleString('es-HN')+'] '+(r.usuario||'—')+': '+((r.detalle&&r.detalle.msg)||'')):['Ninguno'])].join('\n');
+}
+$('#dgRecheck').addEventListener('click',diagRevisar);
+$('#dgCopy').addEventListener('click',async()=>{ if(!currentUser||!currentUser.super) return; const t=diagInforme();
+  try{ await navigator.clipboard.writeText(t); toast('Informe copiado'); }catch(_){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast('Informe copiado'); }catch(__){ toast('No se pudo copiar',true); } ta.remove(); } });
+$('#dgWa').addEventListener('click',()=>{ if(!currentUser||!currentUser.super) return; const t=diagInforme(); if(!abrirWhatsApp(t)) window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener'); });
+$('#dgClear').addEventListener('click',()=>{ if(!confirm('¿Borrar el registro de errores de este dispositivo?')) return; DIAG.log=[]; try{ localStorage.removeItem(DIAG.KEY); }catch(_){} diagPintarFab(); diagRevisar(); });
+diagPintarFab();
+
+/* =====================================================================
+   APP WEB: instalar ("Descargar la app web"), aviso de novedades y actualizaciones
+   Requiere los archivos manifest.webmanifest y sw.js junto a index.html (https).
+   ===================================================================== */
+let pwaPrompt=null;
+function esStandalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }
+const esIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+function pwaPintarBotones(){
+  const se=!esStandalone() && (!!pwaPrompt || esIOS());
+  document.querySelectorAll('[data-install]').forEach(b=>b.classList.toggle('hidden',!se));
+  const ni=$('#nvInstall'); if(ni){ ni.classList.toggle('hidden',esStandalone()); ni.querySelector('span').textContent=esStandalone()?'App instalada':'Descargar la app web'; }
+}
+async function instalarApp(){
+  if(esStandalone()){ toast('La app ya está instalada en este dispositivo'); return; }
+  if(pwaPrompt){ pwaPrompt.prompt(); try{ const r=await pwaPrompt.userChoice; if(r && r.outcome==='accepted') toast('Instalando la app…'); }catch(_){} pwaPrompt=null; pwaPintarBotones(); return; }
+  $('#nvIos').classList.remove('hidden');
+  if(!$('#nvModal').classList.contains('show')) $('#nvModal').classList.add('show');
+  if(!esIOS()) $('#nvIos').innerHTML='Para instalarla abra el menú del navegador (<b>⋮</b>) y elija <b>"Instalar aplicación"</b> o <b>"Agregar a la pantalla principal"</b>.';
+}
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); pwaPrompt=e; pwaPintarBotones(); });
+window.addEventListener('appinstalled',()=>{ pwaPrompt=null; pwaPintarBotones(); toast('App instalada'); });
+document.addEventListener('click',e=>{ if(e.target.closest('[data-install]')) instalarApp(); });
+$('#nvInstall').addEventListener('click',instalarApp);
+const cerrarNv=()=>{ $('#nvModal').classList.remove('show'); try{ localStorage.setItem('urip_version_vista',APP_VERSION); }catch(_){} };
+$('#nvClose').addEventListener('click',cerrarNv); $('#nvLater').addEventListener('click',cerrarNv);
+/* Novedades: se muestran una vez por versión */
+(function(){ let vista=''; try{ vista=localStorage.getItem('urip_version_vista')||''; }catch(_){}
+  if(vista!==APP_VERSION) setTimeout(()=>{ pwaPintarBotones(); $('#nvModal').classList.add('show'); },900); })();
+pwaPintarBotones();
+/* Service worker: modo sin conexión y aviso cuando hay una versión nueva publicada */
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      const avisar=w=>{ if(!w) return; $('#updBar').classList.remove('hidden');
+        $('#updGo').onclick=()=>{ w.postMessage('SKIP_WAITING'); $('#updGo').textContent='Actualizando…'; }; };
+      if(reg.waiting && navigator.serviceWorker.controller) avisar(reg.waiting);
+      reg.addEventListener('updatefound',()=>{ const w=reg.installing; if(!w) return;
+        w.addEventListener('statechange',()=>{ if(w.state==='installed' && navigator.serviceWorker.controller) avisar(w); }); });
+      setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
+    }).catch(e=>DIAG.add('App web','No se pudo activar el modo sin conexión: '+((e&&e.message)||e)));
+    let recargado=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(recargado) return; recargado=true;
+      try{ localStorage.removeItem('urip_version_vista'); }catch(_){} location.reload(); });
+  });
+}
+$('#updLater').addEventListener('click',()=>$('#updBar').classList.add('hidden'));
 </script>
 </body>
 </html>
