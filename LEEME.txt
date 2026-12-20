@@ -1,17 +1,20 @@
-CONTROL DE ABASTECIMIENTO · DIPOL URIP III · VERSIÓN 3.0
+CONTROL DE ABASTECIMIENTO · DIPOL URIP III · VERSIÓN 3.1
 
 QUÉ SUBIR (todo en la misma carpeta, junto a precios.json):
   index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
-  icon-maskable-512.png, apple-touch-icon.png   (_headers es opcional)
-  logo-dipol.svg y logo-dipol-1024.png son el logo para usar en documentos.
+  icon-maskable-512.png, apple-touch-icon.png, logo-dipol.webp   (_headers es opcional)
+  logo-dipol-1024.png es el escudo en alta resolución para documentos.
 
 IMPORTANTE
   1. La huella de seguridad (sha256) del script ya está actualizada en index.html.
      Si vuelve a cambiar el JavaScript, la app avisará en Diagnóstico > Seguridad (CSP)
      y en la consola (F12) aparece la huella nueva para copiarla.
-  2. Cada vez que publique otra versión, cambie VERSION en sw.js (por ejemplo 'v3.1').
+  2. Cada vez que publique otra versión, cambie VERSION en sw.js (por ejemplo 'v3.2').
      Así los usuarios ven "Hay una nueva versión" y luego el aviso "Descargar la app web".
   3. "Descargar la app web" y el modo sin conexión funcionan solo con https.
   4. Los errores de otros dispositivos se guardan en la auditoría (acción "error_app").
      La salida de reparación se registra como "rep_salida". Si su función
      registrar_auditoria solo acepta ciertas acciones, agregue esas dos.
+  5. Entrar con huella: cada usuario la activa en su teléfono tocando su nombre
+     (o en el aviso que aparece después de iniciar sesión). Funciona con https
+     en Android con Chrome actualizado y en iPhone con iOS 18 o más reciente.

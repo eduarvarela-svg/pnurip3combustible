@@ -9,7 +9,7 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1UcyPo1BF/VCEk7L3CcMJOG8gS+CrJ1gyyx58BAMUJI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UhVxIVuhfQellhVvaP+dc38OjUYSSq/KJOaO0J2BYeo=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a1f3d">
@@ -1943,8 +1943,8 @@
     background: radial-gradient(130% 55% at 50% -8%, #1c4176 0%, #0a1f3d 62%, #071731 100%); }
   #login.lg2 .lg-brand { display: contents; }
   #login.lg2 .lg-brand-in { grid-area: brand; width: 100%; max-width: 560px; text-align: center; padding: 30px 22px 66px; color: #fff; position: relative; }
-  #login.lg2 .lg-logo { width: 84px; height: 84px; margin: 0 auto 12px; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4)); animation: lgPop 0.7s var(--ease) both; }
-  #login.lg2 .lg-logo svg { width: 100%; height: 100%; display: block; }
+  #login.lg2 .lg-logo { width: 96px; height: 122px; margin: 0 auto 12px; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4)); animation: lgPop 0.7s var(--ease) both; }
+  #login.lg2 .lg-logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
   #login.lg2 .lg-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d9bf6c; }
   #login.lg2 .lg-brand h1 { margin: 4px 0 0; font-family: "Barlow Condensed", sans-serif; font-size: 31px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05; color: #fff; }
   #login.lg2 .lg-tag { margin: 8px auto 0; max-width: 340px; font-size: 13.5px; line-height: 1.45; color: #a9bbd6; }
@@ -1985,7 +1985,7 @@
     #login.lg2 { grid-template-columns: 46% 54%; grid-template-rows: auto 1fr; grid-template-areas: "brand main" "side main"; padding: 0;
       background: linear-gradient(90deg, transparent 46%, #eef2f6 46%), radial-gradient(90% 70% at 10% 0%, #1c4176 0%, #0a1f3d 60%, #071731 100%); }
     #login.lg2 .lg-brand-in { align-self: end; text-align: left; padding: 64px 56px 22px; }
-    #login.lg2 .lg-logo { width: 96px; height: 96px; margin: 0 0 20px; }
+    #login.lg2 .lg-logo { width: 128px; height: 162px; margin: 0 0 20px; }
     #login.lg2 .lg-brand h1 { font-size: 46px; }
     #login.lg2 .lg-tag { margin: 12px 0 0; max-width: 420px; font-size: 15px; }
     #login.lg2 .lg-feats { display: grid; gap: 11px; margin: 26px 0 0; padding: 0; list-style: none; }
@@ -2002,7 +2002,6 @@
     background: linear-gradient(135deg, rgba(11, 46, 99, 0.94), rgba(18, 72, 154, 0.9)); backdrop-filter: blur(6px);
     box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6); animation: nfIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .login-alert.dyn.t-mant-v { background: linear-gradient(135deg, rgba(110, 16, 16, 0.95), rgba(160, 30, 30, 0.9)); border-color: #c24141; }
-  .login-alert.dyn.t-fuel { background: linear-gradient(135deg, rgba(8, 70, 98, 0.95), rgba(18, 126, 152, 0.9)); border-color: #2aa8c4; }
   @keyframes nfIn { from { opacity: 0; transform: translateY(-16px) scale(0.97); } to { opacity: 1; transform: none; } }
   .nf-bell { position: relative; flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
     background: rgba(255, 255, 255, 0.12); font-size: 17px; line-height: 1; }
@@ -3905,7 +3904,7 @@
   }
   /*  ===== LOGO EN LA BARRA SUPERIOR =====  */
   header.top .brand .mark.mark-logo { padding: 0; border: 0; width: 38px; height: 38px; }
-  header.top .brand .mark.mark-logo svg { width: 100%; height: 100%; display: block; }
+  header.top .brand .mark.mark-logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
   /*  ===== REPORTE DE TALLER: MOTIVO Y PROPIETARIO =====  */
   .mr-motivo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .mr-motivo button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px;
@@ -3944,7 +3943,7 @@
   .dg-h { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #142d4e; letter-spacing: 0.02em; }
   /*  ===== NOVEDADES / ACTUALIZACIÓN / INSTALAR =====  */
   .nv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-  .nv-head svg { width: 56px; height: 56px; flex: none; }
+  .nv-head img { width: 56px; height: 70px; flex: none; object-fit: contain; }
   .nv-head b { display: block; font-size: 18px; color: #0a1f3d; }
   .nv-head span { font-size: 12.5px; color: #55657a; }
   .nv-list { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: #263746; line-height: 1.5; }
@@ -3955,6 +3954,22 @@
     box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55); border: 1px solid rgba(217, 191, 108, 0.4); }
   #updBar button { border: 0; border-radius: 8px; padding: 8px 12px; font: 600 12.5px "Inter", sans-serif; cursor: pointer; background: #d9bf6c; color: #1f1a08; white-space: nowrap; }
   #updBar button.ghost { background: transparent; color: #cdd8e8; }
+  /*  ===== ENTRAR CON HUELLA =====  */
+  .lg-huella { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 10px;
+    background: #fff; color: #0a1f3d; border: 1.5px solid #0a1f3d; font: 600 15px "Inter", sans-serif; cursor: pointer; }
+  .lg-huella:hover { background: #f1f5fa; }
+  .lg-huella svg { width: 26px; height: 26px; color: #1c4176; }
+  .lg-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 14px; font-size: 12px; color: #66768a; }
+  .lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: #e1e7ef; }
+  .hm-ico { width: 64px; height: 64px; margin: 2px auto 10px; border-radius: 50%; display: grid; place-items: center; background: #eef3fa; color: #1c4176; }
+  .hm-ico svg { width: 34px; height: 34px; }
+  .hm-t { text-align: center; font-size: 15px; font-weight: 600; color: #0a1f3d; margin: 0 0 8px; }
+  .perm-huella { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e4e9ef; display: flex; flex-direction: column; gap: 6px; }
+  .perm-huella small { color: #55657a; font-size: 12px; }
+  .perm-huella button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; border-radius: 8px; border: 1px solid #c9d3df;
+    background: #fff; color: #142d4e; font: 600 13px "Inter", sans-serif; cursor: pointer; }
+  .perm-huella button svg { width: 18px; height: 18px; }
+  .perm-huella button.on { border-color: #25845a; color: #1d6b48; }
 </style>
 </head>
 <body>
@@ -3964,7 +3979,7 @@
 <div id="login" class="lg2">
   <aside class="lg-brand">
     <div class="lg-brand-in">
-      <div class="lg-logo"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lgAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="lgAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="lgAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="lgAH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#lgAR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#lgAS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#lgAH)"/><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#lgAG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#lgAG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#lgAG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#lgAG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#lgAG)"/><path d="M11 82.5 20 80v20l-9-2.5 3.5-7.5Z" fill="#9b7b29"/><path d="M117 82.5 108 80v20l9-2.5-3.5-7.5Z" fill="#9b7b29"/><rect x="18" y="79" width="92" height="22" rx="2" fill="url(#lgAR)"/><rect x="20" y="81" width="88" height="18" rx="1.2" fill="#0a1f3d"/><path d="M30.47 82.95L36.83 82.95Q38.89 82.95 40.40 83.69Q41.90 84.44 42.71 85.81Q43.53 87.19 43.53 89.08Q43.53 90.97 42.71 92.34Q41.90 93.71 40.40 94.46Q38.89 95.20 36.83 95.20L30.47 95.20L30.47 95.03L30.70 95.03Q31.16 95.03 31.48 94.70Q31.80 94.38 31.82 93.92L31.82 84.23Q31.82 83.77 31.49 83.45Q31.16 83.13 30.70 83.13L30.49 83.13L30.47 82.95M36.62 83.69L34.45 83.69L34.45 94.47L36.62 94.47Q37.88 94.47 38.79 93.81Q39.70 93.15 40.19 91.95Q40.68 90.74 40.68 89.08Q40.68 87.41 40.19 86.20Q39.70 85 38.79 84.34Q37.88 83.69 36.62 83.69M48.71 93.92L48.71 84.23Q48.69 83.77 48.37 83.45Q48.05 83.13 47.59 83.13L47.36 83.13L47.36 82.95L52.68 82.95L52.68 83.13L52.46 83.13Q52 83.13 51.68 83.45Q51.35 83.77 51.34 84.23L51.34 93.92Q51.35 94.38 51.68 94.70Q52 95.03 52.46 95.03L52.68 95.03L52.68 95.20L47.36 95.20L47.36 95.03L47.59 95.03Q48.05 95.03 48.37 94.70Q48.69 94.38 48.71 93.92M57.94 93.92L57.94 84.23Q57.94 83.77 57.60 83.45Q57.27 83.13 56.82 83.13L56.61 83.13L56.59 82.95L62.43 82.95Q63.94 82.95 64.88 83.39Q65.81 83.83 66.27 84.59Q66.74 85.35 66.77 86.31Q66.81 87.20 66.48 87.94Q66.14 88.67 65.57 89.16Q64.99 89.65 64.25 89.87Q63.50 90.09 62.70 89.98Q61.91 89.86 61.16 89.37L61.16 89.20L61.38 89.20Q61.59 89.20 61.93 89.13Q62.28 89.06 62.65 88.87Q63.03 88.67 63.36 88.27Q63.69 87.87 63.87 87.20Q63.94 86.97 63.96 86.69Q63.99 86.40 63.97 86.15Q63.96 85.03 63.37 84.36Q62.78 83.69 61.72 83.69L60.56 83.69L60.56 93.92Q60.58 94.38 60.90 94.70Q61.23 95.03 61.68 95.03L61.91 95.03L61.91 95.20L56.59 95.20L56.59 95.03L56.82 95.03Q57.27 95.03 57.59 94.70Q57.92 94.38 57.94 93.92M77.42 82.70Q79.52 82.70 81.06 83.48Q82.61 84.26 83.46 85.68Q84.31 87.10 84.31 89.08Q84.31 91.03 83.46 92.46Q82.61 93.89 81.06 94.67Q79.52 95.45 77.42 95.45Q75.32 95.45 73.77 94.67Q72.22 93.89 71.38 92.47Q70.54 91.05 70.54 89.08Q70.54 87.12 71.38 85.69Q72.22 84.26 73.77 83.48Q75.32 82.70 77.42 82.70M77.42 94.71Q78.66 94.71 79.55 94.02Q80.44 93.33 80.93 92.07Q81.42 90.81 81.42 89.08Q81.42 87.34 80.93 86.08Q80.44 84.82 79.55 84.13Q78.66 83.44 77.42 83.44Q76.19 83.44 75.29 84.13Q74.39 84.82 73.90 86.08Q73.41 87.34 73.41 89.08Q73.41 90.81 73.90 92.07Q74.39 93.33 75.29 94.02Q76.19 94.71 77.42 94.71M97.89 91.61L98.07 91.61L97.26 95.20L88.20 95.20L88.20 95.03L88.43 95.03Q88.88 95.03 89.20 94.70Q89.53 94.38 89.55 93.92L89.55 84.23Q89.53 83.77 89.20 83.45Q88.88 83.13 88.43 83.13L88.20 83.13L88.20 82.95L93.52 82.95L93.52 83.13L93.29 83.13Q92.84 83.13 92.51 83.45Q92.19 83.77 92.17 84.23L92.17 94.45L94.46 94.45Q95.34 94.45 96 94.11Q96.67 93.77 97.14 93.13Q97.61 92.49 97.89 91.61" transform="translate(0 0.2)" fill="url(#lgAG)"/><path d="M45.24 105.46L47.32 105.46L47.32 105.53L47.20 105.53Q47.04 105.53 46.93 105.63Q46.82 105.73 46.82 105.89L46.82 108.63Q46.82 109.14 46.99 109.51Q47.16 109.89 47.47 110.09Q47.79 110.29 48.22 110.29Q48.66 110.29 48.98 110.10Q49.30 109.91 49.47 109.56Q49.64 109.20 49.64 108.72L49.64 105.89Q49.64 105.73 49.53 105.63Q49.42 105.53 49.26 105.53L49.15 105.53L49.15 105.46L50.66 105.46L50.66 105.53L50.54 105.53Q50.39 105.53 50.27 105.63Q50.16 105.73 50.16 105.89L50.16 108.68Q50.16 109.27 49.91 109.70Q49.67 110.13 49.20 110.37Q48.74 110.60 48.08 110.60Q47.32 110.60 46.79 110.37Q46.27 110.13 46 109.70Q45.74 109.28 45.74 108.69L45.74 105.89Q45.74 105.73 45.63 105.63Q45.52 105.53 45.36 105.53L45.24 105.53M53.06 109.97L53.06 105.99Q53.05 105.80 52.92 105.67Q52.79 105.53 52.60 105.53L52.51 105.53L52.51 105.46L54.98 105.46Q55.30 105.46 55.61 105.53Q55.92 105.60 56.16 105.76Q56.40 105.92 56.55 106.18Q56.69 106.44 56.69 106.82Q56.69 107.12 56.56 107.42Q56.44 107.72 56.18 107.93Q55.92 108.15 55.51 108.19Q55.74 108.26 55.93 108.45Q56.12 108.64 56.24 108.82Q56.25 108.84 56.33 108.95Q56.40 109.07 56.51 109.24Q56.62 109.41 56.75 109.58Q56.87 109.75 56.97 109.88Q57.13 110.08 57.26 110.19Q57.39 110.31 57.53 110.37Q57.68 110.42 57.86 110.43L57.86 110.50L57.16 110.50Q56.77 110.50 56.45 110.43Q56.13 110.36 55.89 110.20Q55.65 110.03 55.47 109.75Q55.41 109.66 55.34 109.53Q55.27 109.40 55.20 109.25Q55.13 109.10 55.06 108.96Q54.99 108.82 54.94 108.70Q54.89 108.58 54.87 108.52Q54.77 108.29 54.65 108.17Q54.52 108.06 54.38 108.04L54.38 107.97L54.60 107.97Q54.80 107.97 54.98 107.89Q55.16 107.81 55.31 107.63Q55.45 107.45 55.51 107.13Q55.52 107.07 55.53 106.98Q55.54 106.89 55.54 106.78Q55.52 106.27 55.28 106.03Q55.04 105.78 54.69 105.78Q54.59 105.77 54.47 105.77Q54.35 105.78 54.26 105.78L54.14 105.78L54.14 109.97Q54.14 110.16 54.28 110.29Q54.41 110.43 54.60 110.43L54.69 110.43L54.69 110.50L52.51 110.50L52.51 110.43L52.60 110.43Q52.79 110.43 52.92 110.29Q53.05 110.16 53.06 109.97M59.72 109.97L59.72 105.99Q59.71 105.80 59.58 105.67Q59.44 105.53 59.26 105.53L59.16 105.53L59.16 105.46L61.35 105.46L61.35 105.53L61.26 105.53Q61.07 105.53 60.94 105.67Q60.80 105.80 60.80 105.99L60.80 109.97Q60.80 110.16 60.94 110.29Q61.07 110.43 61.26 110.43L61.35 110.43L61.35 110.50L59.16 110.50L59.16 110.43L59.26 110.43Q59.44 110.43 59.58 110.29Q59.71 110.16 59.72 109.97M63.83 109.97L63.83 105.99Q63.83 105.80 63.69 105.67Q63.55 105.53 63.36 105.53L63.28 105.53L63.27 105.46L65.68 105.46Q66.29 105.46 66.68 105.64Q67.07 105.82 67.26 106.13Q67.45 106.45 67.46 106.84Q67.48 107.21 67.34 107.51Q67.20 107.81 66.96 108.02Q66.73 108.22 66.42 108.31Q66.11 108.40 65.79 108.35Q65.46 108.30 65.15 108.10L65.15 108.03L65.24 108.03Q65.33 108.03 65.47 108Q65.61 107.97 65.77 107.89Q65.92 107.81 66.06 107.65Q66.19 107.48 66.27 107.21Q66.29 107.12 66.31 107Q66.32 106.88 66.31 106.78Q66.30 106.32 66.06 106.04Q65.82 105.76 65.38 105.76L64.91 105.76L64.91 109.97Q64.91 110.16 65.05 110.29Q65.18 110.43 65.37 110.43L65.46 110.43L65.46 110.50L63.27 110.50L63.27 110.43L63.36 110.43Q63.55 110.43 63.68 110.29Q63.82 110.16 63.83 109.97M72.93 109.97L72.93 105.99Q72.92 105.80 72.79 105.67Q72.65 105.53 72.47 105.53L72.37 105.53L72.37 105.46L74.56 105.46L74.56 105.53L74.47 105.53Q74.28 105.53 74.15 105.67Q74.01 105.80 74.01 105.99L74.01 109.97Q74.01 110.16 74.15 110.29Q74.28 110.43 74.47 110.43L74.56 110.43L74.56 110.50L72.37 110.50L72.37 110.43L72.47 110.43Q72.65 110.43 72.79 110.29Q72.92 110.16 72.93 109.97M77.01 109.97L77.01 105.99Q77.01 105.80 76.87 105.67Q76.74 105.53 76.55 105.53L76.46 105.53L76.46 105.46L78.65 105.46L78.65 105.53L78.55 105.53Q78.37 105.53 78.23 105.67Q78.10 105.80 78.09 105.99L78.09 109.97Q78.10 110.16 78.23 110.29Q78.37 110.43 78.55 110.43L78.65 110.43L78.65 110.50L76.46 110.50L76.46 110.43L76.55 110.43Q76.74 110.43 76.87 110.29Q77.01 110.16 77.01 109.97M81.10 109.97L81.10 105.99Q81.09 105.80 80.96 105.67Q80.83 105.53 80.64 105.53L80.55 105.53L80.55 105.46L82.73 105.46L82.73 105.53L82.64 105.53Q82.45 105.53 82.32 105.67Q82.19 105.80 82.18 105.99L82.18 109.97Q82.19 110.16 82.32 110.29Q82.45 110.43 82.64 110.43L82.73 110.43L82.73 110.50L80.55 110.50L80.55 110.43L80.64 110.43Q80.83 110.43 80.96 110.29Q81.09 110.16 81.10 109.97" fill="#d6b45c" fill-opacity=".9"/></svg></div>
+      <div class="lg-logo"><img src="logo-dipol.webp" alt="Escudo Policía Nacional DIPOL · Control de Abastecimiento URIP III" class="lg-logo-img" decoding="async"></div>
       <div class="lg-kicker">DIPOL · URIP III LA PAZ</div>
       <h1>Control de Abastecimiento</h1>
       <p class="lg-tag">Combustible, kilometraje y mantenimiento de la flota en un solo lugar.</p>
@@ -4027,6 +4042,10 @@
       </div>
 
       <div id="loginPane">
+      <div id="huellaWrap" class="hidden">
+        <button type="button" class="btn lg-huella" id="huellaBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg><span id="huellaTxt">Entrar con huella</span></button>
+        <div class="lg-or"><span>o con su correo y contraseña</span></div>
+      </div>
       <div class="field"><label for="u">Correo</label>
         <div class="inp-ico">
         <input id="u" maxlength="120" type="email" autocomplete="username" placeholder="usuario@ejemplo.com"></div></div>
@@ -4125,7 +4144,7 @@
     <p>Los precios del combustible se obtienen de publicaciones oficiales y no contienen datos personales.</p>
 
     <h2>6. Información guardada en su dispositivo</h2>
-    <p>Para funcionar, la aplicación guarda en el navegador la sesión iniciada, el control de intentos fallidos de acceso, los vehículos guardados del abastecimiento con orden, los talleres y propietarios usados recientemente y un registro técnico de errores (diagnóstico) que solo se comparte si usted lo envía. Puede borrarlos cerrando sesión y limpiando los datos del sitio en su navegador.</p>
+    <p>Para funcionar, la aplicación guarda en el navegador la sesión iniciada, el control de intentos fallidos de acceso, los vehículos guardados del abastecimiento con orden, los talleres y propietarios usados recientemente un registro técnico de errores (diagnóstico) y, si activa la entrada con huella, un acceso cifrado que solo se abre con la huella del dispositivo. La app nunca ve ni guarda su huella: la verifica el teléfono. Puede borrarlos cerrando sesión y limpiando los datos del sitio en su navegador.</p>
 
     <h2>7. Quién puede ver la información</h2>
     <ul>
@@ -4165,7 +4184,7 @@
 <div id="orderView" class="hidden">
   <header class="top">
     <div class="nav-row">
-      <div class="brand"><div class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="hdAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="hdAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="hdAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="hdAH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#hdAR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#hdAS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#hdAH)"/><g transform="translate(0 10)"><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#hdAG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#hdAG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#hdAG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#hdAG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#hdAG)"/></g></svg></div><div class="brand-txt"><h2><span class="t-full">Abastecimiento con orden</span><span class="t-short">Con orden</span></h2><small>URIP III · Vehículos externos</small></div></div>
+      <div class="brand"><div class="mark mark-logo" aria-hidden="true"><img src="logo-dipol.webp" alt=""></div><div class="brand-txt"><h2><span class="t-full">Abastecimiento con orden</span><span class="t-short">Con orden</span></h2><small>URIP III · Vehículos externos</small></div></div>
       <div class="who"><div class="avatar" aria-hidden="true">EX</div><button class="logout" id="ordExit"><span>Salir</span></button></div>
     </div>
   </header>
@@ -4242,7 +4261,7 @@
 <div id="app" class="hidden">
   <header class="top">
     <div class="nav-row">
-      <div class="brand"><div class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="hdBR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="hdBS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="hdBG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="hdBH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#hdBR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#hdBS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#hdBH)"/><g transform="translate(0 10)"><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#hdBG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#hdBG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#hdBG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#hdBG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#hdBG)"/></g></svg></div><div class="brand-txt"><h2><span class="t-full">Control de Abastecimiento</span><span class="t-short">Abastecimiento</span></h2><small>URIP III · La Paz</small></div></div>
+      <div class="brand"><div class="mark mark-logo" aria-hidden="true"><img src="logo-dipol.webp" alt=""></div><div class="brand-txt"><h2><span class="t-full">Control de Abastecimiento</span><span class="t-short">Abastecimiento</span></h2><small>URIP III · La Paz</small></div></div>
       <div class="who">
         <button class="who-id" type="button" id="whoBtn" aria-haspopup="true" aria-expanded="false" title="Ver rol y permisos">
           <div class="avatar" id="uAvatar" aria-hidden="true">U</div>
@@ -4686,7 +4705,7 @@
         </div>
       </div>
     </div>
-      <footer class="app-foot">&copy; 2026 Eduar Varela · Versión 3.0 · <button type="button" class="link-priv" data-open-privacy>Política de privacidad</button> <button type="button" class="link-priv hidden" data-install>· Descargar la app web</button></footer>
+      <footer class="app-foot">&copy; 2026 Eduar Varela · Versión 3.1 · <button type="button" class="link-priv" data-open-privacy>Política de privacidad</button> <button type="button" class="link-priv hidden" data-install>· Descargar la app web</button></footer>
   </main>
 </div>
 
@@ -4899,11 +4918,12 @@
 <!-- NOVEDADES DE LA VERSIÓN + DESCARGAR LA APP WEB -->
 <div class="modal" id="nvModal">
   <div class="modal-box" style="max-width:520px">
-    <div class="mh"><h4>Actualización 3.0</h4><button class="x" type="button" aria-label="Cerrar" id="nvClose">Cerrar</button></div>
+    <div class="mh"><h4>Actualización 3.1</h4><button class="x" type="button" aria-label="Cerrar" id="nvClose">Cerrar</button></div>
     <div class="mb">
-      <div class="nv-head"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="nvAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset=".45" stop-color="#d4b25a"/><stop offset="1" stop-color="#8f7124"/></linearGradient><linearGradient id="nvAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a85"/><stop offset=".6" stop-color="#0f2b55"/><stop offset="1" stop-color="#081a35"/></linearGradient><linearGradient id="nvAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9ad"/><stop offset=".5" stop-color="#d6b45c"/><stop offset="1" stop-color="#a5852f"/></linearGradient><linearGradient id="nvAH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M64 4 114 20v38c0 32-21 54-50 66C35 112 14 90 14 58V20Z" fill="url(#nvAR)"/><path d="M64 9.5 109 24v34c0 28.5-18.6 48.4-45 59.6C37.6 106.4 19 86.5 19 58V24Z" fill="url(#nvAS)"/><path d="M64 14 104.5 27v31c0 25.8-16.6 43.8-40.5 54.3C40.1 101.8 23.5 83.8 23.5 58V27Z" fill="none" stroke="#d6b45c" stroke-opacity=".45" stroke-width="1"/><path d="M64 9.5 109 24v6C80 34 52 52 19 76V24Z" fill="url(#nvAH)"/><path d="M45.00 22.10L45.71 24.03L47.76 24.10L46.14 25.37L46.70 27.35L45.00 26.20L43.30 27.35L43.86 25.37L42.24 24.10L44.29 24.03ZM54.50 18.70L55.21 20.63L57.26 20.70L55.64 21.97L56.20 23.95L54.50 22.80L52.80 23.95L53.36 21.97L51.74 20.70L53.79 20.63ZM64.00 17.50L64.71 19.43L66.76 19.50L65.14 20.77L65.70 22.75L64.00 21.60L62.30 22.75L62.86 20.77L61.24 19.50L63.29 19.43ZM73.50 18.70L74.21 20.63L76.26 20.70L74.64 21.97L75.20 23.95L73.50 22.80L71.80 23.95L72.36 21.97L70.74 20.70L72.79 20.63ZM83.00 22.10L83.71 24.03L85.76 24.10L84.14 25.37L84.70 27.35L83.00 26.20L81.30 27.35L81.86 25.37L80.24 24.10L82.29 24.03Z" fill="url(#nvAG)"/><path d="M50 31h18a4 4 0 0 1 4 4v35H46V35a4 4 0 0 1 4-4Z" fill="url(#nvAG)"/><rect x="50.5" y="35.5" width="17" height="10.5" rx="1.6" fill="#0b2246"/><rect x="53" y="39.6" width="8.5" height="2.4" rx="1.2" fill="#d6b45c"/><path d="M59 50.5c-1 2.7-4.6 6.2-4.6 9.3a4.6 4.6 0 0 0 9.2 0c0-3.1-3.6-6.6-4.6-9.3Z" fill="#0b2246"/><rect x="42" y="69" width="34" height="5.5" rx="1.6" fill="url(#nvAG)"/><path d="M72 41h4.5a4 4 0 0 1 4 4v15.5a3.4 3.4 0 0 0 6.8 0V42.5" fill="none" stroke="url(#nvAG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.2 33.5h4.4a1.6 1.6 0 0 1 1.6 1.6v8.6h-7.6v-8.6a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#nvAG)"/><path d="M11 82.5 20 80v20l-9-2.5 3.5-7.5Z" fill="#9b7b29"/><path d="M117 82.5 108 80v20l9-2.5-3.5-7.5Z" fill="#9b7b29"/><rect x="18" y="79" width="92" height="22" rx="2" fill="url(#nvAR)"/><rect x="20" y="81" width="88" height="18" rx="1.2" fill="#0a1f3d"/><path d="M30.47 82.95L36.83 82.95Q38.89 82.95 40.40 83.69Q41.90 84.44 42.71 85.81Q43.53 87.19 43.53 89.08Q43.53 90.97 42.71 92.34Q41.90 93.71 40.40 94.46Q38.89 95.20 36.83 95.20L30.47 95.20L30.47 95.03L30.70 95.03Q31.16 95.03 31.48 94.70Q31.80 94.38 31.82 93.92L31.82 84.23Q31.82 83.77 31.49 83.45Q31.16 83.13 30.70 83.13L30.49 83.13L30.47 82.95M36.62 83.69L34.45 83.69L34.45 94.47L36.62 94.47Q37.88 94.47 38.79 93.81Q39.70 93.15 40.19 91.95Q40.68 90.74 40.68 89.08Q40.68 87.41 40.19 86.20Q39.70 85 38.79 84.34Q37.88 83.69 36.62 83.69M48.71 93.92L48.71 84.23Q48.69 83.77 48.37 83.45Q48.05 83.13 47.59 83.13L47.36 83.13L47.36 82.95L52.68 82.95L52.68 83.13L52.46 83.13Q52 83.13 51.68 83.45Q51.35 83.77 51.34 84.23L51.34 93.92Q51.35 94.38 51.68 94.70Q52 95.03 52.46 95.03L52.68 95.03L52.68 95.20L47.36 95.20L47.36 95.03L47.59 95.03Q48.05 95.03 48.37 94.70Q48.69 94.38 48.71 93.92M57.94 93.92L57.94 84.23Q57.94 83.77 57.60 83.45Q57.27 83.13 56.82 83.13L56.61 83.13L56.59 82.95L62.43 82.95Q63.94 82.95 64.88 83.39Q65.81 83.83 66.27 84.59Q66.74 85.35 66.77 86.31Q66.81 87.20 66.48 87.94Q66.14 88.67 65.57 89.16Q64.99 89.65 64.25 89.87Q63.50 90.09 62.70 89.98Q61.91 89.86 61.16 89.37L61.16 89.20L61.38 89.20Q61.59 89.20 61.93 89.13Q62.28 89.06 62.65 88.87Q63.03 88.67 63.36 88.27Q63.69 87.87 63.87 87.20Q63.94 86.97 63.96 86.69Q63.99 86.40 63.97 86.15Q63.96 85.03 63.37 84.36Q62.78 83.69 61.72 83.69L60.56 83.69L60.56 93.92Q60.58 94.38 60.90 94.70Q61.23 95.03 61.68 95.03L61.91 95.03L61.91 95.20L56.59 95.20L56.59 95.03L56.82 95.03Q57.27 95.03 57.59 94.70Q57.92 94.38 57.94 93.92M77.42 82.70Q79.52 82.70 81.06 83.48Q82.61 84.26 83.46 85.68Q84.31 87.10 84.31 89.08Q84.31 91.03 83.46 92.46Q82.61 93.89 81.06 94.67Q79.52 95.45 77.42 95.45Q75.32 95.45 73.77 94.67Q72.22 93.89 71.38 92.47Q70.54 91.05 70.54 89.08Q70.54 87.12 71.38 85.69Q72.22 84.26 73.77 83.48Q75.32 82.70 77.42 82.70M77.42 94.71Q78.66 94.71 79.55 94.02Q80.44 93.33 80.93 92.07Q81.42 90.81 81.42 89.08Q81.42 87.34 80.93 86.08Q80.44 84.82 79.55 84.13Q78.66 83.44 77.42 83.44Q76.19 83.44 75.29 84.13Q74.39 84.82 73.90 86.08Q73.41 87.34 73.41 89.08Q73.41 90.81 73.90 92.07Q74.39 93.33 75.29 94.02Q76.19 94.71 77.42 94.71M97.89 91.61L98.07 91.61L97.26 95.20L88.20 95.20L88.20 95.03L88.43 95.03Q88.88 95.03 89.20 94.70Q89.53 94.38 89.55 93.92L89.55 84.23Q89.53 83.77 89.20 83.45Q88.88 83.13 88.43 83.13L88.20 83.13L88.20 82.95L93.52 82.95L93.52 83.13L93.29 83.13Q92.84 83.13 92.51 83.45Q92.19 83.77 92.17 84.23L92.17 94.45L94.46 94.45Q95.34 94.45 96 94.11Q96.67 93.77 97.14 93.13Q97.61 92.49 97.89 91.61" transform="translate(0 0.2)" fill="url(#nvAG)"/><path d="M45.24 105.46L47.32 105.46L47.32 105.53L47.20 105.53Q47.04 105.53 46.93 105.63Q46.82 105.73 46.82 105.89L46.82 108.63Q46.82 109.14 46.99 109.51Q47.16 109.89 47.47 110.09Q47.79 110.29 48.22 110.29Q48.66 110.29 48.98 110.10Q49.30 109.91 49.47 109.56Q49.64 109.20 49.64 108.72L49.64 105.89Q49.64 105.73 49.53 105.63Q49.42 105.53 49.26 105.53L49.15 105.53L49.15 105.46L50.66 105.46L50.66 105.53L50.54 105.53Q50.39 105.53 50.27 105.63Q50.16 105.73 50.16 105.89L50.16 108.68Q50.16 109.27 49.91 109.70Q49.67 110.13 49.20 110.37Q48.74 110.60 48.08 110.60Q47.32 110.60 46.79 110.37Q46.27 110.13 46 109.70Q45.74 109.28 45.74 108.69L45.74 105.89Q45.74 105.73 45.63 105.63Q45.52 105.53 45.36 105.53L45.24 105.53M53.06 109.97L53.06 105.99Q53.05 105.80 52.92 105.67Q52.79 105.53 52.60 105.53L52.51 105.53L52.51 105.46L54.98 105.46Q55.30 105.46 55.61 105.53Q55.92 105.60 56.16 105.76Q56.40 105.92 56.55 106.18Q56.69 106.44 56.69 106.82Q56.69 107.12 56.56 107.42Q56.44 107.72 56.18 107.93Q55.92 108.15 55.51 108.19Q55.74 108.26 55.93 108.45Q56.12 108.64 56.24 108.82Q56.25 108.84 56.33 108.95Q56.40 109.07 56.51 109.24Q56.62 109.41 56.75 109.58Q56.87 109.75 56.97 109.88Q57.13 110.08 57.26 110.19Q57.39 110.31 57.53 110.37Q57.68 110.42 57.86 110.43L57.86 110.50L57.16 110.50Q56.77 110.50 56.45 110.43Q56.13 110.36 55.89 110.20Q55.65 110.03 55.47 109.75Q55.41 109.66 55.34 109.53Q55.27 109.40 55.20 109.25Q55.13 109.10 55.06 108.96Q54.99 108.82 54.94 108.70Q54.89 108.58 54.87 108.52Q54.77 108.29 54.65 108.17Q54.52 108.06 54.38 108.04L54.38 107.97L54.60 107.97Q54.80 107.97 54.98 107.89Q55.16 107.81 55.31 107.63Q55.45 107.45 55.51 107.13Q55.52 107.07 55.53 106.98Q55.54 106.89 55.54 106.78Q55.52 106.27 55.28 106.03Q55.04 105.78 54.69 105.78Q54.59 105.77 54.47 105.77Q54.35 105.78 54.26 105.78L54.14 105.78L54.14 109.97Q54.14 110.16 54.28 110.29Q54.41 110.43 54.60 110.43L54.69 110.43L54.69 110.50L52.51 110.50L52.51 110.43L52.60 110.43Q52.79 110.43 52.92 110.29Q53.05 110.16 53.06 109.97M59.72 109.97L59.72 105.99Q59.71 105.80 59.58 105.67Q59.44 105.53 59.26 105.53L59.16 105.53L59.16 105.46L61.35 105.46L61.35 105.53L61.26 105.53Q61.07 105.53 60.94 105.67Q60.80 105.80 60.80 105.99L60.80 109.97Q60.80 110.16 60.94 110.29Q61.07 110.43 61.26 110.43L61.35 110.43L61.35 110.50L59.16 110.50L59.16 110.43L59.26 110.43Q59.44 110.43 59.58 110.29Q59.71 110.16 59.72 109.97M63.83 109.97L63.83 105.99Q63.83 105.80 63.69 105.67Q63.55 105.53 63.36 105.53L63.28 105.53L63.27 105.46L65.68 105.46Q66.29 105.46 66.68 105.64Q67.07 105.82 67.26 106.13Q67.45 106.45 67.46 106.84Q67.48 107.21 67.34 107.51Q67.20 107.81 66.96 108.02Q66.73 108.22 66.42 108.31Q66.11 108.40 65.79 108.35Q65.46 108.30 65.15 108.10L65.15 108.03L65.24 108.03Q65.33 108.03 65.47 108Q65.61 107.97 65.77 107.89Q65.92 107.81 66.06 107.65Q66.19 107.48 66.27 107.21Q66.29 107.12 66.31 107Q66.32 106.88 66.31 106.78Q66.30 106.32 66.06 106.04Q65.82 105.76 65.38 105.76L64.91 105.76L64.91 109.97Q64.91 110.16 65.05 110.29Q65.18 110.43 65.37 110.43L65.46 110.43L65.46 110.50L63.27 110.50L63.27 110.43L63.36 110.43Q63.55 110.43 63.68 110.29Q63.82 110.16 63.83 109.97M72.93 109.97L72.93 105.99Q72.92 105.80 72.79 105.67Q72.65 105.53 72.47 105.53L72.37 105.53L72.37 105.46L74.56 105.46L74.56 105.53L74.47 105.53Q74.28 105.53 74.15 105.67Q74.01 105.80 74.01 105.99L74.01 109.97Q74.01 110.16 74.15 110.29Q74.28 110.43 74.47 110.43L74.56 110.43L74.56 110.50L72.37 110.50L72.37 110.43L72.47 110.43Q72.65 110.43 72.79 110.29Q72.92 110.16 72.93 109.97M77.01 109.97L77.01 105.99Q77.01 105.80 76.87 105.67Q76.74 105.53 76.55 105.53L76.46 105.53L76.46 105.46L78.65 105.46L78.65 105.53L78.55 105.53Q78.37 105.53 78.23 105.67Q78.10 105.80 78.09 105.99L78.09 109.97Q78.10 110.16 78.23 110.29Q78.37 110.43 78.55 110.43L78.65 110.43L78.65 110.50L76.46 110.50L76.46 110.43L76.55 110.43Q76.74 110.43 76.87 110.29Q77.01 110.16 77.01 109.97M81.10 109.97L81.10 105.99Q81.09 105.80 80.96 105.67Q80.83 105.53 80.64 105.53L80.55 105.53L80.55 105.46L82.73 105.46L82.73 105.53L82.64 105.53Q82.45 105.53 82.32 105.67Q82.19 105.80 82.18 105.99L82.18 109.97Q82.19 110.16 82.32 110.29Q82.45 110.43 82.64 110.43L82.73 110.43L82.73 110.50L80.55 110.50L80.55 110.43L80.64 110.43Q80.83 110.43 80.96 110.29Q81.09 110.16 81.10 109.97" fill="#d6b45c" fill-opacity=".9"/></svg><div><b>Control de Abastecimiento</b><span>DIPOL · URIP III La Paz · versión 3.0</span></div></div>
+      <div class="nv-head"><img src="logo-dipol.webp" alt="Escudo DIPOL" class="nv-logo" decoding="async"><div><b>Control de Abastecimiento</b><span>DIPOL · URIP III La Paz · versión 3.1</span></div></div>
       <ul class="nv-list">
-        <li>Nuevo inicio de sesión y nuevo logo.</li>
+        <li><b>Entrar con huella</b>: después de iniciar sesión, toque su nombre y active la huella.</li>
+        <li>Nuevo escudo de la app y nuevo inicio de sesión.</li>
         <li>Reporte de taller: elija <b>Mantenimiento preventivo</b> o <b>Reparación</b> e indique el <b>propietario del vehículo</b>.</li>
         <li>Todos los botones de Reportes descargan según el período o rango de fechas elegido.</li>
         <li>Sección <b>Diagnóstico</b> (super usuario): funcionamiento, seguridad y errores de todos los dispositivos.</li>
@@ -4921,6 +4941,22 @@
 
 <!-- AVISO: HAY UNA VERSIÓN NUEVA -->
 <div id="updBar" class="hidden" role="status"><span>Hay una nueva versión de la app.</span><button type="button" id="updGo">Actualizar</button><button type="button" class="ghost" id="updLater">Luego</button></div>
+
+<!-- OFRECER ENTRADA CON HUELLA -->
+<div class="modal" id="huellaModal">
+  <div class="modal-box" style="max-width:460px">
+    <div class="mh"><h4>Entrar con huella</h4><button class="x" type="button" aria-label="Cerrar" id="hmClose">Cerrar</button></div>
+    <div class="mb">
+      <div class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></div>
+      <p class="hm-t">¿Quiere entrar la próxima vez con la huella o el bloqueo de pantalla de este dispositivo?</p>
+      <p class="crud-note">La app nunca ve ni guarda su huella: el teléfono la verifica. Solo se guarda en este dispositivo un acceso cifrado que únicamente se abre con su huella. Se puede desactivar cuando quiera tocando su nombre.</p>
+      <div class="share-btns">
+        <button class="btn" id="hmYes" type="button"><span>Activar huella</span></button>
+        <button class="btn ghost" id="hmNo" type="button">Ahora no</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 /* Anti-clickjacking: la app no funciona dentro del marco (iframe) de otra página */
@@ -5254,6 +5290,7 @@ function mostrarLogin(){
   cargarAlertaLogin();
 }
 function cerrarSesion(motivo){
+  if(huellaMia()){ huellaCerrar(motivo); return; }   /* con huella: se guarda el acceso cifrado */
   /* Primero se borra la sesión del dispositivo; aunque algo falle, la pantalla vuelve al inicio */
   const reg=currentUser?auditar(motivo==='inactividad'?'cierre_inactividad':'cierre_sesion',null):Promise.resolve();
   if(sb){ try{ Promise.race([reg,new Promise(r=>setTimeout(r,1200))]).finally(()=>{ sb.auth.signOut({scope:'local'}).catch(()=>{}); }); }catch(_){} }
@@ -5306,6 +5343,7 @@ async function afterLogin(user){
   refreshMantAlerts();
   $('#uRole').classList.toggle('admin',currentUser.rol==='admin');
   if(currentUser.rol==='admin')showAdmin(); else showOperador();
+  huellaOfrecer();
 }
 
 /* ---------- Flujo de abastecer ---------- */
@@ -6932,20 +6970,17 @@ cargarPrecios();
 /* Aviso de mantenimiento en la pantalla de inicio de sesión.
    Usa la función pública "alertas_mantenimiento" de Supabase (solo marca/modelo y km, sin placas).
    Si no existe, muestra el último aviso visto en este dispositivo. */
-/* Notificaciones dinámicas del login: rotan solas (mantenimiento, combustible, saludo); tocar pasa a la siguiente */
+/* Notificaciones dinámicas del login: rotan solas (mantenimiento y saludo); tocar pasa a la siguiente */
 let nfLista=[], nfIdx=0, nfTimer=null;
 const NF_MS=4500;
 const NF_SVG=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const NF_LLAVE=NF_SVG('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>');
-const NF_GAS=NF_SVG('<path d="M3 22h12M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/>');
 const NF_ESCUDO=NF_SVG('<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>');
 function construirNotis(lista){
   const out=[];
   (lista||[]).slice(0,6).forEach(x=>{ const v=Number(x.faltan)<=0;
     out.push({t:v?'t-mant-v':'t-mant', ico:NF_LLAVE, h:v?'Mantenimiento vencido':'Mantenimiento preventivo',
       m:escH(x.vehiculo)+': '+(v?'vencido por '+fmtKm(Math.abs(x.faltan))+' km':'faltan '+fmtKm(x.faltan)+' km')}); });
-  const f=($('#fuelSub')&&$('#fuelSub').textContent.trim())||'';
-  if(f) out.push({t:'t-fuel', ico:NF_GAS, h:'Precios del combustible', m:escH(f)});
   out.push({t:'t-saludo', ico:NF_ESCUDO, h:saludoHora(), m:'Conduzca con precaución y use siempre el cinturón de seguridad.'});
   return out;
 }
@@ -6980,8 +7015,7 @@ async function cargarAlertaLogin(){
   if(sb){ try{ const r=await sb.rpc('alertas_mantenimiento'); if(!r.error && Array.isArray(r.data)) lista=r.data; }catch(_){} }
   if(lista===null){ try{ const c=JSON.parse(localStorage.getItem('urip_alertas')||'null'); if(c && Date.now()-c.t<7*864e5) lista=c.a; }catch(_){} }
   pintarAlertaLogin(lista);
-  /* Los precios del combustible llegan después: se agregan a las notificaciones cuando estén listos */
-  setTimeout(()=>{ const f=$('#fuelSub')&&$('#fuelSub').textContent.trim(); if(f && !nfLista.some(x=>x.t==='t-fuel')){ const i=nfIdx; nfLista=construirNotis(lista); nfIdx=i%nfLista.length; } },3000);
+
 }
 cargarAlertaLogin();
 /* Saludo del login con el nombre del último usuario (o el del correo que se escribe) y la fecha de hoy */
@@ -7087,7 +7121,7 @@ const AU_TIPOS={
   inicio_sesion:{n:'Inicio de sesión',ico:AU_I.llave,c:'#142D4E'}, cierre_sesion:{n:'Cierre de sesión',ico:AU_I.salir,c:'#263746'},
   cierre_inactividad:{n:'Cierre por inactividad',ico:AU_I.reloj,c:'#5A6474'}, exportar_excel:{n:'Descargó Excel',ico:AU_I.descarga,c:'#25845A'},
   exportar_pdf:{n:'Descargó PDF',ico:AU_I.descarga,c:'#8A2D2D'}, compartir_reporte:{n:'Compartió reporte',ico:AU_I.enviar,c:'#1D3D64'},
-  mant_entrada:{n:'Entrada a taller',ico:AU_I.llaveIng,c:'#B69A42'}, rep_salida:{n:'Salida de reparación',ico:AU_I.llaveIng,c:'#25845A'}, error_app:{n:'Error de la app',ico:AU_I.punto,c:'#B42318'}, cambio_clave:{n:'Restableció contraseña',ico:AU_I.llave,c:'#8A2D2D'}, inglosa:{n:'Abrió citas INGLOSA',ico:AU_I.externo,c:'#263746'}
+  mant_entrada:{n:'Entrada a taller',ico:AU_I.llaveIng,c:'#B69A42'}, rep_salida:{n:'Salida de reparación',ico:AU_I.llaveIng,c:'#25845A'}, error_app:{n:'Error de la app',ico:AU_I.punto,c:'#B42318'}, huella_activada:{n:'Activó huella',ico:AU_I.llave,c:'#25845A'}, huella_desactivada:{n:'Desactivó huella',ico:AU_I.llave,c:'#5A6474'}, cambio_clave:{n:'Restableció contraseña',ico:AU_I.llave,c:'#8A2D2D'}, inglosa:{n:'Abrió citas INGLOSA',ico:AU_I.externo,c:'#263746'}
 };
 const auTipo=a=>AU_TIPOS[a]||{n:String(a||'Otro').replace(/_/g,' '),ico:AU_I.punto,c:'#5A6474'};
 let auDatos=[], auPeriodo='7', auMostrar=60;
@@ -7304,6 +7338,7 @@ function pintarPermisos(){
   const no='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   $('#permPop').innerHTML='<header><b>'+escH(currentUser.nombre)+'</b><span>'+escH(currentUser.email||'')+'</span></header>'+
     '<h5>Rol: '+escH($('#uRole').textContent)+'</h5><ul>'+PERMISOS.map(([r,t])=>'<li class="'+(nivel>=req[r]?'':'no')+'">'+(nivel>=req[r]?ok:no)+escH(t)+'</li>').join('')+'</ul>';
+  huellaPintarMenu();
 }
 $('#whoBtn').addEventListener('click',e=>{ e.stopPropagation(); const p=$('#permPop'); const abrir=p.classList.contains('hidden');
   if(abrir) pintarPermisos(); p.classList.toggle('hidden',!abrir); $('#whoBtn').setAttribute('aria-expanded',abrir); });
@@ -8233,7 +8268,7 @@ document.addEventListener('pointerdown',e=>{
    Funcionamiento, seguridad, errores de este dispositivo y errores reportados
    por los demás dispositivos (guardados en la auditoría como "error_app").
    ===================================================================== */
-const APP_VERSION='3.0';
+const APP_VERSION='3.1';
 /* Número rojo en el menú: errores de las últimas 24 horas en este dispositivo (los avisos no cuentan) */
 function diagPintarFab(){ const f=document.getElementById('diagTab'); if(!f) return; const lim=Date.now()-864e5;
   const n=DIAG.log.filter(e=>e.tipo!=='Aviso' && +new Date(e.t)>lim).length;
@@ -8255,6 +8290,7 @@ function diagSeguridad(){
   L.push(['ok','Bloqueo por intentos fallidos','Después de '+SEG_MAX_INTENTOS+' intentos de inicio de sesión']);
   let claves=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/pass|clave|contrase|secret/i.test(k)) claves.push(k); } }catch(_){}
   L.push([claves.length?'bad':'ok','Datos en el navegador',claves.length?'Hay datos sospechosos guardados: '+claves.join(', '):'No se guardan contraseñas en el navegador']);
+  { const hr=huellaLeer(); L.push(['ok','Entrada con huella',hr&&hr.pub?'Activa en este dispositivo · acceso cifrado que solo abre la huella (la app no ve la huella)':'No activada en este dispositivo']); }
   L.push([currentUser&&currentUser.super?'ok':'bad','Acceso a esta sección','Solo super usuarios · la base de datos también lo limita (RLS)']);
   return L;
 }
@@ -8368,6 +8404,136 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   });
 }
 $('#updLater').addEventListener('click',()=>$('#updBar').classList.add('hidden'));
+
+/* =====================================================================
+   ENTRAR CON HUELLA (llave de acceso del dispositivo · WebAuthn + PRF)
+   - La huella la verifica el teléfono; la app nunca la ve.
+   - Al activar se crea una llave de acceso del dispositivo y un par de llaves RSA:
+     la privada queda cifrada con un secreto que solo entrega la huella (PRF).
+   - Al cerrar sesión el acceso se cifra con la llave pública (sin pedir huella) y la
+     sesión se borra del dispositivo. Para volver a entrar se necesita la huella.
+   ===================================================================== */
+const HUELLA_KEY='urip_huella_v1';
+const hB64=buf=>{ const a=new Uint8Array(buf); let s=''; for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s); };
+const hUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function huellaLeer(){ try{ return JSON.parse(localStorage.getItem(HUELLA_KEY)||'null'); }catch(_){ return null; } }
+function huellaGuardar(o){ try{ if(o) localStorage.setItem(HUELLA_KEY,JSON.stringify(o)); else localStorage.removeItem(HUELLA_KEY); }catch(_){} }
+async function huellaSoportada(){
+  try{ return !!(window.isSecureContext && window.PublicKeyCredential && window.crypto && crypto.subtle) && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); }
+  catch(_){ return false; } }
+async function huellaClave(prf){
+  const base=await crypto.subtle.importKey('raw',prf,'HKDF',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:new TextEncoder().encode('urip-huella-v1')},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); }
+async function huellaPRF(rec){
+  const r=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),
+    allowCredentials:[{type:'public-key',id:hUnB64(rec.cred)}],userVerification:'required',timeout:60000,
+    extensions:{prf:{eval:{first:hUnB64(rec.salt)}}}}});
+  const x=r.getClientExtensionResults()||{}; const f=x.prf && x.prf.results && x.prf.results.first;
+  if(!f) throw new Error('El dispositivo no entregó la llave de la huella (PRF)');
+  return f; }
+async function huellaActivar(){
+  if(!currentUser) return false;
+  if(!await huellaSoportada()){ toast('Este dispositivo no tiene huella ni bloqueo de pantalla compatible (o la página no usa https).',true); return false; }
+  const salt=crypto.getRandomValues(new Uint8Array(32));
+  let cred;
+  try{ cred=await navigator.credentials.create({publicKey:{
+      rp:{name:'Control de Abastecimiento URIP III'},
+      user:{id:crypto.getRandomValues(new Uint8Array(16)),name:currentUser.email||currentUser.nombre,displayName:currentUser.nombre},
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+      timeout:60000, attestation:'none', extensions:{prf:{eval:{first:salt}}} }}); }
+  catch(e){ toast(e && e.name==='NotAllowedError'?'Se canceló la activación de la huella.':'No se pudo activar la huella: '+((e&&e.message)||e),true); return false; }
+  const ext=cred.getClientExtensionResults()||{};
+  if(!ext.prf || ext.prf.enabled===false){ toast('Este dispositivo no permite guardar la huella de forma segura. Actualice el navegador o el sistema del teléfono.',true); return false; }
+  const rec={v:1,uid:currentUser.uid,email:currentUser.email||'',nombre:primerNombre(currentUser.nombre),cred:hB64(cred.rawId),salt:hB64(salt),blob:null};
+  try{
+    let prf=ext.prf.results && ext.prf.results.first;
+    if(!prf){ toast('Confirme la huella una vez más para terminar'); prf=await huellaPRF(rec); }
+    const W=await huellaClave(prf);
+    const kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+    const pub=await crypto.subtle.exportKey('spki',kp.publicKey), priv=await crypto.subtle.exportKey('pkcs8',kp.privateKey);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    rec.pub=hB64(pub); rec.wiv=hB64(iv); rec.wpriv=hB64(await crypto.subtle.encrypt({name:'AES-GCM',iv},W,priv));
+  }catch(e){ toast('No se pudo confirmar la huella. Intente de nuevo.',true); DIAG.add('Huella',(e&&e.message)||String(e)); return false; }
+  huellaGuardar(rec);
+  try{ localStorage.setItem('urip_huella_ofrecida_'+currentUser.uid,'1'); }catch(_){}
+  auditar('huella_activada',{dispositivo:diagDispositivo()});
+  toast('Listo: la próxima vez podrá entrar con su huella');
+  return true; }
+function huellaDesactivar(){ if(!confirm('¿Desactivar la entrada con huella en este dispositivo?')) return;
+  huellaGuardar(null); auditar('huella_desactivada',{dispositivo:diagDispositivo()}); toast('Entrada con huella desactivada'); }
+const huellaMia=()=>{ const r=huellaLeer(); return !!(r && r.pub && currentUser && r.uid===currentUser.uid); };
+/* Al cerrar sesión: cifra el acceso con la llave pública y borra la sesión del dispositivo sin anularla en el servidor */
+async function huellaGuardarAcceso(){
+  const rec=huellaLeer(); if(!rec || !rec.pub || !sb) return false;
+  try{
+    try{ if(sb.auth.stopAutoRefresh) await sb.auth.stopAutoRefresh(); }catch(_){}
+    const { data }=await sb.auth.getSession(); const s=data && data.session; if(!s || !s.refresh_token) return false;
+    const pub=await crypto.subtle.importKey('spki',hUnB64(rec.pub),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+    const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(s.refresh_token));
+    const wk=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',k));
+    rec.blob={iv:hB64(iv),ct:hB64(ct),wk:hB64(wk),t:Date.now()}; huellaGuardar(rec);
+    Object.keys(localStorage).filter(x=>/^sb-.+-auth-token/.test(x)).forEach(x=>localStorage.removeItem(x));
+    return true;
+  }catch(e){ DIAG.add('Huella','No se pudo guardar el acceso: '+((e&&e.message)||e)); return false; } }
+async function huellaCerrar(motivo){
+  try{ await Promise.race([auditar(motivo==='inactividad'?'cierre_inactividad':'cierre_sesion',null),new Promise(r=>setTimeout(r,1200))]); }catch(_){}
+  const ok=await huellaGuardarAcceso();
+  if(!ok){ try{ await Promise.race([sb.auth.signOut({scope:'local'}),new Promise(r=>setTimeout(r,1500))]); }catch(_){} }
+  try{ sessionStorage.clear(); sessionStorage.setItem('urip_msg',motivo==='inactividad'?'Sesión cerrada por inactividad':'Sesión cerrada'); }catch(_){}
+  location.reload(); }
+async function huellaEntrar(){
+  const rec=huellaLeer(), err=$('#loginErr'); err.textContent='';
+  if(!rec || !rec.blob){ huellaPintarLogin(); return; }
+  if(!sb){ err.textContent='No se pudo cargar el servicio. Revise su conexión y recargue la página.'; return; }
+  const btn=$('#huellaBtn'); btn.classList.add('loading'); btn.disabled=true;
+  try{
+    const W=await huellaClave(await huellaPRF(rec));
+    const priv=await crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:hUnB64(rec.wiv)},W,hUnB64(rec.wpriv)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+    const k=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,hUnB64(rec.blob.wk)),'AES-GCM',false,['decrypt']);
+    const tok=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:hUnB64(rec.blob.iv)},k,hUnB64(rec.blob.ct)));
+    const { error }=await sb.auth.refreshSession({refresh_token:tok});
+    if(error){
+      if(/fetch|network|Failed/i.test(error.message||'') || error.status===0){ err.textContent='Sin conexión. Revise su internet e intente de nuevo.'; return; }
+      rec.blob=null; huellaGuardar(rec);
+      err.textContent='El acceso guardado venció (por ejemplo, si cambió la contraseña). Entre con su contraseña; la huella sigue activa.'; return; }
+    rec.blob=null; huellaGuardar(rec);   /* el acceso cifrado se usa una sola vez */
+    segExito(); setTimeout(()=>auditar('inicio_sesion',{metodo:'huella',dispositivo:navigator.userAgent.slice(0,120)}),1500);
+  }catch(e){
+    err.textContent=(e && e.name==='NotAllowedError')?'No se confirmó la huella. Intente de nuevo o use su contraseña.':'No se pudo entrar con huella. Use su contraseña.';
+    if(!(e && e.name==='NotAllowedError')) DIAG.add('Huella',(e&&e.message)||String(e));
+  }finally{ btn.classList.remove('loading'); btn.disabled=false; huellaPintarLogin(); } }
+function huellaPintarLogin(){
+  const rec=huellaLeer(), on=!!(rec && rec.pub && rec.blob);
+  $('#huellaWrap').classList.toggle('hidden',!on);
+  if(on){ $('#huellaTxt').textContent='Entrar con huella'+(rec.nombre?' · '+rec.nombre:''); if(!$('#u').value && rec.email) $('#u').value=rec.email; } }
+$('#huellaBtn').addEventListener('click',huellaEntrar);
+huellaPintarLogin();
+(function(){ let m=''; try{ m=sessionStorage.getItem('urip_msg')||''; sessionStorage.removeItem('urip_msg'); }catch(_){} if(m) setTimeout(()=>toast(m),400); })();
+/* Opción en el menú del usuario (tocar su nombre) */
+async function huellaPintarMenu(){
+  const pop=$('#permPop'); if(!pop || !currentUser) return; const sop=await huellaSoportada(); if(!sop) return;
+  const d=document.createElement('div'); d.className='perm-huella';
+  d.innerHTML=huellaMia()
+    ? '<small>Entrada con huella activa en este dispositivo.</small><button type="button" class="on" data-huella="off">'+HUELLA_ICO+'Desactivar huella</button>'
+    : '<small>Entre más rápido con la huella o el bloqueo de pantalla.</small><button type="button" data-huella="on">'+HUELLA_ICO+'Activar entrada con huella</button>';
+  pop.appendChild(d); }
+const HUELLA_ICO=$('#huellaBtn').querySelector('svg').outerHTML;
+$('#permPop').addEventListener('click',async e=>{ const b=e.target.closest('[data-huella]'); if(!b) return; e.stopPropagation();
+  if(b.dataset.huella==='on') await huellaActivar(); else huellaDesactivar();
+  $('#permPop').classList.add('hidden'); });
+/* Ofrecerla una vez después de entrar con contraseña */
+async function huellaOfrecer(){
+  if(!currentUser || huellaMia()) return;
+  let visto=false; try{ visto=!!localStorage.getItem('urip_huella_ofrecida_'+currentUser.uid); }catch(_){}
+  if(visto || !(await huellaSoportada())) return;
+  setTimeout(()=>{ if(currentUser && !document.querySelector('.modal.show')) $('#huellaModal').classList.add('show'); },2500); }
+const cerrarHM=()=>{ $('#huellaModal').classList.remove('show'); try{ if(currentUser) localStorage.setItem('urip_huella_ofrecida_'+currentUser.uid,'1'); }catch(_){} };
+$('#hmClose').addEventListener('click',cerrarHM); $('#hmNo').addEventListener('click',cerrarHM);
+$('#hmYes').addEventListener('click',async()=>{ const b=$('#hmYes'); b.disabled=true; const ok=await huellaActivar(); b.disabled=false; if(ok) cerrarHM(); });
 </script>
 </body>
 </html>
