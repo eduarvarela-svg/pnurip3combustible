@@ -9,7 +9,7 @@
      - IMPORTANTE: si modifica el código JavaScript de este archivo, la huella cambia y el navegador
        bloqueará el script. Abra la consola del navegador (F12): el error indica la huella nueva
        ('sha256-…'); cópiela en lugar de la actual en script-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UhVxIVuhfQellhVvaP+dc38OjUYSSq/KJOaO0J2BYeo=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W4PotBCGX+XOLyJKQU0JsoUopRqxKMqK4l5wLV782KM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co; connect-src 'self' data: blob: https://ignvdkvunbxacvuqehzo.supabase.co wss://ignvdkvunbxacvuqehzo.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; media-src 'self' data: blob:; object-src 'none'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a1f3d">
@@ -3946,12 +3946,13 @@
   .nv-head img { width: 56px; height: 70px; flex: none; object-fit: contain; }
   .nv-head b { display: block; font-size: 18px; color: #0a1f3d; }
   .nv-head span { font-size: 12.5px; color: #55657a; }
-  .nv-list { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: #263746; line-height: 1.5; }
-  .nv-list li { margin: 3px 0; }
+  .nv-box { max-width: 420px; }
+  .nv-box .mb { padding-top: 20px; }
   .nv-ios { font-size: 12.5px; color: #55657a; background: #f5f7fa; border: 1px solid #e1e7ef; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
-  #updBar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 9995; display: flex; align-items: center; gap: 12px;
-    max-width: calc(100% - 24px); padding: 10px 10px 10px 16px; border-radius: 12px; background: #0a1f3d; color: #fff; font: 500 13px "Inter", sans-serif;
+  #updBar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 9995; display: flex; align-items: center; gap: 10px;
+    width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 10px 10px 10px 16px; border-radius: 12px; background: #0a1f3d; color: #fff; font: 500 13px "Inter", sans-serif;
     box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55); border: 1px solid rgba(217, 191, 108, 0.4); }
+  #updBar span { flex: 1 1 auto; min-width: 120px; }
   #updBar button { border: 0; border-radius: 8px; padding: 8px 12px; font: 600 12.5px "Inter", sans-serif; cursor: pointer; background: #d9bf6c; color: #1f1a08; white-space: nowrap; }
   #updBar button.ghost { background: transparent; color: #cdd8e8; }
   /*  ===== ENTRAR CON HUELLA =====  */
@@ -4915,26 +4916,17 @@
 <div id="pageBar" aria-hidden="true"></div>
 <div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
 
-<!-- NOVEDADES DE LA VERSIÓN + DESCARGAR LA APP WEB -->
+<!-- DESCARGAR LA APP WEB (una vez por versión) -->
 <div class="modal" id="nvModal">
-  <div class="modal-box" style="max-width:520px">
-    <div class="mh"><h4>Actualización 3.1</h4><button class="x" type="button" aria-label="Cerrar" id="nvClose">Cerrar</button></div>
+  <div class="modal-box nv-box">
     <div class="mb">
-      <div class="nv-head"><img src="logo-dipol.webp" alt="Escudo DIPOL" class="nv-logo" decoding="async"><div><b>Control de Abastecimiento</b><span>DIPOL · URIP III La Paz · versión 3.1</span></div></div>
-      <ul class="nv-list">
-        <li><b>Entrar con huella</b>: después de iniciar sesión, toque su nombre y active la huella.</li>
-        <li>Nuevo escudo de la app y nuevo inicio de sesión.</li>
-        <li>Reporte de taller: elija <b>Mantenimiento preventivo</b> o <b>Reparación</b> e indique el <b>propietario del vehículo</b>.</li>
-        <li>Todos los botones de Reportes descargan según el período o rango de fechas elegido.</li>
-        <li>Sección <b>Diagnóstico</b> (super usuario): funcionamiento, seguridad y errores de todos los dispositivos.</li>
-        <li>Más seguridad: los errores se guardan sin correos ni claves y la app solo acepta código autorizado.</li>
-        <li>Ahora puede <b>descargar la app web</b> en su celular o computadora.</li>
-      </ul>
+      <div class="nv-head"><img src="logo-dipol.webp" alt="Escudo DIPOL" class="nv-logo" decoding="async"><div><b id="nvTitle">Descargar la app web</b><span id="nvSub">Instálela en su celular o computadora para abrirla más rápido.</span></div></div>
       <div class="nv-ios hidden" id="nvIos">En iPhone o iPad: toque <b>Compartir</b> (cuadro con flecha) y luego <b>"Agregar a pantalla de inicio"</b>.</div>
       <div class="share-btns">
         <button class="btn gold" id="nvInstall" type="button"><span>Descargar la app web</span></button>
-        <button class="btn ghost" id="nvLater" type="button">Entendido</button>
+        <button class="btn ghost" id="nvLater" type="button">Ahora no</button>
       </div>
+      <button class="x hidden" type="button" aria-label="Cerrar" id="nvClose">Cerrar</button>
     </div>
   </div>
 </div>
@@ -8368,7 +8360,7 @@ const esIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.plat
 function pwaPintarBotones(){
   const se=!esStandalone() && (!!pwaPrompt || esIOS());
   document.querySelectorAll('[data-install]').forEach(b=>b.classList.toggle('hidden',!se));
-  const ni=$('#nvInstall'); if(ni){ ni.classList.toggle('hidden',esStandalone()); ni.querySelector('span').textContent=esStandalone()?'App instalada':'Descargar la app web'; }
+  
 }
 async function instalarApp(){
   if(esStandalone()){ toast('La app ya está instalada en este dispositivo'); return; }
@@ -8383,15 +8375,19 @@ document.addEventListener('click',e=>{ if(e.target.closest('[data-install]')) in
 $('#nvInstall').addEventListener('click',instalarApp);
 const cerrarNv=()=>{ $('#nvModal').classList.remove('show'); try{ localStorage.setItem('urip_version_vista',APP_VERSION); }catch(_){} };
 $('#nvClose').addEventListener('click',cerrarNv); $('#nvLater').addEventListener('click',cerrarNv);
-/* Novedades: se muestran una vez por versión */
+/* Una vez por versión: si la app no está instalada, se ofrece descargarla; si ya está instalada, solo se avisa la actualización */
 (function(){ let vista=''; try{ vista=localStorage.getItem('urip_version_vista')||''; }catch(_){}
-  if(vista!==APP_VERSION) setTimeout(()=>{ pwaPintarBotones(); $('#nvModal').classList.add('show'); },900); })();
+  if(vista===APP_VERSION) return;
+  setTimeout(()=>{
+    if(!$('#updBar').classList.contains('hidden')) return;          /* primero se actualiza; el aviso sale después */
+    if(esStandalone()){ try{ localStorage.setItem('urip_version_vista',APP_VERSION); }catch(_){} toast('App actualizada a la versión '+APP_VERSION); return; }
+    pwaPintarBotones(); $('#nvModal').classList.add('show'); },1200); })();
 pwaPintarBotones();
 /* Service worker: modo sin conexión y aviso cuando hay una versión nueva publicada */
 if('serviceWorker' in navigator && location.protocol==='https:'){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('sw.js').then(reg=>{
-      const avisar=w=>{ if(!w) return; $('#updBar').classList.remove('hidden');
+      const avisar=w=>{ if(!w) return; $('#nvModal').classList.remove('show'); $('#updBar').classList.remove('hidden');
         $('#updGo').onclick=()=>{ w.postMessage('SKIP_WAITING'); $('#updGo').textContent='Actualizando…'; }; };
       if(reg.waiting && navigator.serviceWorker.controller) avisar(reg.waiting);
       reg.addEventListener('updatefound',()=>{ const w=reg.installing; if(!w) return;

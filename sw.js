@@ -2,7 +2,7 @@
    - Permite instalar la app ("Descargar la app web") y abrirla aunque falle la conexión.
    - IMPORTANTE: cada vez que publique una versión nueva de index.html, cambie VERSION
      (por ejemplo 'v3.1'). Así los usuarios ven el aviso "Hay una nueva versión" y la actualizan. */
-const VERSION = 'v3.1';
+const VERSION = 'v3.1.1';
 const CACHE = 'urip-' + VERSION;
 const APP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo-dipol.webp'];
 
