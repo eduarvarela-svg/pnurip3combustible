@@ -1,7 +1,7 @@
 {
-  "vigencia": "2026-12-14",
-  "hasta": "2026-12-20",
-  "actualizado": "2026-12-20T17:15:05.419Z",
+  "vigencia": "2026-12-21",
+  "hasta": "2026-12-27",
+  "actualizado": "2026-12-21T21:01:30.345Z",
   "fuente": "Secretaría de Energía (vía laprensa.hn)",
   "ciudades": {
     "Tegucigalpa": {
@@ -11,7 +11,7 @@
       },
       "regular": {
         "precio": 115.3,
-        "var": -7.51
+        "var": 0
       },
       "diesel": {
         "precio": 135.09,
