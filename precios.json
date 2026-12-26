@@ -1,35 +1,35 @@
 {
-  "vigencia": "2026-12-21",
-  "hasta": "2026-12-27",
-  "actualizado": "2026-12-25T18:40:47.958Z",
-  "fuente": "Secretaría de Energía (vía elheraldo.hn)",
+  "vigencia": "2026-12-28",
+  "hasta": "2027-01-03",
+  "actualizado": "2026-12-26T17:38:19.533Z",
+  "fuente": "Secretaría de Energía (vía elpais.hn)",
   "ciudades": {
     "Tegucigalpa": {
       "super": {
-        "precio": 128.91,
-        "var": -0.41
+        "precio": 129.32,
+        "var": 0.41
       },
       "regular": {
-        "precio": 115.05,
-        "var": 0
+        "precio": 115.3,
+        "var": 0.25
       },
       "diesel": {
-        "precio": 128.59,
-        "var": -6.5
+        "precio": 135.09,
+        "var": 6.5
       },
       "kerosene": {
-        "precio": 112.9,
-        "var": 0
+        "precio": 120.53,
+        "var": 7.63
       },
       "glp_vehicular": {
-        "precio": 58.25,
-        "var": -1.1
+        "precio": 59.35,
+        "var": 1.1
       }
     },
     "San Pedro Sula": {
       "super": {
         "precio": 124.38,
-        "var": -1.17
+        "var": 0
       },
       "regular": {
         "precio": 110.37,
@@ -37,11 +37,15 @@
       },
       "diesel": {
         "precio": 130.1,
-        "var": -6.4
+        "var": 0
+      },
+      "kerosene": {
+        "precio": 115.54,
+        "var": 0
       },
       "glp_vehicular": {
         "precio": 55.34,
-        "var": -1.54
+        "var": 0
       }
     }
   }
